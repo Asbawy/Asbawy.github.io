@@ -37,7 +37,8 @@ const PROTOCOLS: ProtocolNode[] = [
     category: "identity",
     port: "389 / 636",
     transport: "TCP / Kerberos / TLS",
-    summary: "Active Directory object enumeration, bloodhound collection, delegation checks, and ADCS audits.",
+    summary:
+      "Active Directory object enumeration, bloodhound collection, delegation checks, and ADCS audits.",
     command: "nxc ldap 10.10.10.10 -u 'jdoe' -p 'Pass123' --bloodhound -c All",
     modules: ["adcs", "maq", "pre2k", "whisker", "rbcd", "ldap-checker"],
     opsec: "Low Risk",
@@ -48,7 +49,8 @@ const PROTOCOLS: ProtocolNode[] = [
     category: "identity",
     port: "88",
     transport: "TCP / UDP",
-    summary: "Stealthy authentication avoiding NTLM challenge-response. AS-REP roasting and Kerberoasting.",
+    summary:
+      "Stealthy authentication avoiding NTLM challenge-response. AS-REP roasting and Kerberoasting.",
     command: "nxc ldap dc01.corp.local -u 'jdoe' -p 'Pass123' --kerberoasting hashes.txt",
     modules: ["--use-kcache", "--aesKey", "--pfx", "--cert-pem"],
     opsec: "Low Risk",
@@ -59,7 +61,8 @@ const PROTOCOLS: ProtocolNode[] = [
     category: "exec",
     port: "445 / 139",
     transport: "TCP / NetBIOS",
-    summary: "Share enumeration, file spidering, relay target lists, local SAM/LSA dumping, and remote command execution.",
+    summary:
+      "Share enumeration, file spidering, relay target lists, local SAM/LSA dumping, and remote command execution.",
     command: "nxc smb 10.10.10.0/24 -u 'Admin' -H 'hash...' --sam --lsa",
     modules: ["spider_plus", "lsassy", "nanodump", "slinky", "coerce_plus"],
     opsec: "Medium Risk",
@@ -70,7 +73,8 @@ const PROTOCOLS: ProtocolNode[] = [
     category: "exec",
     port: "5985 / 5986",
     transport: "HTTP / HTTPS SOAP",
-    summary: "Administrative remote PowerShell execution without dropping temporary binaries or creating Windows services.",
+    summary:
+      "Administrative remote PowerShell execution without dropping temporary binaries or creating Windows services.",
     command: "nxc winrm 10.10.10.100 -u 'Admin' -p 'Pass123' -X 'Get-Process'",
     modules: ["-x (cmd)", "-X (PowerShell)"],
     opsec: "Low Risk",
@@ -81,7 +85,8 @@ const PROTOCOLS: ProtocolNode[] = [
     category: "exec",
     port: "135 / RPC",
     transport: "DCOM / RPC",
-    summary: "Native WMI protocol execution spawning processes under WmiPrvSE.exe without touching SMB services.",
+    summary:
+      "Native WMI protocol execution spawning processes under WmiPrvSE.exe without touching SMB services.",
     command: "nxc wmi 10.10.10.100 -u 'Admin' -p 'Pass123' -x 'whoami'",
     modules: ["Process.Create", "WMI queries"],
     opsec: "Low Risk",
@@ -92,7 +97,8 @@ const PROTOCOLS: ProtocolNode[] = [
     category: "exec",
     port: "1433",
     transport: "TDS / TCP",
-    summary: "SQL query execution, privilege escalation through DB links, and OS command execution via xp_cmdshell.",
+    summary:
+      "SQL query execution, privilege escalation through DB links, and OS command execution via xp_cmdshell.",
     command: "nxc mssql 10.10.10.50 -u 'sa' -p 'Pass123' -x 'whoami'",
     modules: ["mssql_priv", "xp_cmdshell", "xp_dirtree"],
     opsec: "Medium Risk",
@@ -103,7 +109,8 @@ const PROTOCOLS: ProtocolNode[] = [
     category: "exec",
     port: "3389",
     transport: "TCP / RDP",
-    summary: "Network Level Authentication (NLA) verification, Restricted Admin validation, and unauthenticated screenshots.",
+    summary:
+      "Network Level Authentication (NLA) verification, Restricted Admin validation, and unauthenticated screenshots.",
     command: "nxc rdp 10.10.10.100 --screenshot --res 1024x768",
     modules: ["--screenshot", "--nla"],
     opsec: "Low Risk",
@@ -114,7 +121,8 @@ const PROTOCOLS: ProtocolNode[] = [
     category: "secrets",
     port: "Local / RPC",
     transport: "DRSUAPI / LSASS / DPAPI",
-    summary: "Extraction of SAM, LSA, DPAPI, NTDS.dit via DCSync, Windows LAPS passwords, and LSASS memory parsing.",
+    summary:
+      "Extraction of SAM, LSA, DPAPI, NTDS.dit via DCSync, Windows LAPS passwords, and LSASS memory parsing.",
     command: "nxc smb dc01.corp.local -u 'Admin' -p 'Pass123' --ntds",
     modules: ["nanodump", "handlekatz", "lsassy", "ntdsutil", "--laps"],
     opsec: "High Risk (Creates Service/Noise)",
@@ -125,7 +133,8 @@ const PROTOCOLS: ProtocolNode[] = [
     category: "secrets",
     port: "Internal",
     transport: "SQLite (~/.nxc)",
-    summary: "Automated indexing of credentials, discovered hosts, pwned administrative status, and relay target exports.",
+    summary:
+      "Automated indexing of credentials, discovered hosts, pwned administrative status, and relay target exports.",
     command: "nxc db creds --pwn3d --export hashcat -o cracked.txt",
     modules: ["workspace", "creds", "hosts", "export"],
     opsec: "Low Risk",
@@ -165,7 +174,8 @@ export const NetExecArchitecture = () => {
             NetExec Architecture & Protocol Pipeline
           </h3>
           <p className="text-xs text-slate-400 m-0 mt-1">
-            Explore how NetExec coordinates multi-protocol enumeration, credential harvesting, and execution.
+            Explore how NetExec coordinates multi-protocol enumeration, credential harvesting, and
+            execution.
           </p>
         </div>
 
@@ -204,13 +214,16 @@ export const NetExecArchitecture = () => {
             </div>
             <div>
               <div className="flex items-center gap-2">
-                <h4 className="text-base font-bold text-white m-0">NetExec Core Orchestrator (`nxc`)</h4>
-                <span className="px-2 py-0.5 rounded-full text-[10px] font-mono font-bold bg-cyan-500/20 text-cyan-300 border border-cyan-500/30">
+                <h4 className="text-base font-bold text-white m-0">
+                  NetExec Core Orchestrator (`nxc`)
+                </h4>
+                <span className="px-2 py-0.5 rounded-full text-[12px] font-mono font-bold bg-cyan-500/20 text-cyan-300 border border-cyan-500/30">
                   Async Python Engine
                 </span>
               </div>
               <p className="text-xs text-slate-300 m-0 mt-0.5">
-                Central dispatcher managing concurrent network sockets, rate-limiters, credential vaults, and community modules.
+                Central dispatcher managing concurrent network sockets, rate-limiters, credential
+                vaults, and community modules.
               </p>
             </div>
           </div>
@@ -234,19 +247,25 @@ export const NetExecArchitecture = () => {
           const isSelected = node.id === selectedId;
           const categoryColors = {
             identity: {
-              border: isSelected ? "border-emerald-500" : "border-emerald-500/20 hover:border-emerald-500/50",
+              border: isSelected
+                ? "border-emerald-500"
+                : "border-emerald-500/20 hover:border-emerald-500/50",
               bg: isSelected ? "bg-emerald-500/10" : "bg-[#0c1520]/80 hover:bg-[#0f1b29]",
               badge: "bg-emerald-500/20 text-emerald-300 border-emerald-500/30",
               icon: <Shield className="h-4 w-4 text-emerald-400" />,
             },
             exec: {
-              border: isSelected ? "border-cyan-500" : "border-cyan-500/20 hover:border-cyan-500/50",
+              border: isSelected
+                ? "border-cyan-500"
+                : "border-cyan-500/20 hover:border-cyan-500/50",
               bg: isSelected ? "bg-cyan-500/10" : "bg-[#0c1520]/80 hover:bg-[#0f1b29]",
               badge: "bg-cyan-500/20 text-cyan-300 border-cyan-500/30",
               icon: <Terminal className="h-4 w-4 text-cyan-400" />,
             },
             secrets: {
-              border: isSelected ? "border-amber-500" : "border-amber-500/20 hover:border-amber-500/50",
+              border: isSelected
+                ? "border-amber-500"
+                : "border-amber-500/20 hover:border-amber-500/50",
               bg: isSelected ? "bg-amber-500/10" : "bg-[#0c1520]/80 hover:bg-[#0f1b29]",
               badge: "bg-amber-500/20 text-amber-300 border-amber-500/30",
               icon: <Key className="h-4 w-4 text-amber-400" />,
@@ -261,17 +280,23 @@ export const NetExecArchitecture = () => {
             >
               <div className="flex items-center justify-between mb-2">
                 <div className="flex items-center gap-2">
-                  <span className="p-1.5 rounded-lg bg-black/40 border border-white/5">{categoryColors.icon}</span>
+                  <span className="p-1.5 rounded-lg bg-black/40 border border-white/5">
+                    {categoryColors.icon}
+                  </span>
                   <span className="font-bold text-sm text-white group-hover:text-cyan-300 transition-colors">
                     {node.name}
                   </span>
                 </div>
-                <span className={`text-[10px] font-mono px-2 py-0.5 rounded-full border ${categoryColors.badge}`}>
+                <span
+                  className={`text-[12px] font-mono px-2 py-0.5 rounded-full border ${categoryColors.badge}`}
+                >
                   Port {node.port}
                 </span>
               </div>
-              <p className="text-xs text-slate-400 line-clamp-2 m-0 leading-relaxed">{node.summary}</p>
-              <div className="mt-3 pt-2.5 border-t border-white/5 flex items-center justify-between text-[11px] text-slate-500 font-mono">
+              <p className="text-xs text-slate-400 line-clamp-2 m-0 leading-relaxed">
+                {node.summary}
+              </p>
+              <div className="mt-3 pt-2.5 border-t border-white/5 flex items-center justify-between text-[12px] text-slate-500 font-mono">
                 <span>{node.transport}</span>
                 <span className="flex items-center text-cyan-400 group-hover:translate-x-1 transition-transform">
                   Inspect <ChevronRight className="h-3 w-3 ml-0.5" />
@@ -291,8 +316,10 @@ export const NetExecArchitecture = () => {
             </div>
             <div>
               <div className="flex items-center gap-2.5">
-                <h4 className="text-base font-bold text-white m-0">{selectedNode.name} Deep Dive</h4>
-                <span className="text-[11px] font-mono px-2 py-0.5 rounded-full bg-white/5 border border-white/10 text-slate-300">
+                <h4 className="text-base font-bold text-white m-0">
+                  {selectedNode.name} Deep Dive
+                </h4>
+                <span className="text-[12px] font-mono px-2 py-0.5 rounded-full bg-white/5 border border-white/10 text-slate-300">
                   Default Port: {selectedNode.port}
                 </span>
               </div>
@@ -308,8 +335,8 @@ export const NetExecArchitecture = () => {
                 selectedNode.opsec.includes("Low")
                   ? "bg-emerald-500/10 text-emerald-400 border-emerald-500/30"
                   : selectedNode.opsec.includes("Medium")
-                  ? "bg-yellow-500/10 text-yellow-400 border-yellow-500/30"
-                  : "bg-rose-500/10 text-rose-400 border-rose-500/30"
+                    ? "bg-yellow-500/10 text-yellow-400 border-yellow-500/30"
+                    : "bg-rose-500/10 text-rose-400 border-rose-500/30"
               }`}
             >
               {selectedNode.opsec}
@@ -319,7 +346,7 @@ export const NetExecArchitecture = () => {
 
         {/* Command Syntax Card */}
         <div className="mt-4">
-          <div className="flex items-center justify-between text-[11px] font-mono text-slate-400 mb-1.5">
+          <div className="flex items-center justify-between text-[12px] font-mono text-slate-400 mb-1.5">
             <span className="flex items-center gap-1.5">
               <Terminal className="h-3.5 w-3.5 text-cyan-400" />
               Example Operational Invocation
@@ -333,13 +360,13 @@ export const NetExecArchitecture = () => {
 
         {/* Active Modules Tag Bar */}
         <div className="mt-3.5 flex flex-wrap items-center gap-2 text-xs">
-          <span className="text-slate-400 font-mono text-[11px] flex items-center gap-1">
+          <span className="text-slate-400 font-mono text-[12px] flex items-center gap-1">
             <Sparkles className="h-3 w-3 text-cyan-400" /> Featured Modules:
           </span>
           {selectedNode.modules.map((mod) => (
             <span
               key={mod}
-              className="px-2 py-0.5 rounded-md bg-white/[0.05] border border-white/10 text-slate-300 font-mono text-[11px]"
+              className="px-2 py-0.5 rounded-md bg-white/[0.05] border border-white/10 text-slate-300 font-mono text-[12px]"
             >
               {mod}
             </span>

@@ -15,10 +15,10 @@ tags:
   - "pharaohound"
   - "Domain Admin"
 excerpt: "An Easy Windows domain controller box: anonymous SMB access to a DFS Replication share leaks a GPP password, which unlocks Kerberoasting of the Administrator account and full Domain Admin compromise."
-readTime: "20 min"
 retired: true
 rating: 4.5
 url: "https://asbawy.com/writeups/htb-active"
+description: "Hack The Box Active, step by step: a password in an open SMB share leads to Kerberoasting and full control of the domain. Good first Active Directory lab."
 ---
 
 import { Callout } from "@/components/Callout";
@@ -82,7 +82,7 @@ kali@htb:~$ nmap -p 53,88,135,139,389,445,464,593,636,3268,3269,5722,9389,47001 
       -sC -sV -T4 -Pn 10.129.56.54 -oN scans/services.txt
 ```
 
-![Service scan results - the DC fingerprint](https://i.imgur.com/QZ4OFvy.png)
+![Service scan results - the DC fingerprint](/images/htb-active/QZ4OFvy.webp)
 
 ### Exposed Service Profile
 
@@ -93,7 +93,7 @@ kali@htb:~$ nmap -p 53,88,135,139,389,445,464,593,636,3268,3269,5722,9389,47001 
 | 389 | LDAP | Lightweight Directory Access Protocol (`active.htb`) |
 | 3268 | Global Catalog | Multi-domain AD directory queries |
 
-And we talk about this section in our **[Active Directory Cheatsheet](/cheatsheet/Active%20Directory/Active_Directory_Cheatsheet#domain-controller-reconnaissance)**, detailing standard service signatures for Windows Server 2008 R2 SP1 Domain Controllers.
+And we talk about this section in our **[Active Directory Cheatsheet](/cheatsheet/active-directory)**, detailing standard service signatures for Windows Server 2008 R2 SP1 Domain Controllers.
 
 ## Extracting the GPP Password (SMB & SYSVOL)
 
@@ -136,7 +136,7 @@ kali@htb:~$ smbclient //10.129.56.54/Replication -N -c \
 
 ### Decrypting cpassword (MS14-025)
 
-![Groups.xml content and its decryption](https://i.imgur.com/lNCqe29.png)
+![Groups.xml content and its decryption](/images/htb-active/lNCqe29.webp)
 
 The `Groups.xml` file contains an embedded encrypted `cpassword` attribute for `active.htb\SVC_TGS`:
 
@@ -188,7 +188,7 @@ kali@htb:~$ smbclient //10.129.56.54/Users -U 'active.htb/SVC_TGS%GPPstillStandi
   -c 'cd SVC_TGS\Desktop; get user.txt'
 kali@htb:~$ cat loot/user.txt
 ```
-<SpoilerFlag label="HTB user flag" flag="789995b127f075814da467d340912051" />
+<SpoilerFlag label="HTB user flag" />
 
 
 ## AD Analysis with pharaohound
@@ -221,7 +221,7 @@ And we now can use our tool **pharaohound** because of fast execution, zero Neo4
 kali@htb:~$ pharaohound bloodhound/ -o pharaohound-report/ --all --no-color
 ```
 
-![pharaohound analysis - Kerberoastable user flagged as Priority #1](https://i.imgur.com/jjpPxNI.png)
+![pharaohound analysis - Kerberoastable user flagged as Priority #1](/images/htb-active/jjpPxNI.webp)
 
 ```text
 [CRITICAL] KERBEROASTABLE USERS
@@ -248,7 +248,7 @@ kali@htb:~$ pharaohound bloodhound/ -o pharaohound-report/ --all --no-color
 
 Any valid domain user can request a Kerberos Ticket Granting Service (TGS) ticket for any account with a Service Principal Name (SPN). Because TGS tickets are encrypted with the target account's NTLM hash, we can crack them offline.
 
-And we talk about this section in our **[Active Directory Cheatsheet](/cheatsheet/Active%20Directory/Active_Directory_Cheatsheet#kerberoasting)**, outlining TGS ticket mechanics and hashcat modes.
+And we talk about this section in our **[Active Directory Cheatsheet](/cheatsheet/active-directory#22-kerberoasting)**, outlining TGS ticket mechanics and hashcat modes.
 
 We request the TGS ticket for `Administrator` using `impacket-GetUserSPNs`:
 
@@ -257,7 +257,7 @@ kali@htb:~$ impacket-GetUserSPNs -request active.htb/SVC_TGS:'GPPstillStandingSt
       -dc-ip 10.129.56.54 -outputfile loot/kerberoast_hashes.txt
 ```
 
-![TGS ticket captured for the Administrator SPN](https://i.imgur.com/HMqRxa5.png)
+![TGS ticket captured for the Administrator SPN](/images/htb-active/HMqRxa5.webp)
 
 ```text
 ServicePrincipalName  Name           MemberOf                                PasswordLastSet
@@ -304,7 +304,7 @@ kali@htb:~$ crackmapexec smb 10.129.56.54 -u Administrator -p 'Ticketmaster1968'
 SMB   10.129.56.54   445    DC    [+] active.htb\Administrator:Ticketmaster1968 (Pwn3d!)
 ```
 
-![Administrator is Domain Admin - Pwn3d!](https://i.imgur.com/2gUs1oM.png)
+![Administrator is Domain Admin - Pwn3d!](/images/htb-active/2gUs1oM.webp)
 
 The `(Pwn3d!)` indicator confirms local administrative control on the Domain Controller, translating to full Domain Admin authority across `active.htb`.
 
@@ -329,12 +329,12 @@ C:\Windows\system32> type C:\Users\Administrator\Desktop\root.txt
 
 ### Root Flag
 
-<SpoilerFlag label="HTB Root Flag" flag="62d77a1f6096c874427d21bf6b6aaa57" />
+<SpoilerFlag label="HTB Root Flag" />
 
 ## References
 
 - [pharaohound - BloodHound JSON Analysis Engine & AD Collection Framework](https://github.com/asbawy/pharaohound)
-- [Active Directory Exploitation & Enumeration Cheatsheet](/cheatsheet/Active%20Directory/Active_Directory_Cheatsheet)
+- [Active Directory Exploitation & Enumeration Cheatsheet](/cheatsheet/active-directory)
 - [BadSuccessor: Active Directory Attack Vectors Log](/logs/badsuccessor)
 - [Microsoft MS14-025 - GPP cpassword vulnerability](https://msrc.microsoft.com/update-guide/vulnerability/CVE-2014-1812)
 - [Kerberoasting - Attack & Defense (SpecterOps)](https://posts.specterops.io/kerberoasting-revisited-d434351bd4d1)

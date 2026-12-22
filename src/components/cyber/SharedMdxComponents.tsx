@@ -1,4 +1,10 @@
-import React, { lazy, useMemo, useState } from "react";
+import React, {
+  lazy,
+  useMemo,
+  useState,
+  type ComponentPropsWithoutRef,
+  type ReactNode,
+} from "react";
 import { TerminalCode } from "@/components/cyber/TerminalCode";
 import { Mermaid } from "@/components/cyber/Mermaid";
 import {
@@ -161,15 +167,18 @@ function InteractiveTab({ label, children }: { label?: string; children?: React.
   return <div>{children}</div>;
 }
 
+/** Added at build time by build/rehype-article.ts. */
+type CodeProps = { "data-html"?: string; "data-lang"?: string };
+
 export function useSharedMdxComponents(setLightboxSrc?: (src: string) => void) {
   const seenIds = useMemo(() => new Map<string, number>(), []);
   return useMemo(() => {
     seenIds.clear();
     return {
-      h1: (props: any) => (
+      h1: (props: ComponentPropsWithoutRef<"h1">) => (
         <div className="mt-16 mb-10 max-w-[75ch] border border-accent-primary/30 bg-accent-primary/[0.03] p-6 md:p-8 rounded-lg shadow-[0_0_20px_rgba(var(--color-accent-primary-rgb),0.05)] relative overflow-hidden group">
           <div className="absolute top-0 left-0 w-full h-[2px] bg-accent-primary/50" />
-          <div className="flex items-center gap-2 font-mono text-[11px] text-accent-primary mb-4 tracking-[0.2em] uppercase">
+          <div className="flex items-center gap-2 font-mono text-[12px] text-accent-primary mb-4 tracking-[0.2em] uppercase">
             <span className="flex items-center justify-center w-4 h-4 bg-accent-primary/20 rounded border border-accent-primary/50 animate-pulse">
               #
             </span>
@@ -181,7 +190,7 @@ export function useSharedMdxComponents(setLightboxSrc?: (src: string) => void) {
           />
         </div>
       ),
-      h2: (props: any) => {
+      h2: (props: ComponentPropsWithoutRef<"h2">) => {
         const generatedId = getHeadingId(props.id, props.children, seenIds);
         return (
           <div className="mt-16 mb-8 max-w-[75ch]">
@@ -198,7 +207,7 @@ export function useSharedMdxComponents(setLightboxSrc?: (src: string) => void) {
           </div>
         );
       },
-      h3: (props: any) => {
+      h3: (props: ComponentPropsWithoutRef<"h3">) => {
         const generatedId = getHeadingId(props.id, props.children, seenIds);
         return (
           <h3
@@ -210,37 +219,37 @@ export function useSharedMdxComponents(setLightboxSrc?: (src: string) => void) {
           </h3>
         );
       },
-      h4: (props: any) => {
+      h4: (props: ComponentPropsWithoutRef<"h4">) => {
         const generatedId = getHeadingId(props.id, props.children, seenIds);
         return (
           <h4
             id={generatedId}
             className="scroll-mt-24 mt-10 mb-4 font-mono text-lg font-bold text-foreground/80 flex items-center gap-2"
           >
-            <span className="text-foreground/40 text-sm">{">"}</span>
+            <span className="text-muted-foreground text-sm">{">"}</span>
             <span {...props} />
           </h4>
         );
       },
-      p: (props: any) => (
+      p: (props: ComponentPropsWithoutRef<"p">) => (
         <p
           className="my-6 text-[16px] md:text-[17px] leading-[1.8] text-foreground/80 max-w-[80ch] tracking-wide"
           {...props}
         />
       ),
-      ul: (props: any) => (
+      ul: (props: ComponentPropsWithoutRef<"ul">) => (
         <ul
           className="my-6 space-y-3 text-[16px] md:text-[17px] leading-[1.8] text-foreground/80 list-none max-w-[80ch]"
           {...props}
         />
       ),
-      ol: (props: any) => (
+      ol: (props: ComponentPropsWithoutRef<"ol">) => (
         <ol
           className="my-6 space-y-3 text-[16px] md:text-[17px] leading-[1.8] text-foreground/80 list-decimal ml-6 max-w-[80ch] font-sans marker:text-accent-primary marker:font-bold"
           {...props}
         />
       ),
-      li: (props: any) => {
+      li: (props: ComponentPropsWithoutRef<"li">) => {
         const isListNone = props.className?.includes("list-none") ?? true;
         return (
           <li className="relative pl-7" {...props}>
@@ -253,7 +262,7 @@ export function useSharedMdxComponents(setLightboxSrc?: (src: string) => void) {
           </li>
         );
       },
-      hr: (props: any) => (
+      hr: () => (
         <div className="my-14 max-w-[80ch] flex items-center gap-4 opacity-70">
           <div className="h-px bg-foreground/10 flex-1" />
           <div className="flex gap-1">
@@ -264,33 +273,25 @@ export function useSharedMdxComponents(setLightboxSrc?: (src: string) => void) {
           <div className="h-px bg-foreground/10 flex-1" />
         </div>
       ),
-      a: (props: any) => (
+      a: (props: ComponentPropsWithoutRef<"a">) => (
         <a
           className="text-accent-primary font-semibold border-b border-accent-primary/40 hover:border-accent-primary hover:bg-accent-primary/10 transition-all duration-200 relative group px-1 py-0.5 rounded-sm"
-          target="_blank"
-          rel="noopener noreferrer"
+          {...(/^https?:/.test(props.href ?? "") && {
+            target: "_blank",
+            rel: "noopener noreferrer",
+          })}
           {...props}
         />
       ),
-      strong: (props: any) => (
+      strong: (props: ComponentPropsWithoutRef<"strong">) => (
         <strong className="font-bold text-foreground tracking-wide" {...props} />
       ),
-      code: (props: any) => {
-        const isBlock =
-          Boolean(props.className) ||
-          (typeof props.children === "string" && props.children.includes("\n"));
-
-        if (isBlock) {
-          const language = props.className
-            ? props.className
-                .replace(/language-/, "")
-                .replace("hljs", "")
-                .trim() || "code"
-            : "code";
-          if (language === "mermaid") {
-            return <Mermaid chart={props.children as string} />;
-          }
-          return <TerminalCode title={language}>{props.children as string}</TerminalCode>;
+      code: (props: ComponentPropsWithoutRef<"code"> & CodeProps) => {
+        if (props["data-html"] !== undefined) {
+          return <TerminalCode title={props["data-lang"]} html={props["data-html"]} />;
+        }
+        if (props.className === "language-mermaid") {
+          return <Mermaid chart={props.children as string} />;
         }
         return (
           <code className="rounded border border-foreground/20 bg-foreground/10 px-1.5 py-0.5 text-[13.5px] text-accent-primary font-mono whitespace-pre-wrap break-words mx-0.5">
@@ -298,11 +299,11 @@ export function useSharedMdxComponents(setLightboxSrc?: (src: string) => void) {
           </code>
         );
       },
-      pre: (props: any) => <>{props.children}</>,
-      img: (props: any) => (
+      pre: (props: { children?: ReactNode }) => <>{props.children}</>,
+      img: (props: ComponentPropsWithoutRef<"img">) => (
         <figure
           className="my-10 max-w-[80ch] group cursor-zoom-in"
-          onClick={() => setLightboxSrc?.(props.src)}
+          onClick={() => props.src && setLightboxSrc?.(props.src)}
         >
           <div className="relative rounded-lg border border-border bg-card overflow-hidden shadow-md">
             <div className="relative">
@@ -323,7 +324,7 @@ export function useSharedMdxComponents(setLightboxSrc?: (src: string) => void) {
           )}
         </figure>
       ),
-      table: (props: any) => (
+      table: (props: ComponentPropsWithoutRef<"table">) => (
         <div className="my-8 overflow-x-auto rounded-lg border border-border bg-card shadow-md max-w-[80ch]">
           <table
             className="w-full text-left border-collapse font-sans text-[13.5px] md:text-[14px]"
@@ -331,28 +332,28 @@ export function useSharedMdxComponents(setLightboxSrc?: (src: string) => void) {
           />
         </div>
       ),
-      thead: (props: any) => (
+      thead: (props: ComponentPropsWithoutRef<"thead">) => (
         <thead
-          className="bg-muted border-b border-border text-foreground uppercase tracking-wider text-[11.5px] font-bold"
+          className="bg-muted border-b border-border text-foreground uppercase tracking-wider text-[12px] font-bold"
           {...props}
         />
       ),
-      tr: (props: any) => (
+      tr: (props: ComponentPropsWithoutRef<"tr">) => (
         <tr
           className="border-b border-border/50 last:border-0 even:bg-muted/30 hover:bg-muted/60 transition-colors duration-150"
           {...props}
         />
       ),
-      th: (props: any) => (
+      th: (props: ComponentPropsWithoutRef<"th">) => (
         <th
           className="px-4 py-3.5 font-bold text-foreground tracking-wide whitespace-nowrap"
           {...props}
         />
       ),
-      td: (props: any) => (
+      td: (props: ComponentPropsWithoutRef<"td">) => (
         <td className="px-4 py-3.5 text-foreground/80 align-top leading-relaxed" {...props} />
       ),
-      blockquote: (props: any) => (
+      blockquote: (props: ComponentPropsWithoutRef<"blockquote">) => (
         <div className="my-10 max-w-[80ch] relative group">
           <div className="absolute -left-4 top-0 bottom-0 w-1 bg-accent-secondary/50 rounded-full transition-all group-hover:bg-accent-secondary group-hover:shadow-[0_0_10px_rgba(var(--color-accent-secondary-rgb),0.5)]" />
           <blockquote
@@ -371,7 +372,15 @@ export function useSharedMdxComponents(setLightboxSrc?: (src: string) => void) {
       FileAttachment,
       FileButton,
       CodeExplorerModal,
-      Callout: ({ type, title, children }: any) => {
+      Callout: ({
+        type,
+        title,
+        children,
+      }: {
+        type?: string;
+        title?: string;
+        children?: ReactNode;
+      }) => {
         const t = (type || "info").toLowerCase();
         let colorTheme = {
           border: "border-accent-link/30",
@@ -429,9 +438,9 @@ export function useSharedMdxComponents(setLightboxSrc?: (src: string) => void) {
               className={`${colorTheme.bg} border-b ${colorTheme.border} px-4 py-2 flex items-center justify-between`}
             >
               <div
-                className={`flex items-center gap-2 font-mono text-[11px] font-bold uppercase tracking-wider ${colorTheme.text}`}
+                className={`flex items-center gap-2 font-mono text-[12px] font-bold uppercase tracking-wider ${colorTheme.text}`}
               >
-                <span className="flex items-center justify-center w-4 h-4 rounded-full border border-current text-[10px]">
+                <span className="flex items-center justify-center w-4 h-4 rounded-full border border-current text-[12px]">
                   {colorTheme.icon}
                 </span>
                 <span>{title || colorTheme.defaultTitle}</span>
@@ -448,23 +457,10 @@ export function useSharedMdxComponents(setLightboxSrc?: (src: string) => void) {
           </div>
         );
       },
-      CodeBlock: ({ language, title, children }: any) => {
-        return (
-          <div className="my-8 max-w-[75ch]">
-            {title && (
-              <div className="text-foreground/70 font-mono text-[11px] mb-1.5 uppercase tracking-widest flex items-center gap-2">
-                <span className="w-1.5 h-1.5 rounded-full bg-accent-primary"></span>
-                {title}
-              </div>
-            )}
-            <TerminalCode title={language}>{children}</TerminalCode>
-          </div>
-        );
-      },
-      Tabs: ({ children, className }: any) => {
+      Tabs: ({ children, className }: { children?: ReactNode; className?: string }) => {
         return <InteractiveTabs className={className}>{children}</InteractiveTabs>;
       },
-      Tab: ({ label, children }: any) => {
+      Tab: ({ label, children }: { label?: string; children?: ReactNode }) => {
         return <InteractiveTab label={label}>{children}</InteractiveTab>;
       },
       BufferOverflowVisualizer,

@@ -11,8 +11,8 @@ const TOP_FACTS = [
   },
   {
     label: "Root Vector",
-    value: "Laptop -> Container -> EIP-7702",
-    sub: "Zero private keys leaked",
+    value: "Engineers' computers -> own container -> signing service",
+    sub: "No evidence of leaked keys",
   },
 ];
 
@@ -32,12 +32,12 @@ export function BriefingSummaryCard() {
     >
       <div className="flex flex-wrap items-center justify-between gap-2 px-5 py-3.5 border-b border-border bg-red-500/10 font-mono">
         <div className="flex items-center gap-2">
-          <Activity className="h-4 w-4 text-red-600 dark:text-red-400" />
+          <Activity className="h-4 w-4 text-red-700 dark:text-red-400" />
           <span className="text-xs font-bold uppercase tracking-widest text-foreground">
             One-Page Executive Briefing: October 2026 Binance Heist
           </span>
         </div>
-        <span className="rounded border border-red-500/40 bg-red-500/15 px-2 py-0.5 text-[10px] font-bold uppercase text-red-700 dark:text-red-300">
+        <span className="rounded border border-red-500/40 bg-red-500/15 px-2 py-0.5 text-[12px] font-bold uppercase text-red-700 dark:text-red-300">
           Severity: Critical
         </span>
       </div>
@@ -47,9 +47,9 @@ export function BriefingSummaryCard() {
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5 font-mono">
           {TOP_FACTS.map((f) => (
             <div key={f.label} className="rounded-lg border border-border/70 bg-background/60 p-3">
-              <div className="text-[10px] uppercase text-muted-foreground">{f.label}</div>
+              <div className="text-[12px] uppercase text-muted-foreground">{f.label}</div>
               <div className="mt-1 text-xs font-bold text-foreground">{f.value}</div>
-              <div className="mt-0.5 text-[10.5px] font-sans text-muted-foreground">{f.sub}</div>
+              <div className="mt-0.5 text-[12px] font-sans text-muted-foreground">{f.sub}</div>
             </div>
           ))}
         </div>
@@ -57,7 +57,7 @@ export function BriefingSummaryCard() {
         {/* Visual Split: Chain Share + Final Ledger Status */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           <div className="rounded-lg border border-border/70 bg-background/40 p-4 space-y-2.5 font-mono">
-            <div className="text-[11px] font-bold uppercase tracking-wider text-muted-foreground">
+            <div className="text-[12px] font-bold uppercase tracking-wider text-muted-foreground">
               Haul by Network ($6.36B Gross)
             </div>
             {MINI_BARS.map((b) => (
@@ -79,30 +79,30 @@ export function BriefingSummaryCard() {
           </div>
 
           <div className="rounded-lg border border-border/70 bg-background/40 p-4 flex flex-col justify-between gap-2.5 font-mono text-xs">
-            <div className="text-[11px] font-bold uppercase tracking-wider text-muted-foreground">
-              Where the Money Stands (Nov 1, 2026)
+            <div className="text-[12px] font-bold uppercase tracking-wider text-muted-foreground">
+              Where the Money Stands (December 2026)
             </div>
 
             <div className="rounded border border-cyan-500/30 bg-cyan-500/[0.07] p-2.5 flex items-center justify-between">
               <span className="flex items-center gap-1.5 text-cyan-700 dark:text-cyan-300">
                 <Lock className="h-3.5 w-3.5" /> Frozen On-Chain
               </span>
-              <span className="font-bold text-cyan-700 dark:text-cyan-300">$2.70B - $3.00B</span>
+              <span className="font-bold text-cyan-700 dark:text-cyan-300">~$2.85B</span>
             </div>
 
             <div className="rounded border border-amber-500/30 bg-amber-500/[0.07] p-2.5 flex items-center justify-between">
               <span className="flex items-center gap-1.5 text-amber-700 dark:text-amber-300">
-                <Unlock className="h-3.5 w-3.5" /> Escaped (ETH & BTC)
+                <Unlock className="h-3.5 w-3.5" /> Not Frozen
               </span>
-              <span className="font-bold text-amber-700 dark:text-amber-300">$3.36B - $3.66B</span>
+              <span className="font-bold text-amber-700 dark:text-amber-300">~$3.5B</span>
             </div>
 
             <div className="rounded border border-emerald-500/30 bg-emerald-500/[0.07] p-2.5 flex items-center justify-between">
               <span className="flex items-center gap-1.5 text-emerald-700 dark:text-emerald-300">
-                <ShieldCheck className="h-3.5 w-3.5" /> Binance User Backstop
+                <ShieldCheck className="h-3.5 w-3.5" /> Binance Users
               </span>
               <span className="font-bold text-emerald-700 dark:text-emerald-300">
-                $6.34B Set Aside (Nov 1 Open)
+                Withdrawals fully open (Nov 26)
               </span>
             </div>
           </div>

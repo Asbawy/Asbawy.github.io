@@ -6,10 +6,14 @@ import { Play, RotateCcw, ChevronDown, ChevronUp, Copy, Check, Terminal, Zap } f
 export interface TerminalStep {
   /** Label shown in the step indicator (e.g. "Step 1/5") */
   label?: string;
+  /** Older name for `label` */
+  title?: string;
   /** The command being "executed" */
   command?: string;
   /** Lines of output, each with optional color */
-  output: OutputLine[];
+  output?: OutputLine[];
+  /** Older name for `output` */
+  lines?: OutputLine[];
   /** Delay before showing next step (ms) */
   delayAfter?: number;
 }
@@ -183,7 +187,7 @@ export function TerminalReplay({
             {phase === "idle" && (
               <button
                 onClick={runReplay}
-                className="flex items-center gap-1.5 px-3 py-1 rounded-md text-[11px] font-bold font-mono uppercase tracking-wider
+                className="flex items-center gap-1.5 px-3 py-1 rounded-md text-[12px] font-bold font-mono uppercase tracking-wider
                   bg-emerald-500/20 border border-emerald-500/40 text-emerald-400
                   hover:bg-emerald-500/30 hover:border-emerald-500/60 hover:shadow-[0_0_15px_rgba(16,185,129,0.2)]
                   transition-all duration-200 cursor-pointer"
@@ -194,7 +198,7 @@ export function TerminalReplay({
             )}
             {phase === "running" && (
               <div className="flex items-center gap-2">
-                <span className="flex items-center gap-1.5 text-[11px] font-mono text-yellow-400/80">
+                <span className="flex items-center gap-1.5 text-[12px] font-mono text-yellow-400/80">
                   <Zap className="h-3 w-3 animate-pulse" />
                   Executing...
                 </span>
@@ -203,7 +207,7 @@ export function TerminalReplay({
             {phase === "done" && (
               <button
                 onClick={handleReset}
-                className="flex items-center gap-1.5 px-3 py-1 rounded-md text-[11px] font-bold font-mono uppercase tracking-wider
+                className="flex items-center gap-1.5 px-3 py-1 rounded-md text-[12px] font-bold font-mono uppercase tracking-wider
                   bg-white/10 border border-white/20 text-white/70
                   hover:bg-white/15 hover:text-white transition-all duration-200 cursor-pointer"
               >
@@ -239,14 +243,14 @@ export function TerminalReplay({
                 const cmdToShow =
                   isTyping && step.command ? step.command.slice(0, typingIdx) : step.command || "";
                 const showStepOutput = isCurrentStep ? showOutput : true;
-                const stepLabel = step.label || (step as any).title;
-                const stepOutput: OutputLine[] = step.output || (step as any).lines || [];
+                const stepLabel = step.label || step.title;
+                const stepOutput: OutputLine[] = step.output || step.lines || [];
 
                 return (
                   <div key={idx} className="animate-in fade-in slide-in-from-bottom-2 duration-300">
                     {/* Step label */}
                     {stepLabel && (
-                      <div className="text-[10px] text-blue-400/60 uppercase tracking-widest font-bold mb-1">
+                      <div className="text-[12px] text-blue-400/60 uppercase tracking-widest font-bold mb-1">
                         {stepLabel}
                       </div>
                     )}
@@ -342,7 +346,7 @@ export function TerminalReplay({
             ) : (
               <ChevronDown className="h-3.5 w-3.5" />
             )}
-            <span className="uppercase tracking-widest font-bold text-[10px]">
+            <span className="uppercase tracking-widest font-bold text-[12px]">
               {showScript ? "Hide" : "View"} Full Script
             </span>
             <span className="flex-1" />
@@ -353,7 +357,7 @@ export function TerminalReplay({
                   handleCopyScript();
                 }}
                 className="flex items-center gap-1 px-2 py-0.5 rounded border border-white/10 bg-white/5
-                  text-[10px] text-white/40 hover:text-white/70 transition-colors cursor-pointer"
+                  text-[12px] text-white/40 hover:text-white/70 transition-colors cursor-pointer"
               >
                 {copied ? (
                   <Check className="h-3 w-3 text-emerald-400" />

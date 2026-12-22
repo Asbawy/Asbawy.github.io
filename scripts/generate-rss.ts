@@ -1,120 +1,43 @@
-/* eslint-disable @typescript-eslint/no-explicit-any */
-import { readdirSync, readFileSync, writeFileSync, mkdirSync, existsSync, statSync } from "node:fs";
-import { join } from "node:path";
+import { writeFileSync } from "node:fs";
+import { listContent } from "../build/content-meta.ts";
 
 const BASE_URL = "https://asbawy.com";
 
-function getFrontmatter(content: string) {
-  const match = content.match(/^---(?:\r?\n)([\s\S]*?)(?:\r?\n)---/);
-  if (!match) return {};
-  const lines = match[1].split(/\r?\n/);
-  const fm: Record<string, string> = {};
-  for (const line of lines) {
-    const colon = line.indexOf(":");
-    if (colon !== -1) {
-      const key = line.slice(0, colon).trim();
-      const val = line
-        .slice(colon + 1)
-        .trim()
-        .replace(/^"|"$/g, "");
-      fm[key] = val;
-    }
-  }
-  return fm;
-}
+const escapeXml = (s: string) =>
+  s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 
-async function main() {
-  const items: any[] = [];
+const items = listContent()
+  .map(({ path, file, data }) => {
+    if (!data.date) throw new Error(`${file} has no date`);
+    return { ...data, date: data.date, link: `${BASE_URL}${encodeURI(path)}` };
+  })
+  .sort((a, b) => b.date.localeCompare(a.date) || a.title.localeCompare(b.title));
 
-  // Posts
-  const postsDir = join(process.cwd(), "src/data/posts");
-  try {
-    if (existsSync(postsDir)) {
-      const postFiles = readdirSync(postsDir).filter((f) => f.endsWith(".mdx"));
-      for (const f of postFiles) {
-        const fullPath = join(postsDir, f);
-        if (statSync(fullPath).isFile()) {
-          const content = readFileSync(fullPath, "utf-8");
-          const fm = getFrontmatter(content);
-          if (fm.title) {
-            items.push({
-              title: fm.title,
-              description: fm.excerpt || "",
-              link: `${BASE_URL}/logs/${f.replace(/\.mdx$/, "")}`,
-              date: fm.date || new Date().toISOString(),
-            });
-          }
-        }
-      }
-    }
-  } catch (e) {
-    console.error("Error reading posts:", e);
-  }
+const toRfc822 = (date: string) => new Date(`${date}T00:00:00Z`).toUTCString();
 
-  // Cheatsheets
-  const cheatDir = join(process.cwd(), "src/data/cheatsheets");
-  try {
-    if (existsSync(cheatDir)) {
-      const cheatFiles = readdirSync(cheatDir, { recursive: true });
-      for (const f of cheatFiles) {
-        if (typeof f === "string" && f.endsWith(".mdx")) {
-          const fullPath = join(cheatDir, f);
-          if (statSync(fullPath).isFile()) {
-            const content = readFileSync(fullPath, "utf-8");
-            const fm = getFrontmatter(content);
-            if (fm.title) {
-              const normalized = f.replace(/\\/g, "/").replace(/\.mdx$/, "");
-              const escaped = normalized.split("/").map(encodeURIComponent).join("/");
-              items.push({
-                title: fm.title,
-                description: fm.excerpt || "",
-                link: `${BASE_URL}/cheatsheet/${escaped}`,
-                date: fm.date || new Date().toISOString(),
-              });
-            }
-          }
-        }
-      }
-    }
-  } catch (e) {
-    console.error("Error reading cheatsheets:", e);
-  }
-
-  // Sort by date desc
-  items.sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
-
-  const rssItems = items
-    .map(
-      (item) => `
-    <item>
-      <title><![CDATA[${item.title}]]></title>
-      <description><![CDATA[${item.description}]]></description>
-      <link>${item.link}</link>
-      <guid>${item.link}</guid>
-      <pubDate>${new Date(item.date).toUTCString()}</pubDate>
-    </item>
-  `,
-    )
-    .join("");
-
-  const xml = `<?xml version="1.0" encoding="UTF-8" ?>
-<rss version="2.0">
+const xml = `<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
     <title>Asbawy Blog</title>
-    <description>Security cheatsheets, quick references, and field notes by Asbawy.</description>
+    <description>Security research, CTF writeups and cheatsheets by Asbawy.</description>
     <link>${BASE_URL}</link>
-    <lastBuildDate>${new Date().toUTCString()}</lastBuildDate>
-    ${rssItems}
+    <language>en</language>
+    <atom:link href="${BASE_URL}/feed.xml" rel="self" type="application/rss+xml" />
+    <lastBuildDate>${toRfc822(items[0].date)}</lastBuildDate>
+${items
+  .map(
+    (item) => `    <item>
+      <title>${escapeXml(item.title)}</title>
+      <description>${escapeXml(item.excerpt ?? item.description ?? "")}</description>
+      <link>${item.link}</link>
+      <guid>${item.link}</guid>
+      <pubDate>${toRfc822(item.date)}</pubDate>
+    </item>`,
+  )
+  .join("\n")}
   </channel>
-</rss>`;
+</rss>
+`;
 
-  const outDir = join(process.cwd(), "public");
-  if (!existsSync(outDir)) {
-    mkdirSync(outDir, { recursive: true });
-  }
-
-  writeFileSync(join(outDir, "feed.xml"), xml);
-  console.log(`✓ feed.xml generated with ${items.length} items`);
-}
-
-main();
+writeFileSync("public/feed.xml", xml);
+console.log(`✓ feed.xml generated with ${items.length} items`);

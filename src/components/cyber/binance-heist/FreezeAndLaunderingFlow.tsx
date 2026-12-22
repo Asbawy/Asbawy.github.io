@@ -10,8 +10,8 @@ const FREEZE_BUCKETS = [
   },
   { label: "Circle (5:04 PM ET)", amount: ">$800M USDC", tone: "text-cyan-700 dark:text-cyan-300" },
   {
-    label: "Arbitrum, USD1 & RLUSD",
-    amount: "~$320M-$620M",
+    label: "Arbitrum, USD1, RLUSD & others",
+    amount: "Most of the last ~$450M",
     tone: "text-cyan-700 dark:text-cyan-300",
   },
   {
@@ -34,10 +34,10 @@ export const FreezeAndLaunderingFlow = memo(function FreezeAndLaunderingFlow() {
       <div className="p-5 border-b border-border bg-muted/20 space-y-3 font-mono">
         <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
           <span className="text-cyan-700 dark:text-cyan-300 font-bold flex items-center gap-1.5">
-            <Lock className="h-3.5 w-3.5" /> Frozen On-Chain: $2.70B - $3.00B (~45%)
+            <Lock className="h-3.5 w-3.5" /> Frozen On-Chain: ~$2.85B (~45%)
           </span>
           <span className="text-amber-700 dark:text-amber-300 font-bold flex items-center gap-1.5">
-            <Unlock className="h-3.5 w-3.5" /> Escaped & Unfreezable: $3.36B - $3.66B (~55%)
+            <Unlock className="h-3.5 w-3.5" /> Not Frozen: ~$3.5B (~55%)
           </span>
         </div>
 
@@ -52,7 +52,7 @@ export const FreezeAndLaunderingFlow = memo(function FreezeAndLaunderingFlow() {
               key={b.label}
               className="rounded-lg border border-border/60 bg-background/60 px-3 py-2"
             >
-              <div className="text-[10px] text-muted-foreground truncate">{b.label}</div>
+              <div className="text-[12px] text-muted-foreground truncate">{b.label}</div>
               <div className={`mt-0.5 text-xs font-bold ${b.tone}`}>{b.amount}</div>
             </div>
           ))}
@@ -63,7 +63,7 @@ export const FreezeAndLaunderingFlow = memo(function FreezeAndLaunderingFlow() {
       <div className="p-5 space-y-4">
         <div className="font-mono">
           <div className="text-xs font-bold uppercase tracking-wider text-foreground">
-            How North Korea Washes the Remaining $3.36B-$3.66B (Click Each Step)
+            How North Korea Washes the Remaining ~$3.5B (Click Each Step)
           </div>
         </div>
 
@@ -86,8 +86,8 @@ export const FreezeAndLaunderingFlow = memo(function FreezeAndLaunderingFlow() {
                     : "border-border/60 bg-background/40 text-muted-foreground hover:text-foreground"
                 }`}
               >
-                <div className="text-[10px] font-bold">STEP 0{s.step}</div>
-                <div className="mt-0.5 text-[11px] font-semibold text-foreground line-clamp-2">
+                <div className="text-[12px] font-bold">STEP 0{s.step}</div>
+                <div className="mt-0.5 text-[12px] font-semibold text-foreground line-clamp-2">
                   {s.title}
                 </div>
               </button>
@@ -108,7 +108,7 @@ export const FreezeAndLaunderingFlow = memo(function FreezeAndLaunderingFlow() {
 
           <div className="flex flex-wrap items-center gap-2 font-mono text-xs bg-muted/30 px-3 py-2 rounded border border-border/50">
             <span className="text-foreground/85">{stage.fromAsset}</span>
-            <ArrowRight className="h-3.5 w-3.5 text-amber-600 dark:text-amber-400 shrink-0" />
+            <ArrowRight className="h-3.5 w-3.5 text-amber-700 dark:text-amber-400 shrink-0" />
             <span className="text-amber-700 dark:text-amber-300 font-bold">{stage.toAsset}</span>
           </div>
 
@@ -117,9 +117,9 @@ export const FreezeAndLaunderingFlow = memo(function FreezeAndLaunderingFlow() {
           </p>
 
           <div className="flex items-start gap-2 text-xs font-sans text-cyan-700 dark:text-cyan-300 pt-0.5">
-            <ShieldAlert className="h-3.5 w-3.5 shrink-0 mt-0.5 text-cyan-600 dark:text-cyan-400" />
+            <ShieldAlert className="h-3.5 w-3.5 shrink-0 mt-0.5 text-cyan-700 dark:text-cyan-400" />
             <span>
-              <strong className="font-mono uppercase text-cyan-600 dark:text-cyan-400">
+              <strong className="font-mono uppercase text-cyan-700 dark:text-cyan-400">
                 How Defenders Fight Back:
               </strong>{" "}
               {stage.defenderAction}

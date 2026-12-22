@@ -4,6 +4,7 @@ import { ChevronRight, Home } from "lucide-react";
 export interface BreadcrumbItem {
   label: string;
   href?: string;
+  search?: Record<string, string>;
 }
 
 export function Breadcrumbs({ items }: { items: BreadcrumbItem[] }) {
@@ -24,10 +25,11 @@ export function Breadcrumbs({ items }: { items: BreadcrumbItem[] }) {
         const isLast = index === items.length - 1;
         return (
           <span key={index} className="flex items-center gap-1.5">
-            <ChevronRight className="w-3 h-3 text-muted-foreground/40 shrink-0" />
+            <ChevronRight className="w-3 h-3 text-muted-foreground shrink-0" />
             {item.href && !isLast ? (
               <Link
                 to={item.href}
+                search={item.search}
                 className="hover:text-emerald-500 dark:hover:text-emerald-400 transition-colors"
               >
                 {item.label}

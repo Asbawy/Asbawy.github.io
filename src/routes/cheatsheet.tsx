@@ -17,15 +17,6 @@ export const Route = createFileRoute("/cheatsheet")({
       view: search.view === "table" ? "table" : undefined,
     };
   },
-  head: () => ({
-    meta: [
-      { title: "Cheatsheets - Asbawy" },
-      {
-        name: "description",
-        content: "Security cheatsheets, command references, and tactical field notes by Asbawy.",
-      },
-    ],
-  }),
   component: CheatsheetLayout,
 });
 

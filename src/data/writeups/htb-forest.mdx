@@ -18,10 +18,10 @@ tags:
   - "Exchange Windows Permissions"
   - "Pass-the-Hash"
 excerpt: "An Easy Windows AD machine involving AS-REP Roasting, nested group ACL abuse (Account Operators → Exchange Windows Permissions → WriteDacl → DCSync), and pass-the-hash. Analysis powered by pharaohound."
-readTime: "12 min"
 retired: true
 rating: 4.0
 url: "https://asbawy.com/writeups/htb-forest"
+description: "Hack The Box Forest, step by step: AS-REP roasting gives a first login, then nested group permissions lead to DCSync and full control of the domain."
 ---
 
 import { Callout } from "@/components/Callout";
@@ -153,7 +153,7 @@ whoami
 type C:\Users\svc-alfresco\Desktop\user.txt
 ```
 
-<SpoilerFlag label="User Flag" flag="cdf5d67163996a6525986a67c956f1a2" />
+<SpoilerFlag label="User Flag" />
 
 ## Vulnerability Analysis with Pharaohound
 
@@ -355,7 +355,7 @@ whoami
 type C:\Users\Administrator\Desktop\root.txt
 ```
 
-<SpoilerFlag label="Root Flag" flag="dc2c27b1e1c663d0998370f48ce327c5" />
+<SpoilerFlag label="Root Flag" />
 
 
 ## References

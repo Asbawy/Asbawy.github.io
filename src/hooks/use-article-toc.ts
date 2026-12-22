@@ -2,7 +2,7 @@ import { startTransition, useEffect, useState } from "react";
 
 export type TocHeading = { id: string; title: string; level: number };
 
-export function useArticleToc(rootSelector: string, levels: number[] = [2], dependency?: any) {
+export function useArticleToc(rootSelector: string, levels: number[] = [2], dependency?: unknown) {
   const [headings, setHeadings] = useState<TocHeading[]>([]);
   const [activeId, setActiveId] = useState("");
 

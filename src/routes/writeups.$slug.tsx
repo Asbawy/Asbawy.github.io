@@ -1,19 +1,11 @@
-/* eslint-disable @typescript-eslint/no-explicit-any */
+import type { MdxProps } from "@/data/mdx";
+
 import { createFileRoute, Link, notFound, useNavigate } from "@tanstack/react-router";
-import { memo, Suspense, useMemo, useState } from "react";
+import { memo, Suspense, useState } from "react";
 import { CyberLayout, Panel, Tag, tagVariantFor, handleTagClick } from "@/components/cyber/Layout";
-import {
-  getWriteupMeta,
-  getWriteupContent,
-  writeupsMeta,
-  getWriteupComponent,
-} from "@/data/writeups";
+import { getWriteupMeta, getWriteupContent, getWriteupComponent } from "@/data/writeups";
 import { ArrowLeft, Swords, Flag, Server, Globe, Terminal, Cpu, Shield } from "lucide-react";
-import {
-  PlatformIcon,
-  CategoryIcon,
-  AutoScriptBadge,
-} from "@/components/cyber/WriteupComponents";
+import { PlatformIcon, CategoryIcon, AutoScriptBadge } from "@/components/cyber/WriteupComponents";
 import { ImageLightbox } from "@/components/cyber/ImageLightbox";
 import { ShareButtons } from "@/components/cyber/ShareButtons";
 import { AuthorBio } from "@/components/cyber/AuthorBio";
@@ -21,6 +13,9 @@ import { useSharedMdxComponents } from "@/components/cyber/SharedMdxComponents";
 import { useArticleToc } from "@/hooks/use-article-toc";
 import { TableOfContents } from "@/components/cyber/TableOfContents";
 import { ReadingProgress } from "@/components/cyber/ReadingProgress";
+import { NextReads } from "@/components/cyber/NextReads";
+import { MobileToc } from "@/components/cyber/MobileToc";
+import { articleJsonLd, pageHead } from "@/lib/seo";
 import { Breadcrumbs } from "@/components/cyber/Breadcrumbs";
 
 export const Route = createFileRoute("/writeups/$slug")({
@@ -37,49 +32,23 @@ export const Route = createFileRoute("/writeups/$slug")({
 
   head: ({ params }) => {
     const w = getWriteupMeta(params.slug);
-    const url = `https://asbawy.com/writeups/${params.slug}`;
-    return {
-      meta: w
-        ? [
-            { title: `${w.title} - Asbawy Blog` },
-            { name: "description", content: w.excerpt },
-            { property: "og:title", content: w.title },
-            { property: "og:description", content: w.excerpt },
-            { property: "og:type", content: "article" },
-            { property: "og:url", content: url },
-            { property: "og:image", content: "https://asbawy.com/eye-of-ra.png" },
-            { name: "twitter:card", content: "summary_large_image" },
-            { name: "twitter:image", content: "https://asbawy.com/eye-of-ra.png" },
-          ]
-        : [{ title: "Asbawy Blog" }],
-      links: [{ rel: "canonical", href: url }],
-      scripts: w
-        ? [
-            {
-              type: "application/ld+json",
-              children: JSON.stringify({
-                "@context": "https://schema.org",
-                "@type": "BlogPosting",
-                headline: w.title,
-                description: w.excerpt,
-                datePublished: w.date,
-                author: {
-                  "@type": "Person",
-                  name: "Asbawy",
-                  url: "https://asbawy.com",
-                },
-                publisher: {
-                  "@type": "Person",
-                  name: "Asbawy",
-                },
-                url,
-                mainEntityOfPage: { "@type": "WebPage", "@id": url },
-                keywords: w.tags.join(", "),
-              }),
-            },
-          ]
-        : [],
-    };
+    if (!w) return {};
+    const path = `/writeups/${params.slug}`;
+    return pageHead({
+      title: `${w.title} - Asbawy Blog`,
+      shareTitle: w.title,
+      description: w.description,
+      path,
+      type: "article",
+      jsonLd: articleJsonLd({
+        title: w.title,
+        description: w.description,
+        path,
+        published: w.date,
+        updated: w.updated,
+        tags: w.tags,
+      }),
+    });
   },
 
   notFoundComponent: () => (
@@ -95,7 +64,9 @@ export const Route = createFileRoute("/writeups/$slug")({
 
   errorComponent: ({ error }) => (
     <CyberLayout>
-      <div className="p-10 font-sans text-sm text-threat-high">// {error.message}</div>
+      <div className="p-10 font-sans text-sm text-threat-high">
+        // {error instanceof Error ? error.message : "Unknown error"}
+      </div>
     </CyberLayout>
   ),
   component: WriteupPage,
@@ -104,10 +75,10 @@ export const Route = createFileRoute("/writeups/$slug")({
 /* ── Platform config ─────────────────────────────────── */
 
 const platformConfig: Record<string, { color: string; icon: typeof Swords }> = {
-  HackTheBox: { color: "text-[#9FEF00]", icon: Swords },
-  TryHackMe: { color: "text-[#FF3E3E]", icon: Flag },
-  VulnHub: { color: "text-[#4FC3F7]", icon: Server },
-  CTF: { color: "text-[#FFD43B]", icon: Flag },
+  HackTheBox: { color: "text-lime-800 dark:text-[#9FEF00]", icon: Swords },
+  TryHackMe: { color: "text-red-700 dark:text-[#FF6B6B]", icon: Flag },
+  VulnHub: { color: "text-sky-700 dark:text-[#4FC3F7]", icon: Server },
+  CTF: { color: "text-yellow-700 dark:text-[#FFD43B]", icon: Flag },
   Other: { color: "text-[#C792EA]", icon: Globe },
 };
 
@@ -116,9 +87,9 @@ function difficultyColor(d: string) {
     case "Very Easy":
       return "text-[#00E5FF]";
     case "Easy":
-      return "text-[#9FEF00]";
+      return "text-lime-800 dark:text-[#9FEF00]";
     case "Medium":
-      return "text-[#FFD43B]";
+      return "text-yellow-700 dark:text-[#FFD43B]";
     case "Hard":
       return "text-[#FF4545]";
     case "Insane":
@@ -165,7 +136,7 @@ const MemoizedWriteupMdx = memo(function MemoizedWriteupMdx({
   components,
 }: {
   slug: string;
-  components: Record<string, any>;
+  components: MdxProps["components"];
 }) {
   const MDXContent = getWriteupComponent(slug) || (() => <div>Component not found</div>);
   return (
@@ -198,17 +169,6 @@ function WriteupPage() {
 
   const components = useSharedMdxComponents(setLightboxSrc);
 
-  // Related writeups (same platform or overlapping tags)
-  const relatedWriteups = useMemo(() => {
-    return writeupsMeta
-      .filter(
-        (w) =>
-          w.slug !== writeup.slug &&
-          (w.platform === writeup.platform || w.tags.some((t) => writeup.tags.includes(t))),
-      )
-      .slice(0, 4);
-  }, [writeup]);
-
   return (
     <CyberLayout>
       <ReadingProgress progress={progress} />
@@ -219,14 +179,15 @@ function WriteupPage() {
             { label: "Writeups", href: "/writeups" },
             {
               label: writeup.platform,
-              href: `/writeups?platform=${encodeURIComponent(writeup.platform)}`,
+              href: "/writeups",
+              search: { platform: writeup.platform },
             },
             { label: writeup.title },
           ]}
         />
         <Link
           to="/writeups"
-          className="inline-flex items-center gap-2 font-sans text-[11px] text-muted-foreground hover:text-foreground transition-colors mb-6"
+          className="inline-flex items-center gap-2 font-sans text-[12px] text-muted-foreground hover:text-foreground transition-colors mb-6"
         >
           <ArrowLeft className="h-3.5 w-3.5" /> cd ../writeups
         </Link>
@@ -237,16 +198,16 @@ function WriteupPage() {
             <div className="w-full rounded-xl border border-white/[0.08] bg-white/[0.02] p-6 mb-10 shadow-[0_0_15px_rgba(0,0,0,0.2)] relative overflow-hidden group">
               <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-transparent via-foreground/20 to-transparent opacity-50"></div>
 
-              <div className="font-sans text-[11px] flex flex-wrap items-center gap-3 mb-4 tracking-wider">
+              <div className="font-sans text-[12px] flex flex-wrap items-center gap-3 mb-4 tracking-wider">
                 <span className="text-muted-foreground">{writeup.date}</span>
-                <span className="text-foreground/20">·</span>
+                <span className="text-muted-foreground">·</span>
                 <span className={`flex items-center gap-1.5 ${config.color}`}>
                   <PlatformIcon platform={writeup.platform} className="h-4 w-4" />
                   {writeup.platform}
                 </span>
-                <span className="text-foreground/20">·</span>
+                <span className="text-muted-foreground">·</span>
                 <span className="text-muted-foreground">{writeup.type}</span>
-                <span className="text-foreground/20">·</span>
+                <span className="text-muted-foreground">·</span>
                 <span className="text-foreground/60">{writeup.readTime}</span>
               </div>
 
@@ -256,29 +217,29 @@ function WriteupPage() {
 
               <div className="flex flex-wrap items-center gap-3 mb-6">
                 <span
-                  className={`font-sans text-[11px] px-2.5 py-1 rounded border ${difficultyBg(
+                  className={`font-sans text-[12px] px-2.5 py-1 rounded border ${difficultyBg(
                     writeup.difficulty,
                   )} ${difficultyColor(writeup.difficulty)} uppercase font-bold tracking-widest`}
                 >
                   {writeup.difficulty}
                 </span>
                 {writeup.category && (
-                  <span className="flex items-center gap-1.5 font-sans text-[11px] px-2.5 py-1 rounded border border-purple-500/30 bg-purple-500/10 text-purple-300 uppercase font-bold tracking-widest">
+                  <span className="flex items-center gap-1.5 font-sans text-[12px] px-2.5 py-1 rounded border border-purple-500/30 bg-purple-500/10 text-purple-300 uppercase font-bold tracking-widest">
                     <CategoryIcon category={writeup.category} className="h-3.5 w-3.5" />
                     {writeup.category}
                   </span>
                 )}
                 {writeup.os && (
-                  <span className="flex items-center gap-1.5 font-sans text-[11px] px-2.5 py-1 rounded border border-white/10 bg-white/5 text-muted-foreground uppercase font-bold tracking-widest">
+                  <span className="flex items-center gap-1.5 font-sans text-[12px] px-2.5 py-1 rounded border border-white/10 bg-white/5 text-muted-foreground uppercase font-bold tracking-widest">
                     {osIcon(writeup.os)} {writeup.os}
                   </span>
                 )}
                 {writeup.retired !== undefined && (
                   <span
-                    className={`font-sans text-[10px] px-2 py-0.5 rounded border uppercase font-bold tracking-widest ${
+                    className={`font-sans text-[12px] px-2 py-0.5 rounded border uppercase font-bold tracking-widest ${
                       writeup.retired
                         ? "border-foreground/10 text-muted-foreground bg-white/5"
-                        : "border-[#9FEF00]/20 text-[#9FEF00] bg-[#9FEF00]/5"
+                        : "border-[#9FEF00]/20 text-lime-800 dark:text-[#9FEF00] bg-[#9FEF00]/5"
                     }`}
                   >
                     {writeup.retired ? "retired" : "active"}
@@ -306,7 +267,7 @@ function WriteupPage() {
 
             {/* Share */}
             <div className="mb-8 w-full max-w-[75ch]">
-              <ShareButtons title={writeup.title} slug={writeup.slug} />
+              <ShareButtons title={writeup.title} path={`/writeups/${writeup.slug}`} />
             </div>
 
             {/* MDX Content */}
@@ -316,12 +277,14 @@ function WriteupPage() {
 
             {/* Share bottom */}
             <div className="mt-16 w-full max-w-[75ch]">
-              <ShareButtons title={writeup.title} slug={writeup.slug} />
+              <ShareButtons title={writeup.title} path={`/writeups/${writeup.slug}`} />
             </div>
+
+            <NextReads path={`/writeups/${writeup.slug}`} />
 
             <AuthorBio />
 
-            <div className="mt-10 border-t border-panel-border pt-6 font-sans text-[11px] text-muted-foreground">
+            <div className="mt-10 border-t border-panel-border pt-6 font-sans text-[12px] text-muted-foreground">
               // end of writeup -{" "}
               <Link
                 to="/writeups"
@@ -374,29 +337,11 @@ function WriteupPage() {
                   )}
                 </div>
               </Panel>
-
-              {/* Related writeups */}
-              {relatedWriteups.length > 0 && (
-                <Panel title="related" className="mt-4">
-                  <ul className="space-y-2 text-xs">
-                    {relatedWriteups.map((w) => (
-                      <li key={w.slug}>
-                        <Link
-                          to="/writeups/$slug"
-                          params={{ slug: w.slug }}
-                          className="block text-muted-foreground hover:text-foreground transition-colors"
-                        >
-                          → {w.title}
-                        </Link>
-                      </li>
-                    ))}
-                  </ul>
-                </Panel>
-              )}
             </div>
           </aside>
         </div>
       </article>
+      <MobileToc headings={headings} activeId={activeHeading} />
       <ImageLightbox src={lightboxSrc} alt="Expanded image" onClose={() => setLightboxSrc(null)} />
     </CyberLayout>
   );

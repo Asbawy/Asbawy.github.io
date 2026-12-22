@@ -1,8 +1,7 @@
-import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import {
   Outlet,
   Link,
-  createRootRouteWithContext,
+  createRootRoute,
   useRouter,
   HeadContent,
   Scripts,
@@ -56,7 +55,7 @@ function NotFoundComponent() {
   );
 }
 
-function ErrorComponent({ error, reset }: { error: Error; reset: () => void }) {
+function ErrorComponent({ error, reset }: { error: unknown; reset: () => void }) {
   console.error(error);
   const router = useRouter();
 
@@ -91,7 +90,7 @@ function ErrorComponent({ error, reset }: { error: Error; reset: () => void }) {
   );
 }
 
-export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
+export const Route = createRootRoute({
   head: () => ({
     meta: [
       { charSet: "utf-8" },
@@ -102,17 +101,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         content: "Asbawy's personal blog - security research, dev logs, and tools.",
       },
       { name: "author", content: "Asbawy" },
-      { property: "og:title", content: "Asbawy Blog" },
-      {
-        property: "og:description",
-        content: "Asbawy's personal blog - security research, dev logs, and tools.",
-      },
-      { property: "og:type", content: "website" },
-      { property: "og:image", content: "https://asbawy.com/eye-of-ra.png" },
-      { property: "og:url", content: "https://asbawy.com" },
-      { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:site", content: "@Asbawy" },
-      { name: "twitter:image", content: "https://asbawy.com/eye-of-ra.png" },
       { name: "google-site-verification", content: "-wRV8UzJbo8W6toGN1s2sXQCwhjDhT_qUoeUTUCgt0g" },
     ],
     links: [
@@ -139,7 +128,6 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { rel: "icon", type: "image/svg+xml", href: "/favicon.svg" },
       { rel: "icon", type: "image/png", href: "/favicon.png" },
       { rel: "apple-touch-icon", href: "/favicon.png" },
-      { rel: "canonical", href: "https://asbawy.com" },
       {
         rel: "alternate",
         type: "application/rss+xml",
@@ -152,6 +140,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         src: "https://cloud.umami.is/script.js",
         defer: true,
         "data-website-id": "735888cd-b21c-4c63-9b06-6b99d656846d",
+        "data-domains": "asbawy.com",
       },
     ],
   }),
@@ -161,10 +150,14 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
   errorComponent: ErrorComponent,
 });
 
+// Runs before the first paint, so nobody sees a flash of the wrong colours.
+const THEME_SCRIPT = `(()=>{let t;try{t=localStorage.getItem("theme")}catch{}const l=t?t==="light":matchMedia("(prefers-color-scheme: light)").matches;const c=document.documentElement.classList;c.toggle("light",l);c.toggle("dark",!l)})()`;
+
 function RootShell({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en">
+    <html lang="en" className="dark" suppressHydrationWarning>
       <head>
+        <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
         <HeadContent />
       </head>
       <body>
@@ -177,12 +170,10 @@ function RootShell({ children }: { children: React.ReactNode }) {
 }
 
 function RootComponent() {
-  const { queryClient } = Route.useRouteContext();
-
   return (
-    <QueryClientProvider client={queryClient}>
+    <>
       <Outlet />
       <BackToTop />
-    </QueryClientProvider>
+    </>
   );
 }

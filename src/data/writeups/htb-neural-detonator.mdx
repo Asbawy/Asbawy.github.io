@@ -17,10 +17,10 @@ tags:
   - "Weights"
   - "Python"
 excerpt: "Reversing a malicious Keras model ('mlcious.keras') that hides a two-stage Python payload: a Lambda layer embedding a base64+marshal trampoline, a weight-derived XOR key, and an encrypted flag steganographically stored in a Dense layer's bias."
-readTime: "14 min"
 rating: 4.8
 hasAutoScript: true
 url: "https://asbawy.com/writeups/htb-neural-detonator"
+description: "Hack The Box Neural Detonator, step by step: take apart a malicious Keras model that hides Python code in a Lambda layer and data in its weights."
 ---
 
 import { Callout } from "@/components/Callout";
@@ -238,7 +238,7 @@ $ python3 autosolve/htb_neural_detonator_solve.py
 
 ## Flag Capture
 
-<SpoilerFlag label="HTB Challenge Flag" flag="HTB{d33p_l4y3r_d3t0n8}" />
+<SpoilerFlag label="HTB Challenge Flag" />
 
 ---
 
@@ -248,7 +248,7 @@ Here is an interactive replay of `htb_neural_detonator_solve.py` in action:
 
 <TerminalReplay
   title="htb_neural_detonator_solve.py"
-  flag="HTB{d33p_l4y3r_d3t0n8}"
+  flag="HTB{...}"
   flagSummary={[
     "Extracted the hidden Lambda code object from config.json inside the .keras archive.",
     "Derived the XOR key from SHA-1 of the seed_dense weights and decrypted both payload stages.",

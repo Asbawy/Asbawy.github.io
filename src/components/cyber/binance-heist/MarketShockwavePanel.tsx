@@ -4,48 +4,45 @@ import { TrendingDown, ShieldCheck } from "lucide-react";
 const MARKET_CARDS = [
   {
     asset: "Bitcoin (BTC)",
-    drop: "-5% Below $80,000",
+    drop: "About -4.5% Under $77,000",
     detail:
-      "Tumbled toward a six-week low near $76,400 ($76.4K-$77.9K) as $1.5B-$1.6B in mostly leveraged long bets liquidated.",
+      "Fell on Thursday evening while about $1.55B in leveraged bets, mostly long, were liquidated in 24 hours.",
   },
   {
     asset: "Coinbase (COIN)",
-    drop: "-11% to -12.5%",
-    detail:
-      "Hit by sector-wide custody shockwaves alongside Q3 revenue of $1.20B (narrowly missing consensus as transaction revenue fell 44% YoY).",
+    drop: "-10.6% at Friday's Close",
+    detail: "The hack came on top of a weak quarter: net revenue was down 34% to $1.16B.",
   },
   {
     asset: "Robinhood (HOOD)",
-    drop: "Sharp Sector Slide",
-    detail:
-      "Pressured by the crypto rout alongside a 55% YoY drop in Robinhood's Q3 crypto transaction revenue (down to $120M).",
+    drop: "-7.2% at Friday's Close",
+    detail: "Fell with the sector. Its crypto revenue was also 55% lower than a year earlier.",
   },
   {
-    asset: "Strategy (MSTR) & ETH",
-    drop: "MSTR -7% to -8% / ETH -5%+",
-    detail:
-      "Bitcoin-proxy equities and Ether slid together amid shifting Federal Reserve rate expectations and risk-off selling.",
+    asset: "Strategy (MSTR)",
+    drop: "-7.8% at Friday's Close",
+    detail: "Strategy holds a large amount of Bitcoin, so its share price moves with the coin.",
   },
 ];
 
 const SOLVENCY_STEPS = [
   {
     day: "Oct 31, 2026",
-    headline: "90%-95% Replenished ($6.34B Set Aside)",
+    headline: "About 90% Replenished",
     detail:
-      "Binance earmarked $6.34B across corporate treasury, futures insurance funds, and part of SAFU instead of waiting months for frozen USDT/USDC legal reissuance.",
+      "Binance covered the loss from its own funds instead of waiting for frozen coins to come back. The same update shared a proof-of-reserves snapshot.",
   },
   {
     day: "Nov 1, 2026",
     headline: "Phased Withdrawals Reopen Token by Token",
     detail:
-      "Unlike FTX's 2022 collapse over an $8B hole, phased customer payouts resumed Sunday after security checks.",
+      "Unlike FTX's 2022 collapse over an $8B hole, customer payouts started to return on Sunday, one token at a time.",
   },
   {
-    day: "Nov 2, 2026",
-    headline: "Proof-of-Reserves Verification Release",
+    day: "Nov 26, 2026",
+    headline: "Last Withdrawal Suspension Lifted",
     detail:
-      "Fresh PoR snapshot (taken Oct 31 at 00:00 UTC across 10 major tokens) faces scrutiny over 1:1 liquid backing and hot-wallet concentration caps.",
+      "Binance reported full coverage of the affected assets on November 12 and reopened the last withdrawals two weeks later.",
   },
 ];
 
@@ -62,15 +59,15 @@ export function MarketShockwavePanel() {
           <div className="text-xs font-bold uppercase tracking-widest text-foreground">
             Fallout Explorer: Market Contagion vs. Solvency Backstop
           </div>
-          <div className="text-[11px] text-muted-foreground font-sans">
-            Compare the immediate Wall Street / crypto sell-off against Binance's 72-hour rescue
+          <div className="text-[12px] text-muted-foreground font-sans">
+            Compare the immediate Wall Street / crypto sell-off against Binance's recovery
           </div>
         </div>
 
         <div
           role="group"
           aria-label="Impact view toggle"
-          className="inline-flex rounded-lg border border-border bg-background/70 p-0.5 font-mono text-[11px]"
+          className="inline-flex rounded-lg border border-border bg-background/70 p-0.5 font-mono text-[12px]"
         >
           <button
             type="button"
@@ -113,7 +110,7 @@ export function MarketShockwavePanel() {
             >
               <div className="flex items-center justify-between font-mono text-xs">
                 <span className="font-bold text-foreground">{c.asset}</span>
-                <span className="font-bold text-red-600 dark:text-red-400">{c.drop}</span>
+                <span className="font-bold text-red-700 dark:text-red-400">{c.drop}</span>
               </div>
               <p className="text-xs font-sans text-foreground/80 leading-relaxed m-0">{c.detail}</p>
             </div>

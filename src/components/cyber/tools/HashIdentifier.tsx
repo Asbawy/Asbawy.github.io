@@ -3,7 +3,12 @@ import { Search, Copy, Check, Terminal, Shield, Sparkles, Hash } from "lucide-re
 
 interface HashMatch {
   name: string;
-  category: "Operating System" | "Raw Digest" | "Kerberos / Active Directory" | "Web & CMS" | "Network / Equipment";
+  category:
+    | "Operating System"
+    | "Raw Digest"
+    | "Kerberos / Active Directory"
+    | "Web & CMS"
+    | "Network / Equipment";
   confidence: "High" | "Medium" | "Low";
   hashcatMode: string;
   johnFormat: string;
@@ -230,7 +235,10 @@ const SAMPLE_HASHES = [
   { label: "NTLM", hash: "b4b9b02e6f09a9bd760f388b67351e2b" },
   { label: "Kerberoast", hash: "$krb5tgs$23$*user$realm$test/spn*$a1b2c3d4e5f6..." },
   { label: "bcrypt", hash: "$2a$12$R9h/cIPz0gi.URNNXRkh2OPST9/PgBkqquzi.Ss7KIUgO2t0jWMUW" },
-  { label: "SHA-512", hash: "ba3253876aed6bc22d4a6ff53d8406c6ad864195ed144ab5c87621b6c233b548baeae6956df346ec8c17f5ea10f35ee3cbc514797ed7ddd3145464e2a0bab413" },
+  {
+    label: "SHA-512",
+    hash: "ba3253876aed6bc22d4a6ff53d8406c6ad864195ed144ab5c87621b6c233b548baeae6956df346ec8c17f5ea10f35ee3cbc514797ed7ddd3145464e2a0bab413",
+  },
 ];
 
 export function HashIdentifier() {
@@ -265,7 +273,7 @@ export function HashIdentifier() {
 
           {/* Preset Buttons */}
           <div className="flex items-center gap-1.5 flex-wrap">
-            <span className="text-[11px] font-mono text-muted-foreground mr-1">Samples:</span>
+            <span className="text-[12px] font-mono text-muted-foreground mr-1">Samples:</span>
             {SAMPLE_HASHES.map((sample) => (
               <button
                 key={sample.label}
@@ -307,9 +315,12 @@ export function HashIdentifier() {
 
         {matches.length === 0 ? (
           <div className="rounded-xl border border-dashed border-border bg-card/30 p-8 text-center space-y-2">
-            <p className="text-sm font-semibold text-muted-foreground">No recognized hash formats</p>
-            <p className="text-xs text-muted-foreground/60 max-w-md mx-auto">
-              Please check that the string contains valid hex characters or recognizable prefixes ($2a$, $krb5tgs$, etc.).
+            <p className="text-sm font-semibold text-muted-foreground">
+              No recognized hash formats
+            </p>
+            <p className="text-xs text-muted-foreground max-w-md mx-auto">
+              Please check that the string contains valid hex characters or recognizable prefixes
+              ($2a$, $krb5tgs$, etc.).
             </p>
           </div>
         ) : (
@@ -323,11 +334,11 @@ export function HashIdentifier() {
                 >
                   <div className="space-y-2">
                     <div className="flex items-center justify-between gap-2">
-                      <span className="text-[11px] font-mono px-2 py-0.5 rounded-md border border-cyan-500/30 bg-cyan-500/10 text-cyan-400 font-semibold">
+                      <span className="text-[12px] font-mono px-2 py-0.5 rounded-md border border-cyan-500/30 bg-cyan-500/10 text-cyan-400 font-semibold">
                         {m.category}
                       </span>
                       <span
-                        className={`text-[10px] font-mono uppercase px-2 py-0.5 rounded-full border ${
+                        className={`text-[12px] font-mono uppercase px-2 py-0.5 rounded-full border ${
                           m.confidence === "High"
                             ? "bg-emerald-500/15 text-emerald-400 border-emerald-500/30"
                             : "bg-amber-500/15 text-amber-400 border-amber-500/30"
@@ -350,11 +361,15 @@ export function HashIdentifier() {
                   <div className="pt-3 border-t border-border space-y-2">
                     <div className="grid grid-cols-2 gap-2 text-xs font-mono">
                       <div className="bg-background/60 p-2 rounded-lg border border-border">
-                        <span className="text-[10px] text-muted-foreground block uppercase">Hashcat Mode</span>
+                        <span className="text-[12px] text-muted-foreground block uppercase">
+                          Hashcat Mode
+                        </span>
                         <span className="text-cyan-400 font-bold">-m {m.hashcatMode}</span>
                       </div>
                       <div className="bg-background/60 p-2 rounded-lg border border-border">
-                        <span className="text-[10px] text-muted-foreground block uppercase">John Format</span>
+                        <span className="text-[12px] text-muted-foreground block uppercase">
+                          John Format
+                        </span>
                         <span className="text-emerald-400 font-bold">--format={m.johnFormat}</span>
                       </div>
                     </div>

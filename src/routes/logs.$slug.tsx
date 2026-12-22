@@ -1,17 +1,20 @@
-/* eslint-disable @typescript-eslint/no-explicit-any */
+import type { MdxProps } from "@/data/mdx";
+
 import { createFileRoute, Link, notFound, useNavigate } from "@tanstack/react-router";
 import { memo, Suspense, useState } from "react";
-import { CyberLayout, Panel, Tag, tagVariantFor, handleTagClick } from "@/components/cyber/Layout";
-import { getPostMeta, getPostContent, postsMeta, getPostComponent } from "@/data/posts";
+import { CyberLayout, Tag, tagVariantFor, handleTagClick } from "@/components/cyber/Layout";
+import { getPostMeta, getPostContent, getPostComponent } from "@/data/posts";
 import { ArrowLeft } from "lucide-react";
 import { ImageLightbox } from "@/components/cyber/ImageLightbox";
 import { ShareButtons } from "@/components/cyber/ShareButtons";
 import { AuthorBio } from "@/components/cyber/AuthorBio";
-import { getRelatedPosts } from "@/lib/related-posts";
 import { useArticleToc } from "@/hooks/use-article-toc";
 import { TableOfContents } from "@/components/cyber/TableOfContents";
 import { useSharedMdxComponents } from "@/components/cyber/SharedMdxComponents";
 import { ReadingProgress } from "@/components/cyber/ReadingProgress";
+import { NextReads } from "@/components/cyber/NextReads";
+import { MobileToc } from "@/components/cyber/MobileToc";
+import { articleJsonLd, pageHead } from "@/lib/seo";
 import { Breadcrumbs } from "@/components/cyber/Breadcrumbs";
 
 export const Route = createFileRoute("/logs/$slug")({
@@ -28,49 +31,23 @@ export const Route = createFileRoute("/logs/$slug")({
 
   head: ({ params }) => {
     const p = getPostMeta(params.slug);
-    const url = `https://asbawy.com/logs/${params.slug}`;
-    return {
-      meta: p
-        ? [
-            { title: `${p.title} - Asbawy Blog` },
-            { name: "description", content: p.excerpt },
-            { property: "og:title", content: p.title },
-            { property: "og:description", content: p.excerpt },
-            { property: "og:type", content: "article" },
-            { property: "og:url", content: url },
-            { property: "og:image", content: "https://asbawy.com/eye-of-ra.png" },
-            { name: "twitter:card", content: "summary_large_image" },
-            { name: "twitter:image", content: "https://asbawy.com/eye-of-ra.png" },
-          ]
-        : [{ title: "Asbawy Blog" }],
-      links: [{ rel: "canonical", href: url }],
-      scripts: p
-        ? [
-            {
-              type: "application/ld+json",
-              children: JSON.stringify({
-                "@context": "https://schema.org",
-                "@type": "BlogPosting",
-                headline: p.title,
-                description: p.excerpt,
-                datePublished: p.date,
-                author: {
-                  "@type": "Person",
-                  name: "Asbawy",
-                  url: "https://asbawy.com",
-                },
-                publisher: {
-                  "@type": "Person",
-                  name: "Asbawy",
-                },
-                url,
-                mainEntityOfPage: { "@type": "WebPage", "@id": url },
-                keywords: p.tags.join(", "),
-              }),
-            },
-          ]
-        : [],
-    };
+    if (!p) return {};
+    const path = `/logs/${params.slug}`;
+    return pageHead({
+      title: `${p.title} - Asbawy Blog`,
+      shareTitle: p.title,
+      description: p.description,
+      path,
+      type: "article",
+      jsonLd: articleJsonLd({
+        title: p.title,
+        description: p.description,
+        path,
+        published: p.date,
+        updated: p.updated,
+        tags: p.tags,
+      }),
+    });
   },
 
   notFoundComponent: () => (
@@ -86,7 +63,9 @@ export const Route = createFileRoute("/logs/$slug")({
 
   errorComponent: ({ error }) => (
     <CyberLayout>
-      <div className="p-10 font-sans text-sm text-threat-high">// {error.message}</div>
+      <div className="p-10 font-sans text-sm text-threat-high">
+        // {error instanceof Error ? error.message : "Unknown error"}
+      </div>
     </CyberLayout>
   ),
   component: PostPage,
@@ -97,7 +76,7 @@ const MemoizedPostMdx = memo(function MemoizedPostMdx({
   components,
 }: {
   slug: string;
-  components: Record<string, any>;
+  components: MdxProps["components"];
 }) {
   const MDXContent = getPostComponent(slug) || (() => <div>Component not found</div>);
   return (
@@ -131,37 +110,44 @@ function PostPage() {
             { label: "Logs", href: "/logs" },
             {
               label: post.category || "Research",
-              href: `/logs?q=${encodeURIComponent(post.category || "")}`,
+              href: "/logs",
+              search: { cat: post.category },
             },
             { label: post.title },
           ]}
         />
         <Link
           to="/logs"
-          className="inline-flex items-center gap-2 font-sans text-[11px] text-muted-foreground hover:text-foreground transition-colors mb-2"
+          className="inline-flex items-center gap-2 font-sans text-[12px] text-muted-foreground hover:text-foreground transition-colors mb-2"
         >
           <ArrowLeft className="h-3.5 w-3.5" /> cd ../logs
         </Link>
 
         <div className="mt-6 grid grid-cols-1 lg:grid-cols-[1fr_280px] gap-10">
           <div className="min-w-0">
-            <div className="font-sans text-[11px] flex flex-wrap items-center gap-3">
+            <div className="font-sans text-[12px] flex flex-wrap items-center gap-3">
               <span className="text-muted-foreground">{post.date}</span>
-              <span className="text-foreground/20">·</span>
+              {post.updated && post.updated !== post.date && (
+                <>
+                  <span className="text-muted-foreground">·</span>
+                  <span className="text-foreground">Updated {post.updated}</span>
+                </>
+              )}
+              <span className="text-muted-foreground">·</span>
               <span className="text-accent-primary">{post.category?.toLowerCase()}</span>
-              <span className="text-foreground/20">·</span>
+              <span className="text-muted-foreground">·</span>
               <span className="text-accent-link">{post.readTime}</span>
               {post.severity && (
                 <>
-                  <span className="text-foreground/20">·</span>
+                  <span className="text-muted-foreground">·</span>
                   <span
                     className={
                       post.severity?.toLowerCase() === "critical"
-                        ? "text-[#FF5252]"
+                        ? "text-red-700 dark:text-[#FF5252]"
                         : post.severity?.toLowerCase() === "high"
-                          ? "text-[#FF7043]"
+                          ? "text-orange-700 dark:text-[#FF7043]"
                           : post.severity?.toLowerCase() === "medium"
-                            ? "text-[#FFD43B]"
+                            ? "text-yellow-700 dark:text-[#FFD43B]"
                             : "text-[#00D4AA]"
                     }
                   >
@@ -193,7 +179,7 @@ function PostPage() {
 
             {/* Share Buttons - Top */}
             <div className="mt-5">
-              <ShareButtons title={post.title} slug={post.slug} />
+              <ShareButtons title={post.title} path={`/logs/${post.slug}`} />
             </div>
 
             {/* MDX Content */}
@@ -203,13 +189,15 @@ function PostPage() {
 
             {/* Share Buttons - Bottom */}
             <div className="mt-10">
-              <ShareButtons title={post.title} slug={post.slug} />
+              <ShareButtons title={post.title} path={`/logs/${post.slug}`} />
             </div>
+
+            <NextReads path={`/logs/${post.slug}`} />
 
             {/* Author Bio */}
             <AuthorBio />
 
-            <div className="mt-10 border-t border-panel-border pt-6 font-sans text-[11px] text-muted-foreground">
+            <div className="mt-10 border-t border-panel-border pt-6 font-sans text-[12px] text-muted-foreground">
               // end of post -{" "}
               <Link
                 to="/logs"
@@ -226,28 +214,11 @@ function PostPage() {
               <div className="glass-panel p-4 rounded-xl border border-white/[0.08] shadow-[0_0_20px_rgba(0,0,0,0.3)] relative overflow-hidden">
                 <TableOfContents headings={headings} activeId={activeHeading} progress={progress} />
               </div>
-
-              {getRelatedPosts(post, postsMeta).length > 0 && (
-                <Panel title="related" className="mt-4">
-                  <ul className="space-y-2 text-xs">
-                    {getRelatedPosts(post, postsMeta).map((p) => (
-                      <li key={p.slug}>
-                        <Link
-                          to="/logs/$slug"
-                          params={{ slug: p.slug }}
-                          className="block text-muted-foreground hover:text-foreground transition-colors"
-                        >
-                          → {p.title}
-                        </Link>
-                      </li>
-                    ))}
-                  </ul>
-                </Panel>
-              )}
             </div>
           </aside>
         </div>
       </article>
+      <MobileToc headings={headings} activeId={activeHeading} />
       <ImageLightbox src={lightboxSrc} alt="Expanded image" onClose={() => setLightboxSrc(null)} />
     </CyberLayout>
   );

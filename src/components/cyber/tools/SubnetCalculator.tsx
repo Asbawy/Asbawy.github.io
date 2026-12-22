@@ -14,12 +14,7 @@ function ipToInt(ip: string): number | null {
 }
 
 function intToIp(int: number): string {
-  return [
-    (int >>> 24) & 255,
-    (int >>> 16) & 255,
-    (int >>> 8) & 255,
-    int & 255,
-  ].join(".");
+  return [(int >>> 24) & 255, (int >>> 16) & 255, (int >>> 8) & 255, int & 255].join(".");
 }
 
 function intToBinary(int: number): string {
@@ -59,8 +54,8 @@ export function SubnetCalculator() {
     const ipInt = ipToInt(ip);
     if (ipInt === null) return null;
 
-    const maskInt = cidr === 0 ? 0 : ((0xffffffff << (32 - cidr)) >>> 0);
-    const wildcardInt = (~maskInt) >>> 0;
+    const maskInt = cidr === 0 ? 0 : (0xffffffff << (32 - cidr)) >>> 0;
+    const wildcardInt = ~maskInt >>> 0;
     const networkInt = (ipInt & maskInt) >>> 0;
     const broadcastInt = (ipInt | wildcardInt) >>> 0;
 
@@ -126,7 +121,7 @@ export function SubnetCalculator() {
 
           {/* Quick CIDR Pills */}
           <div className="flex items-center gap-1 flex-wrap">
-            <span className="text-[11px] font-mono text-muted-foreground mr-1">Prefix:</span>
+            <span className="text-[12px] font-mono text-muted-foreground mr-1">Prefix:</span>
             {quickCidrs.map((c) => (
               <button
                 key={c}
@@ -238,7 +233,7 @@ export function SubnetCalculator() {
                 key={item.key}
                 className="rounded-xl border border-border bg-card p-4 flex flex-col justify-between space-y-2 hover:border-emerald-500/30 transition-all"
               >
-                <div className="text-[11px] font-mono uppercase tracking-wider text-muted-foreground">
+                <div className="text-[12px] font-mono uppercase tracking-wider text-muted-foreground">
                   {item.label}
                 </div>
                 <div className="flex items-center justify-between gap-2">
@@ -284,7 +279,7 @@ export function SubnetCalculator() {
               <div className="space-y-2">
                 {/* IP Bits */}
                 <div className="flex items-center gap-4">
-                  <span className="w-16 text-muted-foreground shrink-0 uppercase text-[10px]">
+                  <span className="w-16 text-muted-foreground shrink-0 uppercase text-[12px]">
                     IP Bits:
                   </span>
                   <div className="flex gap-2 text-sm tracking-widest font-bold">
@@ -304,7 +299,7 @@ export function SubnetCalculator() {
                               </span>
                             );
                           })}
-                          {oct < 3 && <span className="text-muted-foreground/40 mx-1">.</span>}
+                          {oct < 3 && <span className="text-muted-foreground mx-1">.</span>}
                         </span>
                       );
                     })}
@@ -313,10 +308,10 @@ export function SubnetCalculator() {
 
                 {/* Mask Bits */}
                 <div className="flex items-center gap-4">
-                  <span className="w-16 text-muted-foreground shrink-0 uppercase text-[10px]">
+                  <span className="w-16 text-muted-foreground shrink-0 uppercase text-[12px]">
                     Mask Bits:
                   </span>
-                  <div className="flex gap-2 text-sm tracking-widest text-muted-foreground/60">
+                  <div className="flex gap-2 text-sm tracking-widest text-muted-foreground">
                     {[0, 1, 2, 3].map((oct) => {
                       const octetBits = parsed.binaryMask.slice(oct * 8, (oct + 1) * 8);
                       return (
@@ -327,13 +322,13 @@ export function SubnetCalculator() {
                             return (
                               <span
                                 key={bitIdx}
-                                className={isNet ? "text-emerald-500/70" : "text-muted-foreground/30"}
+                                className={isNet ? "text-emerald-500/70" : "text-muted-foreground"}
                               >
                                 {bit}
                               </span>
                             );
                           })}
-                          {oct < 3 && <span className="text-muted-foreground/40 mx-1">.</span>}
+                          {oct < 3 && <span className="text-muted-foreground mx-1">.</span>}
                         </span>
                       );
                     })}

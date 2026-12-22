@@ -10,11 +10,11 @@ tags:
   - "Hardware"
 severity: "Low"
 excerpt: 'An analysis of the IDF''s captured "Olar" secure smartphone in Syria, detailing its hardware, MDM-enforced kiosk hardening, ORION C4I payload, and the incident''s OPSEC implications.'
-readTime: "30 min"
 url: "https://asbawy.com/logs/olar-device-forensics"
+description: "An analysis of the captured Olar secure smartphone: its hardware, locked-down Android setup, command software, and what the loss means for field security."
 ---
 
-![Banner](https://i.imgur.com/HhH0Do6.jpeg)
+![Banner](/images/olar-device-forensics/HhH0Do6.webp)
 
 ## TL;DR
 
@@ -27,7 +27,7 @@ url: "https://asbawy.com/logs/olar-device-forensics"
 
 ## Introduction
 
-![Real device](https://i.imgur.com/rjJgW8k.jpeg)
+![Real device](/images/olar-device-forensics/rjJgW8k.webp)
 
 The fallback of the Israeli army and digital OPSEC produced a high-signal intelligence event in the southern Syrian village of Abdeen, in Daraa province, when IDF Ground Forces operators dropped a secure tactical smartphone amid armed clashes during a recent operational raid. The device was recovered by Syrian civilians, and footage of the device circulated on open-source channels within hours, prompting an immediate IDF security response that included encryption key revocation and access code rotation.
 
@@ -127,7 +127,7 @@ The kiosk is a speed bump against an opportunistic finder. It is not a defense a
 
 ### Asio Technologies and ORION
 
-![ORION Tactical Mission Enhancement System](https://i.imgur.com/cVxU9gr.png)
+![ORION Tactical Mission Enhancement System](/images/olar-device-forensics/cVxU9gr.webp)
 
 The software payload running on the captured device is the **ORION Tactical Mission Enhancement System**, developed by Asio Technologies and known within the IDF under the project designator **"Olar"** (אול"ר) or, in field parlance, **"Amud"** (עמוד, "pillar"). Asio Technologies is an Israeli electronics firm with a product portfolio spanning tactical situational awareness, command and control, and aerial intelligence dissemination. ORION is their flagship dismounted-soldier C4I product, and the presence of the ASIO logo on the back of the captured device is a direct manufacturer-and-program attribution.
 

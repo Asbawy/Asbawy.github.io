@@ -13,9 +13,9 @@ tags:
   - "SSRF"
   - "Spring Boot Actuators"
 excerpt: "A comprehensive writeup for the TryHackMe El Bandito machine, covering WebSocket Request Smuggling via SSRF to access restricted Spring Boot Actuators, and exploiting a chat application to capture a user's cookie via HTTP Request Smuggling."
-readTime: "15 min"
 rating: 4
 url: "https://asbawy.com/writeups/thm-elbandito"
+description: "TryHackMe El Bandito, step by step: WebSocket smuggling opens hidden Spring Boot pages, then HTTP request smuggling steals a cookie from a chat app."
 ---
 
 import { Callout } from "@/components/Callout";
@@ -238,7 +238,7 @@ PORT     STATE SERVICE VERSION
 
 Visiting the application on port 8080 reveals a "Services" page and a "Burn Token" page.
 
-![Port 8080 Web Application](https://i.imgur.com/emZoNmK.png)
+![Port 8080 Web Application](/images/thm-elbandito/emZoNmK.webp)
 
 Looking at the source code of the "Burn Token" page, we notice references to a WebSocket connection (`/ws`).
 
@@ -312,7 +312,7 @@ We can identify standard Spring Boot Actuator paths, but they return a `403 Forb
 
 On the "/Services" page, there is an online status checker that makes requests to URLs (e.g., `http://bandito.websocket.thm`). Intercepting this request in Burp Suite reveals an SSRF vulnerability at the `/isOnline?url=` endpoint.
 
-![SSRF Testing](https://i.imgur.com/nFgrtXe.png)
+![SSRF Testing](/images/thm-elbandito/nFgrtXe.webp)
 
 ### Bypassing Nginx via WebSocket Upgrade
 
@@ -423,7 +423,7 @@ Host: 10.113.175.15:8080
 
 ```
 
-![Burp Suite SSRF Smuggling](https://i.imgur.com/Z1PT4Vt.png)
+![Burp Suite SSRF Smuggling](/images/thm-elbandito/Z1PT4Vt.webp)
 
 ### Extracting Credentials and Flag 1
 
@@ -455,7 +455,7 @@ By smuggling requests to these endpoints, we can retrieve a set of credentials a
 
 <Callout type="warning">**Credentials Found:** `hAckLIEN:YouCanCatchUsInYourDreams404`</Callout>
 
-<SpoilerFlag label="Admin Flag (Flag 1)" flag="THM{:::MY_DECLINATION:+62°_14'_31.4'':::}" />
+<SpoilerFlag label="Admin Flag (Flag 1)" />
 
 ---
 
@@ -467,7 +467,7 @@ Moving back to port 80, the main page appears empty, but checking the source cod
 
 Using the credentials harvested from port 8080 (`hAckLIEN:YouCanCatchUsInYourDreams404`), we log into a chat application interface.
 
-![Chat Application](https://i.imgur.com/H3GuouC.png)
+![Chat Application](/images/thm-elbandito/H3GuouC.webp)
 
 ### Cookie Hijacking via Request Smuggling
 
@@ -499,13 +499,13 @@ data=
   and set the `Content-Length` manually to a high range (e.g., 900).
 </Callout>
 
-![Burp Suite Request Smuggling](https://i.imgur.com/IhNjs2I.png)
+![Burp Suite Request Smuggling](/images/thm-elbandito/IhNjs2I.webp)
 
 Once the bot processes the smuggled request, the hijacked cookie appears in our chat window, revealing the final flag.
 
-![Flag 2 Captured](https://i.imgur.com/TIzHbr2.png)
+![Flag 2 Captured](/images/thm-elbandito/TIzHbr2.webp)
 
-<SpoilerFlag label="User Cookie Flag (Flag 2)" flag="THM{¡!¡RIGHT_ASCENSION_12h_36m_25.46s!¡!}" />
+<SpoilerFlag label="User Cookie Flag (Flag 2)" />
 
 ---
 

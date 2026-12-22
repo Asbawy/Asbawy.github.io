@@ -4,7 +4,9 @@
   font-weight: 400 700;
   font-display: swap;
   src: url("/fonts/inter-latin.woff2") format("woff2");
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
+    U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 
 @font-face {
@@ -13,7 +15,9 @@
   font-weight: 400 700;
   font-display: swap;
   src: url("/fonts/jetbrains-mono-latin.woff2") format("woff2");
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
+    U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 
 @import "tailwindcss" source(none);
@@ -94,11 +98,11 @@
   --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
 }
 
-/* â”€â”€ Custom Dark Theme (Default) â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
+/* ── Custom Dark Theme (Default) ────────────────────────────────── */
 :root {
   --radius: 0.625rem;
 
-  /* ðŸŽ¨ User Base Theme Colors - Minimalist Retro */
+  /* User Base Theme Colors - Minimalist Retro */
   --bg-primary: #09090b;
   /* zinc-950 */
   --bg-secondary: #141417;
@@ -120,8 +124,8 @@
   /* zinc-100 */
   --text-secondary: #a1a1aa;
   /* zinc-400 */
-  --text-muted: #71717a;
-  /* zinc-500 */
+  --text-muted: #8b8b95;
+  /* 5.4:1 or better on every dark surface */
   --text-heading: #fafafa;
   /* zinc-50 */
 
@@ -180,7 +184,7 @@
   --code-option: #bb9af7;
   --code-pipe: #c0caf5;
   --code-string: #9ece6a;
-  --code-comment: #565f89;
+  --code-comment: #8089b3;
   --code-number: #ff9e64;
   --code-keyword: #bb9af7;
   --code-builtin: #7dcfff;
@@ -209,7 +213,7 @@
   --sidebar-ring: var(--accent-primary);
 }
 
-/* â”€â”€ Light Mode â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
+/* ── Light Mode ────────────────────────────────── */
 .light {
   --radius: 0.625rem;
   --bg-primary: #f4f4f6;
@@ -233,12 +237,12 @@
   /* zinc-600 - crisp contrast on white/light gray! */
   --text-heading: #09090b;
 
-  --accent-primary: #059669;
-  /* emerald-600 */
-  --accent-secondary: #c026d3;
-  /* fuchsia-600 */
-  --accent-link: #0891b2;
-  /* cyan-600 */
+  --accent-primary: #03694b;
+  /* between emerald-700 and 800, readable on grey code too */
+  --accent-secondary: #a21caf;
+  /* fuchsia-700 */
+  --accent-link: #0e7490;
+  /* cyan-700 */
 
   --tag-bg-opacity: 0.12;
   --tag-border-opacity: 0.25;
@@ -288,7 +292,7 @@
   --sidebar-ring: var(--accent-primary);
 
   --code-bg: #ece8df;
-  --code-command: #0891b2;
+  --code-command: #0e7490;
   --code-option: #7c3aed;
   --code-pipe: #3b3c37;
   --code-string: #b45309;
@@ -297,112 +301,57 @@
   --code-keyword: #7c3aed;
   --code-builtin: #2563eb;
   --code-variable: #3b3c37;
-  --code-url: #2980b9;
+  --code-url: #1f6391;
   --code-path: #6a6a64;
-  --code-ip: #d97706;
+  --code-ip: #b45309;
   --code-redirect: #c0392b;
   --code-cmdlet: #2563eb;
-  --code-psvar: #d97706;
+  --code-psvar: #b45309;
   --code-prompt: #dc2626;
-}
 
-/* â”€â”€ Dark Mode Class override â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
-.dark {
-  --radius: 0.625rem;
-  --bg-primary: #09090b;
-  --bg-secondary: #18181b;
-  --bg-card: #09090b;
-  --bg-card-hover: #18181b;
-  --bg-navbar: #09090b;
-  --border: #27272a;
-  --border-subtle: #18181b;
-
-  /* Glassmorphism Variables */
-  --glass-bg: #09090b;
-  --glass-border: #27272a;
-  --glass-shadow: rgba(0, 0, 0, 0.5);
-
-  --text-primary: #f4f4f5;
-  --text-secondary: #a1a1aa;
-  --text-muted: #71717a;
-  --text-heading: #fafafa;
-
-  --accent-primary: #34d399;
-  --accent-secondary: #e879f9;
-  --accent-link: #22d3ee;
-
-  --tag-bg-opacity: 0.12;
-  --tag-border-opacity: 0.25;
-  --tag-radius: 6px;
-  --tag-padding: 3px 10px;
-  --tag-font-size: 11px;
-  --tag-font-weight: 600;
-  --tag-text-transform: uppercase;
-  --tag-letter-spacing: 0.5px;
-
-  --background: var(--bg-primary);
-  --foreground: var(--text-primary);
-  --card: var(--bg-card);
-  --card-foreground: var(--text-primary);
-  --popover: var(--bg-card);
-  --popover-foreground: var(--text-primary);
-
-  --primary: var(--accent-primary);
-  --primary-foreground: var(--bg-primary);
-  --secondary: var(--bg-secondary);
-  --secondary-foreground: var(--text-secondary);
-  --muted: var(--bg-secondary);
-  --muted-foreground: var(--text-muted);
-
-  --accent: var(--accent-secondary);
-  --accent-foreground: var(--bg-primary);
-
-  --destructive: #c0392b;
-  --destructive-foreground: var(--text-primary);
-
-  --border-var: var(--border);
-  --input: var(--bg-secondary);
-  --ring: var(--accent-primary);
-
-  --neon-green: var(--accent-primary);
-  --neon-blue: var(--accent-secondary);
-  --panel: var(--bg-card);
-  --panel-border: var(--border);
-  --threat-low: var(--accent-primary);
-  --threat-mid: var(--accent-secondary);
-  --threat-high: #c0392b;
-  --gold: #d4c9a8;
-  --code-command: #73daca;
-  --code-option: #bb9af7;
-  --code-pipe: #c0caf5;
-  --code-string: #9ece6a;
-  --code-comment: #565f89;
-  --code-number: #ff9e64;
-  --code-keyword: #bb9af7;
-  --code-builtin: #7dcfff;
-  --code-variable: #c0caf5;
-  --code-url: #7dcfff;
-  --code-path: #e0af68;
-  --code-ip: #ff9e64;
-  --code-redirect: #f7768e;
-  --code-cmdlet: #7aa2f7;
-  --code-psvar: #ff9e64;
-  --code-prompt: #ef4444;
-
-  --chart-1: var(--accent-primary);
-  --chart-2: var(--accent-secondary);
-  --chart-3: var(--accent-link);
-  --chart-4: var(--text-secondary);
-  --chart-5: var(--text-muted);
-
-  --sidebar: var(--bg-navbar);
-  --sidebar-foreground: var(--text-primary);
-  --sidebar-primary: var(--accent-primary);
-  --sidebar-primary-foreground: var(--bg-primary);
-  --sidebar-accent: var(--bg-card);
-  --sidebar-accent-foreground: var(--text-primary);
-  --sidebar-border: var(--border);
-  --sidebar-ring: var(--accent-primary);
+  /* Pale shades are made for the dark theme. On white they become the dark shade. */
+  --color-emerald-200: #047857;
+  --color-emerald-300: #047857;
+  --color-emerald-400: #047857;
+  --color-cyan-200: #0e7490;
+  --color-cyan-300: #0e7490;
+  --color-cyan-400: #0e7490;
+  --color-red-200: #b91c1c;
+  --color-red-300: #b91c1c;
+  --color-red-400: #b91c1c;
+  --color-amber-200: #92400e;
+  --color-amber-300: #92400e;
+  --color-amber-400: #92400e;
+  --color-blue-200: #1d4ed8;
+  --color-blue-300: #1d4ed8;
+  --color-blue-400: #1d4ed8;
+  --color-slate-200: #475569;
+  --color-slate-300: #475569;
+  --color-slate-400: #475569;
+  --color-rose-200: #be123c;
+  --color-rose-300: #be123c;
+  --color-rose-400: #be123c;
+  --color-purple-200: #7e22ce;
+  --color-purple-300: #7e22ce;
+  --color-purple-400: #7e22ce;
+  --color-fuchsia-200: #a21caf;
+  --color-fuchsia-300: #a21caf;
+  --color-fuchsia-400: #a21caf;
+  --color-violet-200: #6d28d9;
+  --color-violet-300: #6d28d9;
+  --color-violet-400: #6d28d9;
+  --color-sky-200: #0369a1;
+  --color-sky-300: #0369a1;
+  --color-sky-400: #0369a1;
+  --color-yellow-200: #854d0e;
+  --color-yellow-300: #854d0e;
+  --color-yellow-400: #854d0e;
+  --color-orange-200: #9a3412;
+  --color-orange-300: #9a3412;
+  --color-orange-400: #9a3412;
+  --color-green-200: #15803d;
+  --color-green-300: #15803d;
+  --color-green-400: #15803d;
 }
 
 @layer base {
@@ -549,7 +498,7 @@
 }
 
 .caret::after {
-  content: "â–Š";
+  content: "▊";
   margin-left: 2px;
   color: var(--foreground);
   animation: blink-caret 1s steps(1) infinite;
@@ -595,7 +544,7 @@
   background: rgba(255, 250, 240, 0.25);
 }
 
-/* â”€â”€ Dark-mode highlight.js tweaks (Tokyo Night is the base) â”€â”€ */
+/* ── Dark-mode highlight.js tweaks (Tokyo Night is the base) ── */
 .dark .hljs,
 :root .hljs {
   background: transparent !important;
@@ -603,10 +552,11 @@
 
 .dark .hljs-comment,
 :root .hljs-comment {
+  color: #8089b3;
   font-style: italic;
 }
 
-/* â”€â”€ Light mode overrides for highlight.js â”€â”€ */
+/* ── Light mode overrides for highlight.js ── */
 .light .hljs {
   color: #24292e !important;
   background: transparent !important;
@@ -619,9 +569,31 @@
 .light .hljs-template-variable,
 .light .hljs-type,
 .light .hljs-variable.language_ {
-  color: #d73a49 !important;
+  color: #b92534 !important;
 }
 
+.light .hljs-tag,
+.light .hljs-deletion {
+  color: #b91c1c !important;
+}
+.light .hljs-params,
+.light .hljs-link,
+.light .hljs-bullet {
+  color: #92400e !important;
+}
+.light .hljs-subst,
+.light .hljs-property,
+.light .hljs-section {
+  color: #0e6c86 !important;
+}
+.light .hljs-addition {
+  color: #15703a !important;
+}
+.light .hljs-punctuation,
+.light .hljs-operator,
+.light .hljs-char.escape_ {
+  color: #3f3f46 !important;
+}
 .light .hljs-title,
 .light .hljs-title.class_,
 .light .hljs-title.class_.inherited__,
@@ -650,7 +622,7 @@
 
 .light .hljs-built_in,
 .light .hljs-symbol {
-  color: #e36209 !important;
+  color: #b34700 !important;
 }
 
 .light .hljs-comment,
@@ -667,13 +639,74 @@
   color: #22863a !important;
 }
 
-/* Code block line styles */
-.code-line {
+/* Code blocks: coloured during the build, one span per line */
+.code-lines {
   display: block;
-  width: 100%;
-  min-height: 1.5rem;
-  line-height: 1.5rem;
-  box-sizing: border-box;
+  min-width: max-content;
+  font-size: 12.5px;
+  line-height: 1.6;
+  white-space: pre;
+  counter-reset: line;
+}
+
+.code-lines .code-line {
+  display: inline-block;
+  min-width: 100%;
+  padding: 0 1rem;
+}
+
+.code-lines .code-line:hover {
+  background: color-mix(in oklab, var(--foreground) 4%, transparent);
+}
+
+.code-lines-wrap {
+  min-width: 0;
+  white-space: pre-wrap;
+  word-break: break-all;
+}
+
+.code-lines-numbered .code-line::before {
+  counter-increment: line;
+  content: counter(line);
+  display: inline-block;
+  width: 2.25rem;
+  padding-right: 0.75rem;
+  text-align: right;
+  color: var(--text-muted);
+  user-select: none;
+}
+
+.tc-prompt {
+  color: var(--code-prompt);
+  font-weight: 600;
+}
+.tc-comment {
+  color: var(--code-comment);
+  font-style: italic;
+}
+.tc-url {
+  color: var(--code-url);
+}
+.tc-ip {
+  color: var(--code-ip);
+}
+.tc-cmdlet {
+  color: var(--code-cmdlet);
+  font-weight: 600;
+}
+.tc-command {
+  color: var(--code-command);
+  font-weight: 600;
+}
+.tc-psvar {
+  color: var(--code-psvar);
+}
+.tc-option {
+  color: var(--code-option);
+}
+.tc-pipe {
+  color: var(--code-pipe);
+  font-weight: 700;
 }
 
 /* Print Stylesheet */
@@ -735,7 +768,7 @@
   }
 }
 
-/* â”€â”€ Cyberpunk Theme Switch Animations (View Transitions API) â”€â”€ */
+/* ── Cyberpunk Theme Switch Animations (View Transitions API) ── */
 ::view-transition-group(root) {
   animation-duration: 0.6s;
 }
@@ -814,7 +847,7 @@
   transition-delay: 0s !important;
 }
 
-/* â”€â”€ Cheatsheet Reference Library Custom Styles â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
+/* ── Cheatsheet Reference Library Custom Styles ─────────────────── */
 .cheatsheet-card-hover {
   transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
 }
@@ -835,7 +868,7 @@
   transform: translateY(-1px);
 }
 
-/* â”€â”€ Code Explorer High-Contrast Syntax Highlighting â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
+/* ── Code Explorer High-Contrast Syntax Highlighting ─────────────────── */
 .code-explorer-viewer {
   color: #e2e8f0;
 }
@@ -893,7 +926,7 @@
   color: #e6edf3 !important;
 }
 
-/* â”€â”€ Light Mode Code Explorer Syntax Override â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
+/* ── Light Mode Code Explorer Syntax Override ─────────────────── */
 :is(.light *) .code-explorer-viewer,
 .light .code-explorer-viewer {
   color: #0f172a !important;
@@ -944,7 +977,7 @@
 :is(.light *) .code-explorer-viewer .hljs-type,
 .light .code-explorer-viewer .hljs-built_in,
 .light .code-explorer-viewer .hljs-type {
-  color: #0891b2 !important;
+  color: #0e7490 !important;
 }
 
 :is(.light *) .code-explorer-viewer .hljs-variable,
@@ -964,3 +997,10 @@
   color: #334155 !important;
 }
 
+/* Long links, paths and hashes break instead of pushing the page sideways on phones. */
+article {
+  overflow-wrap: anywhere;
+}
+article table {
+  overflow-wrap: break-word;
+}

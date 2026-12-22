@@ -2,18 +2,26 @@
 import { createFileRoute, Link, useNavigate, getRouteApi } from "@tanstack/react-router";
 import { Search, X, Clock, ArrowRight, BookOpen } from "lucide-react";
 import { memo, startTransition, useMemo, useEffect, useState } from "react";
+import { pageHead } from "@/lib/seo";
 import { cheatsheetFiles, type CheatsheetEntry } from "@/data/cheatsheets";
 
 const cheatsheetRoute = getRouteApi("/cheatsheet");
 
 export const Route = createFileRoute("/cheatsheet/")({
+  head: () =>
+    pageHead({
+      title: "Security Cheatsheets - Asbawy",
+      description:
+        "Copy-ready security cheatsheets by Asbawy: Active Directory attacks, NetExec, MSFvenom, Linux privilege escalation, shell upgrades and file transfers.",
+      path: "/cheatsheet",
+    }),
   component: CheatsheetIndex,
 });
 
 function getCategoryBadgeColor(cat?: string) {
   const c = (cat || "").toLowerCase();
   if (c.includes("active directory") || c === "ad") {
-    return "bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border border-emerald-500/30";
+    return "bg-emerald-500/15 text-emerald-700 dark:text-emerald-400 border border-emerald-500/30";
   }
   if (c.includes("linux")) {
     return "bg-teal-500/15 text-teal-600 dark:text-teal-400 border border-teal-500/30";
@@ -30,12 +38,12 @@ function getCategoryBadgeColor(cat?: string) {
 function getDifficultyBadgeColor(diff?: string) {
   const d = (diff || "Intermediate").toLowerCase();
   if (d === "advanced") {
-    return "bg-rose-500/15 text-rose-600 dark:text-rose-400 border border-rose-500/30";
+    return "bg-rose-500/15 text-rose-700 dark:text-rose-400 border border-rose-500/30";
   }
   if (d === "beginner") {
-    return "bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border border-emerald-500/30";
+    return "bg-emerald-500/15 text-emerald-700 dark:text-emerald-400 border border-emerald-500/30";
   }
-  return "bg-amber-500/15 text-amber-600 dark:text-amber-400 border border-amber-500/30";
+  return "bg-amber-500/15 text-amber-700 dark:text-amber-400 border border-amber-500/30";
 }
 
 const CheatsheetCard = memo(function CheatsheetCard({ file }: { file: CheatsheetEntry }) {
@@ -82,7 +90,7 @@ const CheatsheetCard = memo(function CheatsheetCard({ file }: { file: Cheatsheet
         )}
 
         {/* Metadata Row: Reading Time + Difficulty Level */}
-        <div className="flex items-center gap-2.5 pt-1 text-xs font-sans">
+        <div className="flex flex-wrap items-center gap-2.5 pt-1 text-xs font-sans">
           <span className="flex items-center gap-1.5 px-2.5 py-0.5 rounded-md bg-muted text-muted-foreground border border-border font-medium">
             <Clock className="w-3.5 h-3.5 text-muted-foreground" />
             {readTime}
@@ -101,14 +109,14 @@ const CheatsheetCard = memo(function CheatsheetCard({ file }: { file: Cheatsheet
           {file.meta.tags?.slice(0, 3).map((tag) => (
             <span
               key={tag}
-              className="text-[10px] text-muted-foreground bg-muted/60 border border-border/60 px-2 py-0.5 rounded-md font-medium font-sans"
+              className="text-[12px] text-muted-foreground bg-muted/60 border border-border/60 px-2 py-0.5 rounded-md font-medium font-sans"
             >
               #{tag}
             </span>
           ))}
         </div>
 
-        <div className="flex items-center gap-1 text-xs font-semibold text-[#4ec9b0] opacity-0 group-hover:opacity-100 transition-all duration-300 font-sans shrink-0">
+        <div className="flex items-center gap-1 text-xs font-semibold text-emerald-700 dark:text-[#4ec9b0] opacity-0 group-hover:opacity-100 transition-all duration-300 font-sans shrink-0">
           <span>Read</span>
           <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform duration-300" />
         </div>
@@ -259,9 +267,9 @@ function CheatsheetIndex() {
         <div className="space-y-4">
           <div className="flex items-center gap-3">
             <div className="flex items-center justify-center w-10 h-10 rounded-lg bg-[#4ec9b0]/10 border border-[#4ec9b0]/30">
-              <BookOpen className="w-5 h-5 text-[#4ec9b0]" />
+              <BookOpen className="w-5 h-5 text-emerald-700 dark:text-[#4ec9b0]" />
             </div>
-            <h1 className="text-4xl md:text-5xl font-extrabold tracking-tight bg-gradient-to-r from-foreground via-foreground to-[#4ec9b0] bg-clip-text text-transparent font-sans">
+            <h1 className="text-4xl md:text-5xl font-extrabold tracking-tight bg-gradient-to-r from-foreground via-foreground to-[#4ec9b0] bg-clip-text text-transparent pb-1 font-sans">
               Cheatsheets
             </h1>
           </div>
@@ -273,7 +281,7 @@ function CheatsheetIndex() {
         {/* Unified Filter Bar */}
         <div className="flex flex-col gap-4 rounded-xl bg-card/50 border border-border/50 p-4">
           {/* Top Row: Category Tabs + Search */}
-          <div className="flex flex-col md:flex-row md:items-center justify-between gap-3">
+          <div className="flex flex-col xl:flex-row xl:items-center justify-between gap-3">
             {/* Category Pill Tabs */}
             <div className="flex items-center gap-1 bg-muted/40 rounded-full p-1 border border-border/60">
               {categories.map((c) => {
@@ -284,13 +292,13 @@ function CheatsheetIndex() {
                     onClick={() => handleCategorySelect(c.name)}
                     className={`px-4 py-1.5 rounded-full text-sm font-medium transition-all cursor-pointer font-sans ${
                       isActive
-                        ? "bg-[#4ec9b0]/15 text-[#4ec9b0] font-semibold shadow-[0_0_10px_rgba(78,201,176,0.15)]"
+                        ? "bg-[#4ec9b0]/15 text-emerald-700 dark:text-[#4ec9b0] font-semibold shadow-[0_0_10px_rgba(78,201,176,0.15)]"
                         : "text-muted-foreground hover:text-foreground"
                     }`}
                   >
                     {c.name}{" "}
                     <span
-                      className={`ml-0.5 text-xs ${isActive ? "text-[#4ec9b0]/80" : "text-muted-foreground"}`}
+                      className={`ml-0.5 text-xs ${isActive ? "text-emerald-700 dark:text-[#4ec9b0]/80" : "text-muted-foreground"}`}
                     >
                       ({c.count})
                     </span>
@@ -301,7 +309,7 @@ function CheatsheetIndex() {
 
             {/* Search Bar + Reset */}
             <div className="flex items-center gap-2">
-              <div className="relative md:w-64">
+              <div className="relative flex-1 xl:w-64">
                 <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground pointer-events-none" />
                 <input
                   type="text"
@@ -336,7 +344,7 @@ function CheatsheetIndex() {
           {/* Bottom Row: Tag Pills */}
           {topTags.length > 0 && (
             <div className="flex flex-wrap items-center gap-2 border-t border-border/40 pt-3">
-              <span className="text-[10px] text-muted-foreground font-semibold uppercase tracking-widest mr-1 font-sans">
+              <span className="text-[12px] text-muted-foreground font-semibold uppercase tracking-widest mr-1 font-sans">
                 Tags
               </span>
               {topTags.map((t) => {
@@ -347,7 +355,7 @@ function CheatsheetIndex() {
                     onClick={() => handleTagToggle(t.name)}
                     className={`px-3 py-1 rounded-full text-xs font-medium transition-all cursor-pointer font-sans border ${
                       isTagActive
-                        ? "bg-[#4ec9b0]/20 text-[#4ec9b0] border-[#4ec9b0]/50 shadow-[0_0_12px_rgba(78,201,176,0.15)]"
+                        ? "bg-[#4ec9b0]/20 text-emerald-700 dark:text-[#4ec9b0] border-[#4ec9b0]/50 shadow-[0_0_12px_rgba(78,201,176,0.15)]"
                         : "bg-muted/50 text-muted-foreground border-border/60 hover:text-foreground hover:border-border"
                     }`}
                   >
@@ -361,7 +369,7 @@ function CheatsheetIndex() {
 
         {/* Blog-Style Card Grid (3-Col Desktop, 2-Col Tablet, 1-Col Mobile) */}
         {displayedFiles.length > 0 ? (
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-6">
             {displayedFiles.map((file) => (
               <CheatsheetCard key={file.path} file={file} />
             ))}
@@ -379,7 +387,7 @@ function CheatsheetIndex() {
             {hasActiveFilters && (
               <button
                 onClick={clearFilters}
-                className="mt-2 inline-flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-medium text-[#4ec9b0] bg-[#4ec9b0]/15 border border-[#4ec9b0]/30 hover:bg-[#4ec9b0]/20 transition-colors cursor-pointer font-sans"
+                className="mt-2 inline-flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-medium text-emerald-700 dark:text-[#4ec9b0] bg-[#4ec9b0]/15 border border-[#4ec9b0]/30 hover:bg-[#4ec9b0]/20 transition-colors cursor-pointer font-sans"
               >
                 <X className="w-4 h-4" />
                 <span>Clear all filters</span>

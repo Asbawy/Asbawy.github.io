@@ -16,22 +16,22 @@ function roleStyle(role: CastMember["roleTag"]) {
     case "Exchange":
       return {
         badge: "border-amber-500/35 bg-amber-500/12 text-amber-700 dark:text-amber-300",
-        icon: <Landmark className="h-3.5 w-3.5 text-amber-600 dark:text-amber-400" />,
+        icon: <Landmark className="h-3.5 w-3.5 text-amber-700 dark:text-amber-400" />,
       };
     case "Suspect":
       return {
         badge: "border-red-500/40 bg-red-500/15 text-red-700 dark:text-red-300",
-        icon: <AlertTriangle className="h-3.5 w-3.5 text-red-600 dark:text-red-400" />,
+        icon: <AlertTriangle className="h-3.5 w-3.5 text-red-700 dark:text-red-400" />,
       };
     case "Forensics":
       return {
         badge: "border-cyan-500/35 bg-cyan-500/12 text-cyan-700 dark:text-cyan-300",
-        icon: <Search className="h-3.5 w-3.5 text-cyan-600 dark:text-cyan-400" />,
+        icon: <Search className="h-3.5 w-3.5 text-cyan-700 dark:text-cyan-400" />,
       };
     case "Freeze Switch":
       return {
         badge: "border-emerald-500/35 bg-emerald-500/12 text-emerald-700 dark:text-emerald-300",
-        icon: <Lock className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400" />,
+        icon: <Lock className="h-3.5 w-3.5 text-emerald-700 dark:text-emerald-400" />,
       };
     case "Law Enforcement":
       return {
@@ -57,19 +57,19 @@ export function CastDossierCards() {
       <div className="flex flex-wrap items-center justify-between gap-3 px-5 py-3.5 border-b border-border bg-muted/30">
         <div className="flex items-center gap-2.5 font-mono">
           <div className="flex h-7 w-7 items-center justify-center rounded-md bg-cyan-500/15 border border-cyan-500/30">
-            <Users className="h-4 w-4 text-cyan-600 dark:text-cyan-400" />
+            <Users className="h-4 w-4 text-cyan-700 dark:text-cyan-400" />
           </div>
           <div>
             <div className="text-xs font-bold uppercase tracking-widest text-foreground">
               Interactive Dossier: Who Was Involved?
             </div>
-            <div className="text-[11px] text-muted-foreground font-sans">
+            <div className="text-[12px] text-muted-foreground font-sans">
               Select any player to see their exact role in the 72-hour crisis
             </div>
           </div>
         </div>
 
-        <div className="flex flex-wrap gap-1 font-mono text-[11px]">
+        <div className="flex flex-wrap gap-1 font-mono text-[12px]">
           {ROLES.map((role) => (
             <button
               key={role}
@@ -110,7 +110,7 @@ export function CastDossierCards() {
                   : "border-border/60 bg-card hover:bg-muted/40"
               }`}
             >
-              <div className="flex items-center gap-1.5 font-mono text-[10px] text-muted-foreground">
+              <div className="flex items-center gap-1.5 font-mono text-[12px] text-muted-foreground">
                 {st.icon}
                 <span className="truncate">{member.roleTag}</span>
               </div>
@@ -131,7 +131,7 @@ export function CastDossierCards() {
           <div className="flex flex-wrap items-center gap-2">
             <h4 className="font-mono text-base font-bold text-foreground m-0">{active.name}</h4>
             <span
-              className={`rounded border px-2 py-0.5 font-mono text-[10px] font-bold uppercase ${activeStyle.badge}`}
+              className={`rounded border px-2 py-0.5 font-mono text-[12px] font-bold uppercase ${activeStyle.badge}`}
             >
               {active.headline}
             </span>
@@ -142,7 +142,7 @@ export function CastDossierCards() {
         </div>
 
         <div className="shrink-0 rounded-lg border border-border bg-muted/30 px-3.5 py-2.5 font-mono text-right">
-          <div className="text-[10px] uppercase tracking-wider text-muted-foreground">
+          <div className="text-[12px] uppercase tracking-wider text-muted-foreground">
             Key Metric
           </div>
           <div className="mt-0.5 text-xs font-bold text-cyan-700 dark:text-cyan-300">

@@ -4,36 +4,26 @@ import { Sun, Moon } from "lucide-react";
 export function ThemeToggle() {
   const [isLight, setIsLight] = useState(false);
 
+  // The script in the page head has already picked the theme.
   useEffect(() => {
-    const savedTheme = localStorage.getItem("theme");
-    const prefersLight = window.matchMedia("(prefers-color-scheme: light)").matches;
-
-    if (savedTheme === "light" || (!savedTheme && prefersLight)) {
-      setIsLight(true);
-      document.documentElement.classList.add("light");
-    } else {
-      setIsLight(false);
-      document.documentElement.classList.remove("light");
-    }
+    setIsLight(document.documentElement.classList.contains("light"));
   }, []);
 
   const toggleTheme = () => {
-    const newTheme = !isLight;
+    const light = !isLight;
     const applyTheme = () => {
-      setIsLight(newTheme);
-      if (newTheme) {
-        document.documentElement.classList.add("light");
-        localStorage.setItem("theme", "light");
-      } else {
-        document.documentElement.classList.remove("light");
-        localStorage.setItem("theme", "dark");
+      setIsLight(light);
+      document.documentElement.classList.toggle("light", light);
+      document.documentElement.classList.toggle("dark", !light);
+      try {
+        localStorage.setItem("theme", light ? "light" : "dark");
+      } catch {
+        // Private windows can block storage; the theme still changes for this visit.
       }
     };
 
-    if (typeof document !== "undefined" && "startViewTransition" in document) {
-      (document as any).startViewTransition(() => {
-        applyTheme();
-      });
+    if ("startViewTransition" in document) {
+      document.startViewTransition(applyTheme);
     } else {
       applyTheme();
     }
