@@ -15,9 +15,11 @@ import { Route as CheatsheetRouteImport } from './routes/cheatsheet'
 import { Route as AboutRouteImport } from './routes/about'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as WriteupsIndexRouteImport } from './routes/writeups.index'
+import { Route as PathsIndexRouteImport } from './routes/paths.index'
 import { Route as LogsIndexRouteImport } from './routes/logs.index'
 import { Route as CheatsheetIndexRouteImport } from './routes/cheatsheet.index'
 import { Route as WriteupsSlugRouteImport } from './routes/writeups.$slug'
+import { Route as PathsIdRouteImport } from './routes/paths.$id'
 import { Route as LogsSlugRouteImport } from './routes/logs.$slug'
 import { Route as CheatsheetSplatRouteImport } from './routes/cheatsheet.$'
 
@@ -51,6 +53,11 @@ const WriteupsIndexRoute = WriteupsIndexRouteImport.update({
   path: '/writeups/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const PathsIndexRoute = PathsIndexRouteImport.update({
+  id: '/paths/',
+  path: '/paths/',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const LogsIndexRoute = LogsIndexRouteImport.update({
   id: '/logs/',
   path: '/logs/',
@@ -64,6 +71,11 @@ const CheatsheetIndexRoute = CheatsheetIndexRouteImport.update({
 const WriteupsSlugRoute = WriteupsSlugRouteImport.update({
   id: '/writeups/$slug',
   path: '/writeups/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PathsIdRoute = PathsIdRouteImport.update({
+  id: '/paths/$id',
+  path: '/paths/$id',
   getParentRoute: () => rootRouteImport,
 } as any)
 const LogsSlugRoute = LogsSlugRouteImport.update({
@@ -85,9 +97,11 @@ export interface FileRoutesByFullPath {
   '/tools': typeof ToolsRoute
   '/cheatsheet/$': typeof CheatsheetSplatRoute
   '/logs/$slug': typeof LogsSlugRoute
+  '/paths/$id': typeof PathsIdRoute
   '/writeups/$slug': typeof WriteupsSlugRoute
   '/cheatsheet/': typeof CheatsheetIndexRoute
   '/logs/': typeof LogsIndexRoute
+  '/paths/': typeof PathsIndexRoute
   '/writeups/': typeof WriteupsIndexRoute
 }
 export interface FileRoutesByTo {
@@ -97,9 +111,11 @@ export interface FileRoutesByTo {
   '/tools': typeof ToolsRoute
   '/cheatsheet/$': typeof CheatsheetSplatRoute
   '/logs/$slug': typeof LogsSlugRoute
+  '/paths/$id': typeof PathsIdRoute
   '/writeups/$slug': typeof WriteupsSlugRoute
   '/cheatsheet': typeof CheatsheetIndexRoute
   '/logs': typeof LogsIndexRoute
+  '/paths': typeof PathsIndexRoute
   '/writeups': typeof WriteupsIndexRoute
 }
 export interface FileRoutesById {
@@ -111,9 +127,11 @@ export interface FileRoutesById {
   '/tools': typeof ToolsRoute
   '/cheatsheet/$': typeof CheatsheetSplatRoute
   '/logs/$slug': typeof LogsSlugRoute
+  '/paths/$id': typeof PathsIdRoute
   '/writeups/$slug': typeof WriteupsSlugRoute
   '/cheatsheet/': typeof CheatsheetIndexRoute
   '/logs/': typeof LogsIndexRoute
+  '/paths/': typeof PathsIndexRoute
   '/writeups/': typeof WriteupsIndexRoute
 }
 export interface FileRouteTypes {
@@ -126,9 +144,11 @@ export interface FileRouteTypes {
     | '/tools'
     | '/cheatsheet/$'
     | '/logs/$slug'
+    | '/paths/$id'
     | '/writeups/$slug'
     | '/cheatsheet/'
     | '/logs/'
+    | '/paths/'
     | '/writeups/'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -138,9 +158,11 @@ export interface FileRouteTypes {
     | '/tools'
     | '/cheatsheet/$'
     | '/logs/$slug'
+    | '/paths/$id'
     | '/writeups/$slug'
     | '/cheatsheet'
     | '/logs'
+    | '/paths'
     | '/writeups'
   id:
     | '__root__'
@@ -151,9 +173,11 @@ export interface FileRouteTypes {
     | '/tools'
     | '/cheatsheet/$'
     | '/logs/$slug'
+    | '/paths/$id'
     | '/writeups/$slug'
     | '/cheatsheet/'
     | '/logs/'
+    | '/paths/'
     | '/writeups/'
   fileRoutesById: FileRoutesById
 }
@@ -164,8 +188,10 @@ export interface RootRouteChildren {
   StatsRoute: typeof StatsRoute
   ToolsRoute: typeof ToolsRoute
   LogsSlugRoute: typeof LogsSlugRoute
+  PathsIdRoute: typeof PathsIdRoute
   WriteupsSlugRoute: typeof WriteupsSlugRoute
   LogsIndexRoute: typeof LogsIndexRoute
+  PathsIndexRoute: typeof PathsIndexRoute
   WriteupsIndexRoute: typeof WriteupsIndexRoute
 }
 
@@ -213,6 +239,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof WriteupsIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/paths/': {
+      id: '/paths/'
+      path: '/paths'
+      fullPath: '/paths/'
+      preLoaderRoute: typeof PathsIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/logs/': {
       id: '/logs/'
       path: '/logs'
@@ -232,6 +265,13 @@ declare module '@tanstack/react-router' {
       path: '/writeups/$slug'
       fullPath: '/writeups/$slug'
       preLoaderRoute: typeof WriteupsSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/paths/$id': {
+      id: '/paths/$id'
+      path: '/paths/$id'
+      fullPath: '/paths/$id'
+      preLoaderRoute: typeof PathsIdRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/logs/$slug': {
@@ -272,8 +312,10 @@ const rootRouteChildren: RootRouteChildren = {
   StatsRoute: StatsRoute,
   ToolsRoute: ToolsRoute,
   LogsSlugRoute: LogsSlugRoute,
+  PathsIdRoute: PathsIdRoute,
   WriteupsSlugRoute: WriteupsSlugRoute,
   LogsIndexRoute: LogsIndexRoute,
+  PathsIndexRoute: PathsIndexRoute,
   WriteupsIndexRoute: WriteupsIndexRoute,
 }
 export const routeTree = rootRouteImport

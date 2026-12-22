@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useMemo, useRef } from "react";
 import { createPortal } from "react-dom";
-import { hljs } from "./TerminalCode";
+import type { HLJSApi } from "highlight.js";
 import {
   FileCode2,
   Terminal,
@@ -290,27 +290,43 @@ export function CodeExplorerModal({
   const lang = activeFile ? detectLanguage(activeFile.name, activeFile.language) : "plaintext";
   const langStyle = getLanguageColor(lang);
 
+  // The highlighter is only downloaded when someone opens this window.
+  const [hljs, setHljs] = useState<HLJSApi | null>(null);
+  useEffect(() => {
+    if (isOpen && !hljs) {
+      import("highlight.js/lib/common").then((m) => setHljs(() => m.default));
+    }
+  }, [isOpen, hljs]);
+
   // High-accuracy multi-line syntax highlighting (deferred until modal is open)
   const highlightedLines = useMemo(() => {
     if (!isOpen || !activeFile?.code) return [];
     try {
       const codeString = activeFile.code;
+      if (!hljs) throw new Error("highlighter not loaded yet");
       const validLanguage = hljs.getLanguage(lang) ? lang : "plaintext";
-      const highlightedHtml = hljs.highlight(codeString, { language: validLanguage, ignoreIllegals: true }).value;
+      const highlightedHtml = hljs.highlight(codeString, {
+        language: validLanguage,
+        ignoreIllegals: true,
+      }).value;
       const rawLines = codeString.split("\n");
       const htmlLines = splitHtmlIntoLines(highlightedHtml);
 
       return rawLines.map((raw, idx) => ({
-        html: htmlLines[idx] || (raw ? raw.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;") : "&nbsp;"),
+        html:
+          htmlLines[idx] ||
+          (raw ? raw.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;") : "&nbsp;"),
         raw,
       }));
     } catch {
       return activeFile.code.split("\n").map((line) => ({
-        html: line ? line.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;") : "&nbsp;",
+        html: line
+          ? line.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+          : "&nbsp;",
         raw: line,
       }));
     }
-  }, [isOpen, activeFile, lang]);
+  }, [isOpen, activeFile, lang, hljs]);
 
   const handleCopy = () => {
     if (!activeFile) return;
@@ -363,7 +379,7 @@ export function CodeExplorerModal({
             <div className="flex items-center gap-2 min-w-0 font-mono text-xs text-foreground">
               <Terminal className="h-3.5 w-3.5 text-accent-primary shrink-0" />
               <span className="font-bold text-foreground truncate">{title}</span>
-              <span className="text-muted-foreground/40 hidden sm:inline">::</span>
+              <span className="text-muted-foreground hidden sm:inline">::</span>
               <span className="text-muted-foreground hidden sm:inline truncate">
                 {activeFile.name}
               </span>
@@ -437,7 +453,11 @@ export function CodeExplorerModal({
               className="p-1.5 rounded-lg border border-border bg-muted/50 text-muted-foreground hover:text-foreground hover:bg-muted light:bg-zinc-200/60 light:border-zinc-300 light:text-zinc-700 light:hover:bg-zinc-200 transition-colors cursor-pointer hidden md:flex"
               title={isFullscreen ? "Exit Fullscreen" : "Fullscreen"}
             >
-              {isFullscreen ? <Minimize2 className="h-3.5 w-3.5" /> : <Maximize2 className="h-3.5 w-3.5" />}
+              {isFullscreen ? (
+                <Minimize2 className="h-3.5 w-3.5" />
+              ) : (
+                <Maximize2 className="h-3.5 w-3.5" />
+              )}
             </button>
 
             {/* Close */}
@@ -464,8 +484,12 @@ export function CodeExplorerModal({
               className="flex-1 bg-transparent border-0 text-xs font-mono text-foreground placeholder:text-muted-foreground focus:outline-none"
             />
             {searchTerm && (
-              <span className="text-[10px] font-mono text-muted-foreground">
-                {highlightedLines.filter((l) => l.raw.toLowerCase().includes(searchTerm.toLowerCase())).length}{" "}
+              <span className="text-[12px] font-mono text-muted-foreground">
+                {
+                  highlightedLines.filter((l) =>
+                    l.raw.toLowerCase().includes(searchTerm.toLowerCase()),
+                  ).length
+                }{" "}
                 matches
               </span>
             )}
@@ -486,7 +510,7 @@ export function CodeExplorerModal({
           {/* File Sidebar / Tab Strip (if multiple files) */}
           {files.length > 1 && (
             <div className="w-full md:w-64 border-b md:border-b-0 md:border-r border-border bg-muted/20 light:bg-zinc-50 flex flex-row md:flex-col shrink-0 overflow-x-auto md:overflow-y-auto">
-              <div className="hidden md:flex items-center gap-2 px-3 py-2.5 border-b border-border/60 text-[11px] font-mono font-bold uppercase tracking-wider text-muted-foreground light:text-zinc-600">
+              <div className="hidden md:flex items-center gap-2 px-3 py-2.5 border-b border-border/60 text-[12px] font-mono font-bold uppercase tracking-wider text-muted-foreground light:text-zinc-600">
                 <Folder className="h-3.5 w-3.5 text-accent-primary" />
                 <span>Exploit Files ({files.length})</span>
               </div>
@@ -508,10 +532,12 @@ export function CodeExplorerModal({
                           : "text-muted-foreground hover:text-foreground hover:bg-muted/40 border border-transparent light:text-zinc-600 light:hover:text-zinc-900 light:hover:bg-zinc-100"
                       }`}
                     >
-                      <FileCode2 className={`h-3.5 w-3.5 shrink-0 ${isActive ? fStyle.text : "text-muted-foreground"}`} />
+                      <FileCode2
+                        className={`h-3.5 w-3.5 shrink-0 ${isActive ? fStyle.text : "text-muted-foreground"}`}
+                      />
                       <span className="truncate flex-1">{file.name}</span>
                       <span
-                        className={`hidden md:inline text-[9px] px-1.5 py-0.2 rounded uppercase font-bold border ${fStyle.border} ${fStyle.bg} ${fStyle.text}`}
+                        className={`hidden md:inline text-[12px] px-1.5 py-0.2 rounded uppercase font-bold border ${fStyle.border} ${fStyle.bg} ${fStyle.text}`}
                       >
                         {fLang}
                       </span>
@@ -527,23 +553,29 @@ export function CodeExplorerModal({
             {/* File Info Bar */}
             <div className="flex flex-wrap items-center justify-between gap-2 px-4 py-2 border-b border-border/60 bg-muted/10 light:bg-zinc-100/60 shrink-0 text-xs font-mono">
               <div className="flex items-center gap-2 text-muted-foreground min-w-0">
-                <span className={`px-2 py-0.5 rounded text-[10px] font-bold uppercase border ${langStyle.border} ${langStyle.bg} ${langStyle.text}`}>
+                <span
+                  className={`px-2 py-0.5 rounded text-[12px] font-bold uppercase border ${langStyle.border} ${langStyle.bg} ${langStyle.text}`}
+                >
                   {lang}
                 </span>
-                <span className="text-foreground font-semibold truncate light:text-zinc-900">{activeFile.name}</span>
+                <span className="text-foreground font-semibold truncate light:text-zinc-900">
+                  {activeFile.name}
+                </span>
                 {activeFile.description && (
                   <>
-                    <span className="text-muted-foreground/30 hidden lg:inline">|</span>
-                    <span className="text-muted-foreground/80 text-[11px] hidden lg:inline truncate max-w-[400px] light:text-zinc-600">
+                    <span className="text-muted-foreground hidden lg:inline">|</span>
+                    <span className="text-muted-foreground text-[12px] hidden lg:inline truncate max-w-[400px] light:text-zinc-600">
                       {activeFile.description}
                     </span>
                   </>
                 )}
               </div>
-              <div className="flex items-center gap-3 text-[11px] text-muted-foreground shrink-0 light:text-zinc-500">
+              <div className="flex items-center gap-3 text-[12px] text-muted-foreground shrink-0 light:text-zinc-500">
                 <span>{highlightedLines.length} lines</span>
                 <span>•</span>
-                <span>{(new TextEncoder().encode(activeFile.code).length / 1024).toFixed(1)} KB</span>
+                <span>
+                  {(new TextEncoder().encode(activeFile.code).length / 1024).toFixed(1)} KB
+                </span>
               </div>
             </div>
 
@@ -552,7 +584,8 @@ export function CodeExplorerModal({
               <div className="table w-full border-collapse code-explorer-viewer">
                 {highlightedLines.map((line, idx) => {
                   const lineNum = idx + 1;
-                  const isMatch = searchTerm && line.raw.toLowerCase().includes(searchTerm.toLowerCase());
+                  const isMatch =
+                    searchTerm && line.raw.toLowerCase().includes(searchTerm.toLowerCase());
 
                   return (
                     <div
@@ -564,7 +597,7 @@ export function CodeExplorerModal({
                       }`}
                     >
                       {/* Line Number */}
-                      <span className="table-cell select-none text-right pr-4 pl-2 py-0.5 text-muted-foreground/40 text-[11px] font-mono w-12 align-top shrink-0 border-r border-border/40 light:text-zinc-400 light:border-zinc-200">
+                      <span className="table-cell select-none text-right pr-4 pl-2 py-0.5 text-muted-foreground text-[12px] font-mono w-12 align-top shrink-0 border-r border-border/40 light:text-zinc-400 light:border-zinc-200">
                         {lineNum}
                       </span>
                       {/* Line Content */}
@@ -581,7 +614,7 @@ export function CodeExplorerModal({
             </div>
 
             {/* Bottom Status Bar */}
-            <div className="flex items-center justify-between px-4 py-1.5 border-t border-border/60 bg-muted/20 text-[10px] font-mono text-muted-foreground shrink-0 light:bg-zinc-100 light:text-zinc-600">
+            <div className="flex items-center justify-between px-4 py-1.5 border-t border-border/60 bg-muted/20 text-[12px] font-mono text-muted-foreground shrink-0 light:bg-zinc-100 light:text-zinc-600">
               <div className="flex items-center gap-2">
                 <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
                 <span>READY</span>
@@ -654,7 +687,7 @@ export function ScriptVault({
                 <h3 className="text-sm font-bold uppercase tracking-wider text-foreground font-mono light:text-zinc-900">
                   {title}
                 </h3>
-                <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-accent-primary/10 border border-accent-primary/30 text-accent-primary font-bold light:bg-emerald-50 light:border-emerald-300 light:text-emerald-700">
+                <span className="text-[12px] font-mono px-2 py-0.5 rounded-full bg-accent-primary/10 border border-accent-primary/30 text-accent-primary font-bold light:bg-emerald-50 light:border-emerald-300 light:text-emerald-700">
                   {files.length} {files.length === 1 ? "File" : "Files"}
                 </span>
               </div>
@@ -691,7 +724,9 @@ export function ScriptVault({
               >
                 {/* File Details */}
                 <div className="flex items-start gap-3 min-w-0">
-                  <div className={`p-2 rounded-lg border mt-0.5 shrink-0 ${style.border} ${style.bg} ${style.text}`}>
+                  <div
+                    className={`p-2 rounded-lg border mt-0.5 shrink-0 ${style.border} ${style.bg} ${style.text}`}
+                  >
                     <FileCode2 className="h-4 w-4" />
                   </div>
                   <div className="min-w-0">
@@ -699,10 +734,12 @@ export function ScriptVault({
                       <span className="font-mono text-sm font-bold text-foreground group-hover:text-accent-primary transition-colors light:text-zinc-900 light:group-hover:text-emerald-700">
                         {file.name}
                       </span>
-                      <span className={`text-[10px] font-mono px-1.5 py-0.2 rounded uppercase font-bold border ${style.border} ${style.bg} ${style.text}`}>
+                      <span
+                        className={`text-[12px] font-mono px-1.5 py-0.2 rounded uppercase font-bold border ${style.border} ${style.bg} ${style.text}`}
+                      >
                         {lang}
                       </span>
-                      <span className="text-[11px] font-mono text-muted-foreground light:text-zinc-500">
+                      <span className="text-[12px] font-mono text-muted-foreground light:text-zinc-500">
                         {lineCount} lines
                       </span>
                     </div>
@@ -721,7 +758,11 @@ export function ScriptVault({
                     className="p-2 rounded-lg border border-border bg-muted/60 text-muted-foreground hover:text-foreground hover:bg-muted light:bg-zinc-100 light:border-zinc-200 light:text-zinc-600 light:hover:text-zinc-900 transition-colors cursor-pointer text-xs"
                     title={`Copy ${file.name}`}
                   >
-                    {isCopied ? <Check className="h-3.5 w-3.5 text-emerald-400 light:text-emerald-600" /> : <Copy className="h-3.5 w-3.5" />}
+                    {isCopied ? (
+                      <Check className="h-3.5 w-3.5 text-emerald-400 light:text-emerald-600" />
+                    ) : (
+                      <Copy className="h-3.5 w-3.5" />
+                    )}
                   </button>
                   <button
                     onClick={(e) => handleDownloadSingle(e, idx)}
@@ -790,7 +831,10 @@ export function FileAttachment({
     downloadCodeFile(name, code);
   };
 
-  const files = useMemo(() => [{ name, description, language: lang, code }], [name, description, lang, code]);
+  const files = useMemo(
+    () => [{ name, description, language: lang, code }],
+    [name, description, lang, code],
+  );
 
   return (
     <>
@@ -800,7 +844,9 @@ export function FileAttachment({
       >
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div className="flex items-start gap-3 min-w-0">
-            <div className={`p-2.5 rounded-lg border shrink-0 ${style.border} ${style.bg} ${style.text}`}>
+            <div
+              className={`p-2.5 rounded-lg border shrink-0 ${style.border} ${style.bg} ${style.text}`}
+            >
               <FileCode2 className="h-5 w-5" />
             </div>
             <div className="min-w-0">
@@ -808,10 +854,12 @@ export function FileAttachment({
                 <span className="font-mono text-sm font-bold text-foreground group-hover:text-accent-primary transition-colors light:text-zinc-900 light:group-hover:text-emerald-700">
                   {name}
                 </span>
-                <span className={`text-[10px] font-mono px-1.5 py-0.2 rounded uppercase font-bold border ${style.border} ${style.bg} ${style.text}`}>
+                <span
+                  className={`text-[12px] font-mono px-1.5 py-0.2 rounded uppercase font-bold border ${style.border} ${style.bg} ${style.text}`}
+                >
                   {lang}
                 </span>
-                <span className="text-[11px] font-mono text-muted-foreground light:text-zinc-500">
+                <span className="text-[12px] font-mono text-muted-foreground light:text-zinc-500">
                   {lineCount} lines
                 </span>
               </div>
@@ -829,7 +877,11 @@ export function FileAttachment({
               className="p-2 rounded-lg border border-border bg-muted/60 text-muted-foreground hover:text-foreground hover:bg-muted light:bg-zinc-100 light:border-zinc-200 light:text-zinc-600 light:hover:text-zinc-900 transition-colors cursor-pointer text-xs"
               title={`Copy ${name}`}
             >
-              {copied ? <Check className="h-3.5 w-3.5 text-emerald-400 light:text-emerald-600" /> : <Copy className="h-3.5 w-3.5" />}
+              {copied ? (
+                <Check className="h-3.5 w-3.5 text-emerald-400 light:text-emerald-600" />
+              ) : (
+                <Copy className="h-3.5 w-3.5" />
+              )}
             </button>
             <button
               onClick={handleDownload}
@@ -873,7 +925,10 @@ export function FileButton({
   const lang = detectLanguage(name, language);
   const style = getLanguageColor(lang);
 
-  const files = useMemo(() => [{ name, description, language: lang, code }], [name, description, lang, code]);
+  const files = useMemo(
+    () => [{ name, description, language: lang, code }],
+    [name, description, lang, code],
+  );
 
   return (
     <>

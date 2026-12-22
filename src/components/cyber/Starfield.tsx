@@ -34,7 +34,7 @@ interface ShootingStar {
  * - Gentle celestial drift with seamless screen wrapping.
  * - Throttled to ~30fps and paused when hidden to preserve main-thread INP budget.
  */
-export const Starfield = memo(function Starfield() {
+export const Starfield = memo(function Starfield({ animated }: { animated: boolean }) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
 
   useEffect(() => {
@@ -44,7 +44,7 @@ export const Starfield = memo(function Starfield() {
     const ctx = canvas.getContext("2d");
     if (!ctx) return;
 
-    const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const still = !animated || window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
     let animId: number;
     let lastFrameTime = 0;
@@ -56,6 +56,7 @@ export const Starfield = memo(function Starfield() {
     // Observe theme class changes on <html>
     const observer = new MutationObserver(() => {
       isLight = document.documentElement.classList.contains("light");
+      if (still) requestAnimationFrame(draw);
     });
     observer.observe(document.documentElement, {
       attributes: true,
@@ -67,6 +68,7 @@ export const Starfield = memo(function Starfield() {
       canvas.width = window.innerWidth;
       canvas.height = window.innerHeight;
       initStars();
+      if (still) requestAnimationFrame(draw);
     }
 
     function initStars() {
@@ -133,7 +135,7 @@ export const Starfield = memo(function Starfield() {
       }
 
       // Throttle to ~30fps (33ms) unless reduced motion (single draw)
-      if (!prefersReducedMotion && time - lastFrameTime < 33) {
+      if (!still && time - lastFrameTime < 33) {
         animId = requestAnimationFrame(draw);
         return;
       }
@@ -142,13 +144,13 @@ export const Starfield = memo(function Starfield() {
       ctx.clearRect(0, 0, canvas.width, canvas.height);
 
       // Check shooting star trigger
-      if (!prefersReducedMotion && !shootingStar && time > nextShootingStarTime) {
+      if (!still && !shootingStar && time > nextShootingStarTime) {
         spawnShootingStar(time);
       }
 
       // Draw all stars
       for (const star of stars) {
-        if (!prefersReducedMotion) {
+        if (!still) {
           star.x += star.vx;
           star.y += star.vy;
           if (star.x < 0) star.x = canvas.width;
@@ -252,7 +254,7 @@ export const Starfield = memo(function Starfield() {
         }
       }
 
-      if (!prefersReducedMotion) {
+      if (!still) {
         animId = requestAnimationFrame(draw);
       }
     }
@@ -266,13 +268,9 @@ export const Starfield = memo(function Starfield() {
       observer.disconnect();
       window.removeEventListener("resize", resize);
     };
-  }, []);
+  }, [animated]);
 
   return (
-    <canvas
-      ref={canvasRef}
-      className="fixed inset-0 z-0 pointer-events-none"
-      aria-hidden="true"
-    />
+    <canvas ref={canvasRef} className="fixed inset-0 z-0 pointer-events-none" aria-hidden="true" />
   );
 });

@@ -18,8 +18,8 @@ function LinkedInIcon({ className }: { className?: string }) {
   );
 }
 
-export function ShareButtons({ title, slug }: { title: string; slug: string }) {
-  const url = `${BASE_URL}/logs/${slug}`;
+export function ShareButtons({ title, path }: { title: string; path: string }) {
+  const url = `${BASE_URL}${path}`;
   const encodedUrl = encodeURIComponent(url);
   const encodedTitle = encodeURIComponent(title);
 
@@ -28,7 +28,7 @@ export function ShareButtons({ title, slug }: { title: string; slug: string }) {
 
   return (
     <div className="flex items-center gap-2 font-mono">
-      <span className="text-[10px] uppercase tracking-[0.15em] text-muted-foreground flex items-center gap-1.5">
+      <span className="text-[12px] uppercase tracking-[0.15em] text-muted-foreground flex items-center gap-1.5">
         <Share2 className="h-3 w-3" />
         share
       </span>
@@ -36,7 +36,7 @@ export function ShareButtons({ title, slug }: { title: string; slug: string }) {
         href={twitterUrl}
         target="_blank"
         rel="noopener noreferrer"
-        className="inline-flex items-center gap-1.5 rounded-md border border-panel-border bg-background/40 px-2.5 py-1.5 text-[11px] text-muted-foreground hover:border-foreground/40 hover:text-foreground hover:bg-foreground/5 transition-all"
+        className="inline-flex items-center gap-1.5 rounded-md border border-panel-border bg-background/40 px-2.5 py-1.5 text-[12px] text-muted-foreground hover:border-foreground/40 hover:text-foreground hover:bg-foreground/5 transition-all"
         title="Share on X (Twitter)"
       >
         <XIcon className="h-3 w-3" />
@@ -46,7 +46,7 @@ export function ShareButtons({ title, slug }: { title: string; slug: string }) {
         href={linkedinUrl}
         target="_blank"
         rel="noopener noreferrer"
-        className="inline-flex items-center gap-1.5 rounded-md border border-panel-border bg-background/40 px-2.5 py-1.5 text-[11px] text-muted-foreground hover:border-foreground/40 hover:text-foreground hover:bg-foreground/5 transition-all"
+        className="inline-flex items-center gap-1.5 rounded-md border border-panel-border bg-background/40 px-2.5 py-1.5 text-[12px] text-muted-foreground hover:border-foreground/40 hover:text-foreground hover:bg-foreground/5 transition-all"
         title="Share on LinkedIn"
       >
         <LinkedInIcon className="h-3 w-3" />

@@ -668,42 +668,48 @@ if __name__ == "__main__":
 export const ghostlinkScripts: AttachedFile[] = [
   {
     name: "mqtt_trigger.py",
-    description: "Connects to anonymous MQTT broker and repoints healthcheck URL to coerce svc_canary NTLM authentication.",
+    description:
+      "Connects to anonymous MQTT broker and repoints healthcheck URL to coerce svc_canary NTLM authentication.",
     language: "python",
     code: mqttTriggerCode,
     tags: ["MQTT", "Coercion", "NTLM"],
   },
   {
     name: "relay_bridge.py",
-    description: "Custom ntlmrelayx HTTP attack that serializes requests through a local proxy on 127.0.0.1:18080 to prevent socket desync.",
+    description:
+      "Custom ntlmrelayx HTTP attack that serializes requests through a local proxy on 127.0.0.1:18080 to prevent socket desync.",
     language: "python",
     code: relayBridgeCode,
     tags: ["NTLM Relay", "Proxy", "Impacket"],
   },
   {
     name: "traversal_fetch.py",
-    description: "Performs double URL-encoded path traversal against /api/download/ to exfiltrate arbitrary files over the relayed session.",
+    description:
+      "Performs double URL-encoded path traversal against /api/download/ to exfiltrate arbitrary files over the relayed session.",
     language: "python",
     code: traversalFetchCode,
     tags: ["Web", "Double URL-Encoding", "Traversal"],
   },
   {
     name: "hive_inspect.py",
-    description: "Parses leaked ntuser.dat registry hive to inspect RecentDocs, ComDlg32, and TypedPaths for operational files.",
+    description:
+      "Parses leaked ntuser.dat registry hive to inspect RecentDocs, ComDlg32, and TypedPaths for operational files.",
     language: "python",
     code: hiveInspectCode,
     tags: ["Forensics", "Registry", "ntuser.dat"],
   },
   {
     name: "gogs_symlink_rce.py",
-    description: "Automated CVE-2025-8110 exploit: authenticates as vroth, plants .git/config symlink, and overwrites core.sshCommand for reverse shell.",
+    description:
+      "Automated CVE-2025-8110 exploit: authenticates as vroth, plants .git/config symlink, and overwrites core.sshCommand for reverse shell.",
     language: "python",
     code: gogsRceCode,
     tags: ["CVE-2025-8110", "Gogs", "Symlink RCE"],
   },
   {
     name: "cve2025_8110_ref.py",
-    description: "Authoritative standalone Gogs CVE-2025-8110 reference exploit with registration, CSRF extraction, and rich logging.",
+    description:
+      "Authoritative standalone Gogs CVE-2025-8110 reference exploit with registration, CSRF extraction, and rich logging.",
     language: "python",
     code: cve2025RefCode,
     tags: ["CVE-2025-8110", "Reference", "Exploit"],

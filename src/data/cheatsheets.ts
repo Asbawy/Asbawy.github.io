@@ -1,15 +1,16 @@
+import type { MdxProps } from "./mdx";
 import { lazy, type ComponentType } from "react";
 
 export type CheatsheetMeta = {
   title?: string;
   excerpt?: string;
+  description?: string;
   date?: string;
   updated?: string;
   category?: "Linux" | "Windows" | "Active Directory" | "Network" | "Web" | "Tools";
   tags?: string[];
   difficulty?: "Beginner" | "Intermediate" | "Advanced";
   readTime?: string;
-  [key: string]: any;
 };
 
 export type FileNode = {
@@ -28,9 +29,10 @@ const mdxModules = import.meta.glob<CheatsheetMeta>("./cheatsheets/**/*.mdx", {
 });
 
 // Lazy glob for actual React components to code-split each cheatsheet
-const contentLoaders = import.meta.glob<{ default: ComponentType<any>; frontmatter: CheatsheetMeta }>(
-  "./cheatsheets/**/*.mdx",
-);
+const contentLoaders = import.meta.glob<{
+  default: ComponentType<MdxProps>;
+  frontmatter: CheatsheetMeta;
+}>("./cheatsheets/**/*.mdx");
 
 export type CheatsheetEntry = {
   path: string;
@@ -80,8 +82,8 @@ export function getCheatsheetTree(): FileNode[] {
   return root;
 }
 
-const loadedCheatsheetComponents: Record<string, ComponentType<any>> = {};
-const lazyCheatsheetComponents: Record<string, ComponentType<any>> = {};
+const loadedCheatsheetComponents: Record<string, ComponentType<MdxProps>> = {};
+const lazyCheatsheetComponents: Record<string, ComponentType<MdxProps>> = {};
 
 function findCheatsheetKey(cleanPath: string): string | undefined {
   return Object.keys(contentLoaders).find(
@@ -89,7 +91,9 @@ function findCheatsheetKey(cleanPath: string): string | undefined {
   );
 }
 
-export async function preloadCheatsheetContent(cleanPath: string): Promise<CheatsheetMeta | undefined> {
+export async function preloadCheatsheetContent(
+  cleanPath: string,
+): Promise<CheatsheetMeta | undefined> {
   const key = findCheatsheetKey(cleanPath);
   if (!key) return undefined;
 
@@ -98,7 +102,7 @@ export async function preloadCheatsheetContent(cleanPath: string): Promise<Cheat
   return mod.frontmatter;
 }
 
-export function getCheatsheetComponent(cleanPath: string): ComponentType<any> {
+export function getCheatsheetComponent(cleanPath: string): ComponentType<MdxProps> {
   if (loadedCheatsheetComponents[cleanPath]) {
     return loadedCheatsheetComponents[cleanPath];
   }

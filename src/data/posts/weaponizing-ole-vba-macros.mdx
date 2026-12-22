@@ -14,11 +14,11 @@ tags:
   - "office"
 severity: "Critical"
 excerpt: "Enterprise endpoints keep falling to attack primitives from the early 1990s. OLE and VBA macros still dominate initial access because legacy interoperability requirements override security posture. Finance, HR, and operations depend on macro-enabled workflows, and generative AI has collapsed the skill barrier - Q1 2026 telemetry shows over 60% of macro-based malware uses AI-generated obfuscation. This post covers the full attack lifecycle: trigger mechanisms, obfuscation, in-process payload injection, direct syscalls from VBA, XLM abuse, OLE weaponization without macros, and the CVE-2026-21509 kill-bit bypass."
-readTime: "27 min"
 url: "https://asbawy.com/logs/weaponizing-ole-vba-macros"
+description: "Office macros still open the door to company networks. See how VBA, XLM and OLE attacks work today, how they hide, and how to detect and block each one."
 ---
 
-![Banner](https://i.imgur.com/Bgs0aTj.png)
+![Banner](/images/weaponizing-ole-vba-macros/Bgs0aTj.webp)
 
 ## Introduction: Why Legacy Still Dominates
 
@@ -721,6 +721,59 @@ Static signatures are useless against AI-driven polymorphism. Defenders must ins
 - **OLE Object Inspection:** Scan documents for embedded OLE Package objects. These are rare in legitimate business documents and should be treated as high-risk.
 - **Remote Template Blocking:** Use Group Policy or Office security settings to prevent documents from loading templates from external network locations. Disable `Trusted Locations` that point to network shares.
 - **User Training Evolution:** "Look for suspicious senders" is obsolete when AI writes flawless pretexts. Train employees to verify unexpected documents through out-of-band channels - Teams, Slack, or phone - before opening.
+
+---
+
+## How to detect it
+
+The section above says what to watch. This one gives you a query and the exact settings.
+
+- **Defender for Endpoint:** the query below needs the `DeviceEvents` and `DeviceProcessEvents` tables in advanced hunting.
+- **Attack surface reduction (ASR) rules:** turn on the Office rules listed below, in audit mode first. They also report what happens inside the Office process. Audit mode records the action but does not block it.
+- **No Defender for Endpoint?** With Defender Antivirus, collect events 1121 (block) and 1122 (audit) from the [Windows Defender Operational log](https://learn.microsoft.com/en-us/defender-endpoint/attack-surface-reduction-windows-events).
+- **Proxy logs:** alert when Office downloads a `.dotm` file from an unknown site. This is the remote template trick.
+
+The query joins two signals: ASR hits from Office, and Office starting a script tool. It is a starting point. It was not tested in a live environment.
+
+```kusto
+let OfficeApps = dynamic(["winword.exe", "excel.exe", "powerpnt.exe"]);
+let ScriptTools = dynamic(["powershell.exe", "pwsh.exe", "cmd.exe", "wscript.exe",
+    "cscript.exe", "mshta.exe", "rundll32.exe", "regsvr32.exe"]);
+let AsrHits = DeviceEvents
+    | where Timestamp > ago(7d)
+    | where ActionType in ("AsrOfficeMacroWin32ApiCallsAudited", "AsrOfficeMacroWin32ApiCallsBlocked",
+        "AsrOfficeProcessInjectionAudited", "AsrOfficeProcessInjectionBlocked",
+        "AsrExecutableOfficeContentAudited", "AsrExecutableOfficeContentBlocked")
+    | project Timestamp, DeviceName, InitiatingProcessAccountName, Signal = ActionType,
+        InitiatingProcessFileName, InitiatingProcessCommandLine, FileName, ProcessCommandLine;
+let ChildHits = DeviceProcessEvents
+    | where Timestamp > ago(7d)
+    | where InitiatingProcessFileName in~ (OfficeApps) and FileName in~ (ScriptTools)
+    | project Timestamp, DeviceName, InitiatingProcessAccountName, Signal = "OfficeChildProcess",
+        InitiatingProcessFileName, InitiatingProcessCommandLine, FileName, ProcessCommandLine;
+union AsrHits, ChildHits
+| sort by Timestamp desc
+```
+
+**False positives:** finance add-ins and old business macros call Win32 APIs and start `cmd.exe`. List them during the audit period, then exclude only those files.
+
+**What it misses:** the first half is empty if the ASR rules are off. ASR events are also limited to one per unique process per hour. The Win32 rule covers VBA, so do not count on it for XLM `CALL` and `REGISTER`. If XLM uses `EXEC` to start `cmd.exe`, Excel is still the parent, so the second half should see it.
+
+### How to fix it
+
+Set these [ASR rules](https://learn.microsoft.com/en-us/defender-endpoint/attack-surface-reduction-rules-reference) to block after the audit period:
+
+| ASR rule                                                           | GUID                                   |
+| ------------------------------------------------------------------ | -------------------------------------- |
+| Block Win32 API calls from Office macros                           | `92e97fa1-2edf-4476-bdd6-9dd0b4dddc7b` |
+| Block all Office applications from creating child processes        | `d4f940ab-401b-4efc-aadc-ad5f3c50688a` |
+| Block Office applications from creating executable content         | `3b576869-a4ec-4529-8536-b80a7769e899` |
+| Block Office applications from injecting code into other processes | `75668c1f-73b5-4cf0-bb93-3ecf5cb7cc84` |
+
+- **Internet macros:** enable the policy [Block macros from running in Office files from the Internet](https://learn.microsoft.com/en-us/microsoft-365-apps/security/internet-macros-blocked) for each Office app.
+- **XLM macros:** if nobody needs them, [turn them off](https://learn.microsoft.com/en-us/microsoft-365/baseline-security-mode/disable-xl4-xlm-macros?view=o365-worldwide) with the policy **Prevent Excel from running XLM macros**.
+- **AMSI:** set **Macro Runtime Scan Scope** to all files. Newer Microsoft 365 builds [also send XLM activity to AMSI](https://www.microsoft.com/en-us/security/blog/2021/03/03/xlm-amsi-new-runtime-defense-against-excel-4-0-macro-malware/), but the default skips trusted files and locations.
+- **CVE-2026-21509:** the [CVE record](https://cveawg.mitre.org/api/cve/CVE-2026-21509) lists 16.0.5539.1001 (Office 2016) and 16.0.10417.20095 (Office 2019) as the first fixed builds. Office 2021 and later got a [service-side fix](https://orca.security/resources/blog/cve-2026-21509-microsoft-office-zero-day-exploit/), but users must restart their Office apps.
 
 ---
 

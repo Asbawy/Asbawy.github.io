@@ -13,8 +13,8 @@ tags:
   - "Cryptography"
 severity: "Critical"
 excerpt: "A complete technical breakdown of 5G Standalone (SA) vulnerabilities, covering RAN hardware exploitation, SBI web vulnerability chains, 5G-AKA cryptographic weaknesses, and Kubernetes CNF compromise."
-readTime: "15 min"
 url: "https://asbawy.com/logs/5G-hacking"
+description: "How attackers target 5G: radio hardware, core web APIs, weak spots in 5G-AKA login and Kubernetes, with the full chain and defences for each layer."
 ---
 
 import { Callout } from "@/components/Callout";
@@ -33,7 +33,7 @@ import {
 } from "@/components/cyber/FiveGVisuals";
 
 
-![Banner](https://i.imgur.com/CBYDjpK.jpeg)
+![Banner](/images/5g-hacking/CBYDjpK.webp)
 
 ## Summary
 
@@ -506,56 +506,55 @@ A web pentester who learns the 5G architecture spec (TS 23.501) can find core ne
 17. Beer, I. & Groß, S. - _A Deep Dive into an NSO Zero-Click iMessage Exploit_, Project Zero, 2021. [googleprojectzero.blogspot.com](https://googleprojectzero.blogspot.com/2021/12/a-deep-dive-into-nso-zero-click.html)
 18. Weinmann, R.-P. - _Baseband Attacks: Remote Exploitation of Memory Corruption in Cellular Protocol Stacks_, USENIX WOOT 2012. [usenix.org](https://www.usenix.org/conference/woot12/workshop-program)
 19. Golde, N., Redon, K., & Seifert, J.-P. - _Let Me Answer That for You: Exploiting Broadcast Information in Cellular Networks_, USENIX Security 2013. [usenix.org](https://www.usenix.org/conference/usenixsecurity13)
-20. SRLabs - _Rooting SIM Cards_, Black Hat USA 2013. [srlabs.de](https://srlabs.de/bites/rooting-sim-cards/)
+20. SRLabs - _Rooting SIM Cards_, Black Hat USA 2013. [srlabs.de](https://srlabs.de/blog/rooting-sim-cards)
 21. Michau, B. & Muzat, C. - _How to not Break LTE Crypto_, SSTIC 2016. [sstic.org](https://www.sstic.org/2016/)
 22. Positive Technologies - _5G Standalone Core Security Research_, 2021. [ptsecurity.com](https://www.ptsecurity.com/ww-en/analytics/5g-core-security/)
-23. ERNW - _5G Security Evaluation_, Troopers Conference 2020. [ernw.de](https://www.ernw.de/research.html)
-24. Altaf Shaik - _Practical Attacks Against 5G Networks_, DEF CON 31 Telecom Village, 2023. [defcon.org](https://www.defcon.org/html/defcon-31/dc-31-villages.html)
-25. Karsten Nohl - _Mobile Self-Defense_, 31C3, 2014. [media.ccc.de](https://media.ccc.de/v/31c3-6249-mobile_self_defense)
-26. Yuwei Zheng & Haoqi Shan - _Ghost Telephonist Impersonates You_, DEF CON 25, 2017. [defcon.org](https://www.defcon.org/html/defcon-25/dc-25-speakers.html)
+23. Altaf Shaik, Ravishankar Borgaonkar - _New Vulnerabilities in 5G Networks_, Black Hat USA 2019. [blackhat.com](https://i.blackhat.com/USA-19/Wednesday/us-19-Shaik-New-Vulnerabilities-In-5G-Networks-wp.pdf)
+24. Karsten Nohl - _Mobile Self-Defense_, 31C3, 2014. [media.ccc.de](https://media.ccc.de/v/31c3_-_6122_-_en_-_saal_1_-_201412271830_-_mobile_self-defense_-_karsten_nohl)
+25. Yuwei Zheng & Haoqi Shan - _Ghost Telephonist Impersonates You_, DEF CON 25, 2017. [defcon.org](https://www.defcon.org/html/defcon-25/dc-25-speakers.html)
 
 #### Industry Reports and Threat Intelligence
 
-27. ENISA - _Threat Landscape for 5G Networks_, 2024. [enisa.europa.eu](https://www.enisa.europa.eu/publications/enisa-threat-landscape-report-for-5g-networks)
-28. ENISA - _5G Supplement: Security of Open RAN_, 2024. [enisa.europa.eu](https://www.enisa.europa.eu/publications/5g-supplement-security-of-open-ran)
-29. CISA - _Enhanced Visibility and Hardening Guidance for Communications Infrastructure_, 2024. [cisa.gov](https://www.cisa.gov/news-events/alerts/2024/12/04/cisa-and-partners-release-joint-guidance-salt-typhoon)
-30. Mandiant - _APT41: A Dual Espionage and Cyber Crime Operation_, 2022. [mandiant.com](https://www.mandiant.com/resources/apt41-dual-espionage-and-cyber-crime-operation)
-31. Recorded Future - _Chinese State-Sponsored Cyber Espionage Targeting Telecoms_, Insikt Group, 2024. [recordedfuture.com](https://www.recordedfuture.com/research)
-32. CrowdStrike - _2024 Global Threat Report: Telecom Sector Analysis_, 2024. [crowdstrike.com](https://www.crowdstrike.com/global-threat-report/)
-33. Positive Technologies - _5G SA Core Network Security Assessment_, 2021. [ptsecurity.com](https://www.ptsecurity.com/ww-en/analytics/5g-standalone-core-security-assessment-2021/)
-34. Positive Technologies - _Vulnerabilities in 5G Networks_, 2020. [ptsecurity.com](https://www.ptsecurity.com/ww-en/analytics/5g-network-vulnerabilities-2020/)
-35. AdaptiveMobile Security - _Simjacker Technical Report_, 2019. [simjacker.com](https://simjacker.com/)
-36. SRLabs - _SIM Toolkit Security_, 2019. [srlabs.de](https://srlabs.de/bites/sim-toolkit-security/)
-37. Nokia - _Threat Intelligence Report: Telecoms_, 2024. [nokia.com](https://www.nokia.com/networks/security-portfolio/threat-intelligence-report/)
-38. Ericsson - _Security in 5G RAN and Core Deployments_, 2023. [ericsson.com](https://www.ericsson.com/en/reports-and-papers/white-papers/security-in-5g-ran-and-core-deployments)
-39. Orange Cyberdefense - _Security Navigator 2024_, 2024. [orangecyberdefense.com](https://www.orangecyberdefense.com/global/security-navigator)
-40. EFF - _Gotta Catch 'Em All: Understanding How IMSI-Catchers Exploit Cell Networks_, 2019. [eff.org](https://www.eff.org/wp/gotta-catch-em-all-understanding-how-imsi-catchers-exploit-cell-networks)
+26. ENISA - _Threat Landscape for 5G Networks_, 2024. [enisa.europa.eu](https://www.enisa.europa.eu/publications/enisa-threat-landscape-report-for-5g-networks)
+27. ENISA - _5G Supplement: Security of Open RAN_, 2024. [enisa.europa.eu](https://www.enisa.europa.eu/publications/5g-supplement-security-of-open-ran)
+28. CISA - _Enhanced Visibility and Hardening Guidance for Communications Infrastructure_, 2024. [cisa.gov](https://www.cisa.gov/resources-tools/resources/enhanced-visibility-and-hardening-guidance-communications-infrastructure)
+29. Mandiant - _APT41: A Dual Espionage and Cyber Crime Operation_, 2022. [mandiant.com](https://www.mandiant.com/resources/apt41-dual-espionage-and-cyber-crime-operation)
+30. Recorded Future - _Chinese State-Sponsored Cyber Espionage Targeting Telecoms_, Insikt Group, 2024. [recordedfuture.com](https://www.recordedfuture.com/research)
+31. CrowdStrike - _2024 Global Threat Report: Telecom Sector Analysis_, 2024. [crowdstrike.com](https://www.crowdstrike.com/global-threat-report/)
+32. Positive Technologies - _5G SA Core Network Security Assessment_, 2021. [ptsecurity.com](https://www.ptsecurity.com/ww-en/analytics/5g-standalone-core-security-assessment-2021/)
+33. Positive Technologies - _Vulnerabilities in 5G Networks_, 2020. [ptsecurity.com](https://www.ptsecurity.com/ww-en/analytics/5g-network-vulnerabilities-2020/)
+34. AdaptiveMobile Security - _Simjacker Technical Report_, 2019. [simjacker.com](https://simjacker.com/)
+35. SRLabs - _New SIM attacks de-mystified, protection tools now available_, 2019. [srlabs.de](https://srlabs.de/blog/new-sim-attacks)
+36. Nokia - _Threat Intelligence Report 2024_. [nokia.com](https://www.nokia.com/asset/214202/)
+37. Ericsson - _Security in 5G RAN and Core Deployments_, 2023. [ericsson.com](https://www.ericsson.com/en/reports-and-papers/white-papers/security-in-5g-ran-and-core-deployments)
+38. Orange Cyberdefense - _Security Navigator 2024_, 2024. [orangecyberdefense.com](https://www.orangecyberdefense.com/global/security-navigator)
+39. EFF - _Gotta Catch 'Em All: Understanding How IMSI-Catchers Exploit Cell Networks_, 2019. [eff.org](https://www.eff.org/wp/gotta-catch-em-all-understanding-how-imsi-catchers-exploit-cell-networks)
 
 #### CVEs and Security Advisories
 
-41. CVE-2021-45462 - Open5GS UPF GTP-U denial of service via crafted packet (v2.4.0). [nvd.nist.gov](https://nvd.nist.gov/vuln/detail/CVE-2021-45462)
-42. CVE-2023-24033 - Samsung Exynos baseband Internet-to-Baseband RCE, discovered by Google Project Zero. [nvd.nist.gov](https://nvd.nist.gov/vuln/detail/CVE-2023-24033)
-43. CVE-2019-14378 - QEMU SLiRP networking heap buffer overflow during IP packet reassembly (potential VM escape). [nvd.nist.gov](https://nvd.nist.gov/vuln/detail/CVE-2019-14378)
-44. CVE-2021-3748 - QEMU virtio-net use-after-free (potential guest-to-host escape). [nvd.nist.gov](https://nvd.nist.gov/vuln/detail/CVE-2021-3748)
-45. CVE-2023-20198 - Cisco IOS XE web UI privilege escalation (used against telecom edge routers). [nvd.nist.gov](https://nvd.nist.gov/vuln/detail/CVE-2023-20198)
-46. CVE-2022-22947 - Spring Cloud Gateway RCE via SpEL injection (impacts Java-based NFs). [nvd.nist.gov](https://nvd.nist.gov/vuln/detail/CVE-2022-22947)
-47. CVE-2023-44487 - HTTP/2 Rapid Reset DoS (affects all HTTP/2 SBI endpoints). [nvd.nist.gov](https://nvd.nist.gov/vuln/detail/CVE-2023-44487)
+40. CVE-2021-45462 - Open5GS UPF GTP-U denial of service via crafted packet (v2.4.0). [nvd.nist.gov](https://nvd.nist.gov/vuln/detail/CVE-2021-45462)
+41. CVE-2023-24033 - Samsung Exynos baseband Internet-to-Baseband RCE, discovered by Google Project Zero. [nvd.nist.gov](https://nvd.nist.gov/vuln/detail/CVE-2023-24033)
+42. CVE-2019-14378 - QEMU SLiRP networking heap buffer overflow during IP packet reassembly (potential VM escape). [nvd.nist.gov](https://nvd.nist.gov/vuln/detail/CVE-2019-14378)
+43. CVE-2021-3748 - QEMU virtio-net use-after-free (potential guest-to-host escape). [nvd.nist.gov](https://nvd.nist.gov/vuln/detail/CVE-2021-3748)
+44. CVE-2023-20198 - Cisco IOS XE web UI privilege escalation (used against telecom edge routers). [nvd.nist.gov](https://nvd.nist.gov/vuln/detail/CVE-2023-20198)
+45. CVE-2022-22947 - Spring Cloud Gateway RCE via SpEL injection (impacts Java-based NFs). [nvd.nist.gov](https://nvd.nist.gov/vuln/detail/CVE-2022-22947)
+46. CVE-2023-44487 - HTTP/2 Rapid Reset DoS (affects all HTTP/2 SBI endpoints). [nvd.nist.gov](https://nvd.nist.gov/vuln/detail/CVE-2023-44487)
 
 #### Regulatory and Standards Guidance
 
-48. GSMA FS.07 - _SIM Security Guidelines_, 2023. [gsma.com](https://www.gsma.com/security/resources/fs-07-sim-security-guidelines/)
-49. GSMA FS.15 - _Network Equipment Security Assurance Scheme_, 2023. [gsma.com](https://www.gsma.com/security/network-equipment-security-assurance-scheme/)
-50. GSMA FS.31 - _Baseline Security Controls for 5G_, 2023. [gsma.com](https://www.gsma.com/security/resources/fs-31-baseline-security-controls/)
-51. NIST SP 800-207 - _Zero Trust Architecture_, 2020. [nist.gov](https://csrc.nist.gov/publications/detail/sp/800-207/final)
-52. NIST SP 1800-33 - _5G Cybersecurity_, 2023. [nist.gov](https://www.nccoe.nist.gov/5g-cybersecurity)
-53. EU Toolbox - _EU Coordinated Risk Assessment of 5G Networks Security_, 2020. [ec.europa.eu](https://digital-strategy.ec.europa.eu/en/library/eu-toolbox-5g-security)
-54. O-RAN Alliance - _O-RAN Security Requirements and Threat Model_, WG11, 2023. [o-ran.org](https://www.o-ran.org/specifications)
+47. GSMA FS.07 - _SIM Security Guidelines_, 2023. [gsma.com](https://www.gsma.com/security/resources/fs-07-sim-security-guidelines/)
+48. GSMA FS.15 - _Network Equipment Security Assurance Scheme_, 2023. [gsma.com](https://www.gsma.com/security/network-equipment-security-assurance-scheme/)
+49. GSMA FS.31 - _Baseline Security Controls for 5G_, 2023. [gsma.com](https://www.gsma.com/security/resources/fs-31-baseline-security-controls/)
+50. NIST SP 800-207 - _Zero Trust Architecture_, 2020. [nist.gov](https://csrc.nist.gov/publications/detail/sp/800-207/final)
+51. NIST SP 1800-33 - _5G Cybersecurity_, 2023. [nist.gov](https://www.nccoe.nist.gov/5g-cybersecurity)
+52. EU Toolbox - _EU Coordinated Risk Assessment of 5G Networks Security_, 2020. [ec.europa.eu](https://digital-strategy.ec.europa.eu/en/library/eu-toolbox-5g-security)
+53. O-RAN Alliance - _O-RAN Security Requirements and Threat Model_, WG11, 2023. [o-ran.org](https://www.o-ran.org/specifications)
 
 #### Books
 
-55. Liyanage, M., Ahmad, I., Abro, A.B., Gurtov, A., & Ylianttila, M. - _A Comprehensive Guide to 5G Security_, Wiley, 2018. ISBN: 978-1119293040
-56. Penttinen, J. - _5G Explained: Security and Deployment of Advanced Mobile Communications_, Wiley, 2019. ISBN: 978-1119275688
-57. Schneider, P. & Horn, G. - _Towards 5G Security_, IEEE TrustCom 2015. [doi:10.1109/Trustcom.2015.499](https://doi.org/10.1109/Trustcom.2015.499)
-58. Rao, M. & Prasad, N. - _Telecom Infrastructure Security for Operators_, CRC Press, 2022. ISBN: 978-1032047812
+54. Liyanage, M., Ahmad, I., Abro, A.B., Gurtov, A., & Ylianttila, M. - _A Comprehensive Guide to 5G Security_, Wiley, 2018. ISBN: 978-1119293040
+55. Penttinen, J. - _5G Explained: Security and Deployment of Advanced Mobile Communications_, Wiley, 2019. ISBN: 978-1119275688
+56. Schneider, P. & Horn, G. - _Towards 5G Security_, IEEE TrustCom 2015. [doi:10.1109/Trustcom.2015.499](https://doi.org/10.1109/Trustcom.2015.499)
+57. Rao, M. & Prasad, N. - _Telecom Infrastructure Security for Operators_, CRC Press, 2022. ISBN: 978-1032047812
 
 

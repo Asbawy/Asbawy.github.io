@@ -19,10 +19,10 @@ tags:
   - "Impacket"
   - "Windows"
 excerpt: "A comprehensive writeup for the Medium TryHackMe machine Ledger. We exploit an anonymous LDAP directory dump leaking credentials inside user descriptions, analyze the AD forest and ESC1 template misconfigurations using pharaohound, navigate around a stubborn PKINIT KDC error, and achieve Domain Admin compromise by abusing guest-level GenericWrite permissions over the domain controller via Resource-Based Constrained Delegation (RBCD)."
-readTime: "20 min"
 retired: true
 rating: 4.8
 url: "https://asbawy.com/writeups/thm-ledger"
+description: "TryHackMe Ledger, step by step: passwords in LDAP descriptions, a weak certificate template (ESC1) and RBCD delegation abuse lead to domain admin."
 ---
 
 import { Callout } from "@/components/Callout";
@@ -598,18 +598,18 @@ The forged ticket grants full administrative access over `C$`, allowing us to pu
 
 ### 6.1 User Flag
 
-<SpoilerFlag label="Ledger User Flag (user.txt)" flag="THM{ENUMERATION_IS_THE_KEY}" />
+<SpoilerFlag label="Ledger User Flag (user.txt)" />
 
 ### 6.2 Root Flag
 
-<SpoilerFlag label="Ledger Root Flag (root.txt)" flag="THM{THE_BYPASS_IS_CERTIFIED!}" />
+<SpoilerFlag label="Ledger Root Flag (root.txt)" />
 
 ---
 
 ## 7. References
 
 ### Related Cheatsheets & Writeups
-- [Active Directory Exploitation & Enumeration Reference Cheatsheet](/cheatsheet/Active%20Directory/Active_Directory_Cheatsheet)
+- [Active Directory Exploitation & Enumeration Reference Cheatsheet](/cheatsheet/active-directory)
 - [Active - HackTheBox Writeup (GPP Password & Kerberoasting)](/writeups/htb-active)
 - [Forest - HackTheBox Writeup (AS-REP Roasting & Exchange Delegation)](/writeups/htb-forest)
 - [Sauna - HackTheBox Writeup (AS-REP Roasting & BloodHound Pathing)](/writeups/htb-sauna)

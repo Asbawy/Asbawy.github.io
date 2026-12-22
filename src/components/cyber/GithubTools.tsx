@@ -95,7 +95,7 @@ export function GithubTools() {
                     </h3>
                   </div>
                   <span
-                    className={`text-[10px] font-bold px-2.5 py-1 rounded-full border uppercase tracking-wider ${langColor}`}
+                    className={`text-[12px] font-bold px-2.5 py-1 rounded-full border uppercase tracking-wider ${langColor}`}
                   >
                     {repo.language}
                   </span>

@@ -150,7 +150,7 @@ export const Mermaid = React.memo(function Mermaid({ chart }: { chart: string })
           <div
             ref={containerRef}
             dangerouslySetInnerHTML={{ __html: svg }}
-            className="w-full flex justify-center [&_svg]:max-w-full [&_.node_rect]:rx-[4px] [&_.label]:font-mono [&_.edgeLabel]:font-mono [&_.edgeLabel]:text-[11px]"
+            className="w-full flex justify-center [&_svg]:max-w-full [&_.node_rect]:rx-[4px] [&_.label]:font-mono [&_.edgeLabel]:font-mono [&_.edgeLabel]:text-[12px]"
           />
         ) : (
           <div className="flex items-center justify-center py-10 gap-2 animate-pulse text-neon-green font-mono text-sm">

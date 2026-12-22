@@ -13,15 +13,13 @@ tags:
   - "BadSuccessor"
 severity: "Critical"
 excerpt: "A complete technical breakdown of the BadSuccessor vulnerability in Windows Server 2025, explaining how dMSA migration mechanics can be abused for full domain compromise."
-readTime: "12 min"
 url: "https://asbawy.com/logs/badsuccessor"
+description: "BadSuccessor lets a low-privileged user take a Windows Server 2025 domain through dMSA accounts. See how it works, how to detect it and how to fix it."
 ---
 
 import { Callout } from "@/components/Callout";
 
-![BadSuccessor - dMSA Privilege Escalation in Windows Server 2025](https://i.imgur.com/0rdk8Tf.png)
-
-# BadSuccessor: How dMSA Migration Mechanics Enable Full Domain Compromise in Windows Server 2025
+![BadSuccessor - dMSA Privilege Escalation in Windows Server 2025](/images/badsuccessor/0rdk8Tf.webp)
 
 BadSuccessor, published by Akamai researcher Yuval Gordon in May 2025, demonstrates that any principal with the ability to create a dMSA object in any Organizational Unit can impersonate any account in the domain - including Domain Admins - through a sequence of two LDAP attribute writes. No software exploit, no lateral movement to a privileged system, and no interaction with the target account is required.
 
@@ -279,7 +277,7 @@ SharpSuccessor automates the creation of the dMSA and the two attribute writes d
 .\SharpSuccessor.exe add /path:"ou=LabOU,dc=corp,dc=local" /account:helpdesk01 /name:SvcAttack /impersonate:Administrator
 ```
 
-![Screenshot: SharpSuccessor Output - dMSA Created and msDS-ManagedAccountPrecededByLink Set](https://i.imgur.com/c96KwZN.png)
+![Screenshot: SharpSuccessor Output - dMSA Created and msDS-ManagedAccountPrecededByLink Set](/images/badsuccessor/c96KwZN.webp)
 
 #### Step 1 - Obtain a TGT for the Current Session
 
@@ -291,7 +289,7 @@ Before requesting a dMSA ticket, the attacker must materialize a usable TGT from
 
 The `/nowrap` flag outputs the base64-encoded ticket as a single line, suitable for direct use in subsequent commands. Copy the full base64 string from the output.
 
-![Screenshot: Rubeus tgtdeleg - Forwardable TGT Extracted from Current Session](https://i.imgur.com/JLe4BeP.png)
+![Screenshot: Rubeus tgtdeleg - Forwardable TGT Extracted from Current Session](/images/badsuccessor/JLe4BeP.webp)
 
 #### Step 2 - Establish a dMSA Authentication Context
 
@@ -303,7 +301,7 @@ Using the extracted TGT, request a TGS that establishes the dMSA authentication 
 
 The `/ptt` flag injects the resulting ticket directly into the current Kerberos session. The `/opsec` flag suppresses RC4 encryption and other high-signal behaviors monitored by endpoint detection platforms.
 
-![Screenshot: Rubeus asktgs - dMSA TGS with Administrator PAC Injected into Session](https://i.imgur.com/Dd7OdnT.png)
+![Screenshot: Rubeus asktgs - dMSA TGS with Administrator PAC Injected into Session](/images/badsuccessor/Dd7OdnT.webp)
 
 #### Step 3 - Request a Service Ticket with Administrator Context
 
@@ -325,7 +323,7 @@ In the third step, `asktgs` uses the dMSA TGS to request a service-specific tick
 
 </Callout>
 
-![Screenshot: CIFS Ticket Injected - Domain Controller File System Access as Administrator](https://i.imgur.com/P88Alkh.png)
+![Screenshot: CIFS Ticket Injected - Domain Controller File System Access as Administrator](/images/badsuccessor/P88Alkh.webp)
 
 ---
 
@@ -431,9 +429,66 @@ BadSuccessor is a precise example of a class of vulnerability that recurs in lar
 
 The attack that follows is disarmingly simple: two LDAP attribute writes on a dMSA object an attacker controls, followed by a Kerberos TGT request. No software exploit, no privilege boundary crossing through code execution, no interaction with the target account. The entry cost is a `CreateChild` delegation on any OU - a permission that organizations distribute freely and rarely review.
 
-Microsoft's classification of this as expected behavior means the patch-and-move-on remediation path is closed. Organizations are left with operational controls: audit OU delegations, monitor attribute-level changes on dMSA objects at the SIEM level, restrict `CreateChild` rights to principals with a documented operational need, and treat any unexpected dMSA object as an immediate investigation trigger.
+Microsoft first treated this as expected behavior, then fixed the original attack in August 2025 as CVE-2025-53779. The patch does not remove the risky delegations behind it, so the operational controls still matter: audit OU delegations, monitor attribute-level changes on dMSA objects at the SIEM level, restrict `CreateChild` rights to principals with a documented operational need, and treat any unexpected dMSA object as an immediate investigation trigger.
 
 As Windows Server 2025 adoption accelerates over the coming years, BadSuccessor will establish itself as a standard item in the Active Directory privilege escalation toolkit - for red teams testing domain resilience and for threat actors targeting enterprise environments alike. The defenders who will navigate this period with the least exposure are those who invest in AD tiering, comprehensive attribute-level audit logging, and delegation hygiene before an attack demands that investment.
+
+---
+
+## How to detect it
+
+The attack is only a few LDAP writes, so the best evidence is on the domain controllers. Nothing is logged by default for these attributes. You must turn it on first.
+
+- **Audit policy:** enable **Audit Directory Service Changes** (Success) on every domain controller. This gives you event 5136 (object modified) and event 5137 (object created).
+- **SACL:** the policy alone is not enough. [Microsoft states](https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-10/security/threat-protection/auditing/audit-directory-service-changes) that events are written only for objects with a matching SACL. Audit the creation of `msDS-DelegatedManagedServiceAccount` objects in your OUs, and writes to the link and state attributes on both dMSAs and normal accounts.
+- **Directory Service log:** collect event 2946 from Windows Server 2025 domain controllers. [Akamai](https://www.akamai.com/blog/security-research/abusing-dmsa-for-privilege-escalation-in-active-directory) explains that it appears when a TGT with a dMSA key package is issued. Many log forwarders collect only the Security log and skip this one.
+
+The Sigma rule below looks for a new dMSA, or for a write to either side of the migration link. It is a starting point. It was not tested in a live environment.
+
+```yaml
+title: dMSA Created or Migration Link Written Outside the Admin Team
+id: 0b8f7e8c-6b0e-4e0a-9d55-5b6f3c1a7d21
+status: experimental
+description: Detects dMSA creation and writes to the attributes abused by BadSuccessor
+references:
+  - https://www.akamai.com/blog/security-research/abusing-dmsa-for-privilege-escalation-in-active-directory
+date: 2026-12-22
+tags:
+  - attack.privilege-escalation
+  - attack.t1098
+logsource:
+  product: windows
+  service: security
+  definition: Needs Audit Directory Service Changes and a matching SACL
+detection:
+  selection_create:
+    EventID: 5137
+    ObjectClass: msDS-DelegatedManagedServiceAccount
+  selection_link:
+    EventID: 5136
+    OperationType: '%%14674' # Value Added
+    AttributeLDAPDisplayName:
+      - msDS-ManagedAccountPrecededByLink
+      - msDS-DelegatedMSAState
+      - msDS-SupersededManagedAccountLink
+      - msDS-SupersededServiceAccountState
+  filter_admins:
+    SubjectUserName: adm-dmsa-migration # replace with your approved accounts
+  condition: 1 of selection_* and not filter_admins
+falsepositives:
+  - Planned dMSA migrations
+level: high
+```
+
+**False positives:** real migrations write the same attributes. Check the change ticket, the account that made the write, and the target. A link that points at a Domain Admin is never a normal migration.
+
+**What it misses:** objects without a SACL, domain controllers that do not forward logs, and an attacker who uses one of the accounts in your filter.
+
+### How to fix it
+
+- **Patch.** Microsoft fixed the original attack as CVE-2025-53779 in August 2025. On Windows Server 2025 you need build 26100.4946 ([KB5063878](https://support.microsoft.com/help/5063878)) or later on every domain controller.
+- **Do not stop at the patch.** [Akamai's analysis of the fix](https://www.akamai.com/blog/security-research/2025/aug/badsuccessor-is-dead-analyzing-badsuccessor-patch) shows that the KDC now wants the link on both sides. An attacker who can also write to the target account can still build that pair. This is why the rule watches the `msDS-Superseded*` attributes too.
+- **Clean up OU rights.** Run `Get-BadSuccessorOUPermissions.ps1` from the section above. Remove `CreateChild`, `GenericAll`, `WriteDACL`, and `WriteOwner` from everyone who does not need them. Only Tier 0 admins should create or change dMSAs.
 
 ---
 

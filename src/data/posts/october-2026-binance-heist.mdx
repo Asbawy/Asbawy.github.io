@@ -2,7 +2,8 @@
 slug: "october-2026-binance-heist"
 title: "The Twenty-Minute Billionaire: Inside the $6.36 Billion Binance Heist"
 date: "2026-11-01"
-category: "Web"
+updated: "2026-12-22"
+category: "Threat Intel"
 tags:
   - "Threat Intelligence"
   - "Binance"
@@ -11,9 +12,9 @@ tags:
   - "Lazarus Group"
   - "Web3 Security"
 severity: "Critical"
-excerpt: "An interactive, visual threat intelligence breakdown of the October 29, 2026 Binance heist ($6.36 billion drained across 10 blockchains), featuring step-by-step TypeScript simulations of the zero-key container hijack, the 50-nonce EIP-7702 wallet mutation, the 37-minute DeFi freeze race, and hardware defenses."
-readTime: "18 min"
+excerpt: "An interactive, visual threat intelligence breakdown of the October 29, 2026 Binance heist ($6.36 billion drained across 10 blockchains), featuring step-by-step TypeScript simulations of the signing-service trick, the 50-nonce EIP-7702 wallet mutation, the 37-minute DeFi freeze race, and hardware defenses."
 url: "https://asbawy.com/logs/october-2026-binance-heist"
+description: "How attackers took more than $6 billion from Binance in October 2026: the signing trick, the money trail over ten blockchains, the freezes and the lessons."
 ---
 
 import {
@@ -37,24 +38,52 @@ Inside the cloud servers of **Binance**, the largest cryptocurrency exchange on 
 
 Sixty seconds later, the floor dropped out.
 
-At **4:05 PM ET**, operational Binance accounts on the XRP Ledger suddenly sent **233.46 million XRP ($296 million)** to an unknown wallet. Before security analysts could tell whether they were looking at a rich trader cashing out or an intrusion, several more blockchains lit up within minutes.
+At **4:05 PM ET**, operational Binance accounts on the XRP Ledger suddenly sent [**233.46 million XRP ($296 million)**](https://www.trmlabs.com/resources/blog/north-korea-steals-usd-6-36-billion-from-binance-in-the-largest-hack-in-history) to an unknown wallet. Before security analysts could tell whether they were looking at a rich trader cashing out or an intrusion, several more blockchains lit up over the next twenty minutes.
 
 Eighteen thousand Bitcoins vanished. Hundreds of millions in digital dollars poured off Tron and Solana.
 
-Then, at **4:20:59 PM ET**, a single unusual transaction landed on Ethereum. It fired fifty pre-signed digital permission slips at Binance's richest operational account in one burst. Forty-nine bounced off harmlessly. One clicked into place.
+Then, at **4:20:59 PM ET**, [a single unusual transaction](https://etherscan.io/tx/0xad99264d5532ae0dd04b2004eebda05f25657e70dacb764f7ac8d4ccd051298b) landed on Ethereum. It fired fifty pre-signed digital permission slips at Binance's richest operational account in one burst. Forty-nine bounced off harmlessly. One clicked into place.
 
-Three minutes and twenty-four seconds later, that single account emptied **more than $2.5 billion** in one block.
+Three minutes and twenty-four seconds later, that single account emptied [**more than $2.5 billion**](https://www.elliptic.co/insights/binance-largest-hack-in-history/) in one block.
 
 > **"4:05 PM ET to 4:25 PM ET, October 29, 2026"**
-> _During the primary blitz, money left Binance at **more than $300 million per minute**, or roughly **$5 million every single second**._
+> _During the primary blitz, money left Binance at roughly **$260 million per minute**, or more than **$4 million every single second**. (This is an estimate: the transfers investigators timed to this window add up to about $5.2 billion.)_
 
-Nobody cracked encryption with a quantum computer. Nobody smuggled a master private key out on a thumb drive. Instead, intruders infected an engineer's laptop, slipped inside an internal software container, and tricked Binance's own signing machine into approving what analysts on _Sky News_ called _"the largest bank heist in human history."_
+Nobody cracked encryption with a quantum computer. Binance says it found [no evidence that a wallet private key leaked](https://www.binance.com/en/support/announcement/detail/c5a8729a97ac486d963784d96c5642d7). Instead, intruders [infected engineers' computers, deployed a container of their own, and reached Binance's internal signing service](https://www.binance.com/en/blog/community/3229153443759566763), which then approved what an unnamed industry insider told Sky News was [_"the largest bank heist in human history."_](https://www.ifcreview.com/news/2026/october/global-crypto-industry-suffers-largest-bank-heist-in-human-history-as-billions-stolen-in-hack/)
+
+---
+
+## Update, December 2026
+
+This article first ran on November 1. Here is what has changed since then, checked on December 22, 2026:
+
+- **The fake company has a name.** On December 17, the FBI warned that TraderTraitor had run a made-up blockchain infrastructure firm called ["CITA Lab"](https://www.ic3.gov/PSA/2026/PSA261217) since at least late July 2026. Fake recruiters contacted DevOps staff at crypto companies and asked them to clone a code repository as a skills test. Running it installed malware. The FBI says the campaign's infrastructure went offline in October.
+- **Binance confirms the link, the FBI notice does not.** The FBI notice names no victims. Binance told reporters that its own investigation found [CITA Lab was the company used to target its engineer](https://insurancejournal.com/news/international/2026/12/21/896612.htm), with first contact made over the networking app MaiMai.
+- **The way in was longer than one laptop.** [Binance's initial report of November 3](https://www.binance.com/en/blog/community/3229153443759566763) describes a tampered Homebrew download in June, a fake job interview in September, and an internal AI tool abused on October 20. Section 3 below has been corrected to match.
+- **Part of the money is under court order.** On November 12, the U.S. Justice Department said it had authorization to [seize or restrain more than $1.2 billion](https://www.justice.gov/opa/pr/justice-department-announces-actions-disrupt-north-koreas-massive-theft-cryptocurrency), out of more than $2.7 billion frozen. On November 18, Binance announced [recovery and freezing orders from the Abu Dhabi Global Market courts](https://www.binance.com/en/blog/compliance/4100322350300314528).
+- **The laundering continues.** Elliptic's December 14 update counts [at least 14,330 BTC (about $830 million) pushed through coinjoin mixing](https://www.elliptic.co/insights/how-north-korea-is-laundering-the-6-4-billion-stolen-from-binance/). Most of the haul has still not been cashed out.
+- **Binance is fully open again.** It reported [full coverage of the affected assets on November 12](https://www.binance.com/en/support/announcement/detail/0729ad59cde74700b4eaa96c33441e71) and [lifted the last withdrawal suspension on November 26](https://www.binance.com/en/support/announcement/detail/95c463396a034f1ab3994814225e6d69).
+
+If you work in DevOps or on a wallet team, the FBI's core advice is simple: never run a recruiter's code on a work device, check the company through independent channels, and [report any contact with CITA Lab](https://therecord.media/fbi-warns-of-fake-cita-lab-company-operating-as-north-korean-front).
+
+### Why the Totals Do Not Match
+
+You will see several numbers for the same theft. The gap most likely comes from different prices and different lists of blockchains:
+
+- **Binance:** about [$6.34 billion](https://www.binance.com/en/blog/community/3229153443759566763), often rounded to $6.3 billion.
+- **TRM Labs:** about [$6.36 billion across ten blockchains](https://www.trmlabs.com/resources/blog/north-korea-steals-usd-6-36-billion-from-binance-in-the-largest-hack-in-history). The same coins were worth about $6.23 billion at the later prices TRM also quotes.
+- **Chainalysis:** about [$6.4 billion](https://www.chainalysis.com/blog/binance-exploit-latest-findings-and-response/).
+- **Elliptic:** [$6.43 billion across eleven blockchains](https://www.elliptic.co/insights/binance-largest-hack-in-history/). Elliptic also counts NEAR.
+- **U.S. Justice Department:** [more than $6 billion](https://www.justice.gov/opa/pr/justice-department-announces-actions-disrupt-north-koreas-massive-theft-cryptocurrency).
+- **The outlier:** a TechRadar story says [$6.7 billion in its text but $6.3 billion in its headline and links](https://www.techradar.com/pro/security/fbi-seizes-tools-used-by-north-korean-hackers-freezes-usd1-2bilion-in-stolen-binance-funds). I found no investigator who supports the higher figure.
+
+This article uses TRM's **$6.36 billion** and ten-chain breakdown throughout, including in the interactive panels. Those panels are simplified.
 
 ---
 
 ## Cast of Characters
 
-Eight key players shaped the seventy-two hours between the first stolen token and the reopening of customer withdrawals. Explore each player's role in the interactive dossier below:
+Eight key players shaped the days between the first stolen token and the reopening of customer withdrawals. Explore each player's role in the interactive dossier below:
 
 <CastDossierCards />
 
@@ -62,11 +91,11 @@ Eight key players shaped the seventy-two hours between the first stolen token an
 
 ## 1. Executive Summary
 
-On **October 29, 2026**, starting at **4:05 PM ET**, attackers drained **$6.36 billion** (**$6.3B to $6.4B** across forensic trackers) from **Binance** across ten blockchains. Most of the money disappeared in roughly twenty minutes, more than quadrupling the **$1.5 billion** Bybit theft of February 2025.
+On **October 29, 2026**, starting at **4:05 PM ET**, attackers drained [**$6.36 billion**](https://www.trmlabs.com/resources/blog/north-korea-steals-usd-6-36-billion-from-binance-in-the-largest-hack-in-history) (**$6.3B to $6.4B** across forensic trackers) from **Binance** across ten blockchains. Most of the money disappeared in roughly twenty minutes. The total is more than four times the [**$1.5 billion**](https://www.trmlabs.com/resources/blog/north-korea-steals-usd-6-36-billion-from-binance-in-the-largest-hack-in-history) Bybit theft of February 2025.
 
-No private keys were stolen. Instead, intruders compromised a DevOps engineer's laptop, pivoted into a withdrawal-submission container, and fed fraudulent payout instructions into Binance's signing pipeline. On Ethereum (**$3.8 billion** stolen), they abused **EIP-7702**, firing fifty pre-signed authorizations to turn a flagship hot wallet into an automated sweeper contract.
+Binance found no evidence of stolen private keys. Instead, intruders [compromised three engineers' computers, used a stolen token to deploy a container, and reached the internal service that signs wallet transactions](https://www.binance.com/en/blog/community/3229153443759566763). On Ethereum (**$3.8 billion** stolen), they abused **EIP-7702**, firing [fifty pre-signed authorizations](https://blockaid.io/blog/binance-55b-hack-using-advanced-ai-models-blockaid-detects-the-biggest-theft-in-crypto-history) to turn a flagship hot wallet into an automated sweeper contract.
 
-Emergency blacklists by **Tether**, **Circle**, and network councils froze **$2.7 billion to $3.0 billion** within roughly a day, while **$3.36 billion to $3.66 billion** in unfreezable Bitcoin and Ether escaped. **TRM Labs**, **Chainalysis**, and U.S. federal agencies (**FBI**, **U.S. Secret Service**, **IRS-CI**) attributed the attack with high confidence (suspected/attributed) to North Korea's **TraderTraitor** unit. Binance covered user balances from corporate reserves, averting collapse while forcing an industry-wide custody reckoning.
+Emergency action by **Tether**, **Circle**, other issuers, and network councils froze **$2.7 billion to $3.0 billion** within roughly a day. The figure has since settled at about [**$2.85 billion**](https://www.binance.com/en/blog/community/3229153443759566763), or [44% of the haul by Elliptic's count](https://www.elliptic.co/insights/binance-largest-hack-in-history/). **TRM Labs** attributed the attack to North Korea's **TraderTraitor** unit [with high confidence](https://www.trmlabs.com/resources/blog/north-korea-steals-usd-6-36-billion-from-binance-in-the-largest-hack-in-history), [**Chainalysis**](https://www.chainalysis.com/blog/binance-exploit-latest-findings-and-response/) reached the same conclusion, and the **FBI**, **U.S. Secret Service**, and **IRS-CI** [followed with a joint alert](https://www.justice.gov/opa/pr/justice-department-announces-actions-disrupt-north-koreas-massive-theft-cryptocurrency). North Korea [denies any role](https://therecord.media/binance-cryptocurrency-theft-months-long-campaign-nkorea). Binance [covered user balances from company funds](https://www.binance.com/en/support/announcement/detail/0729ad59cde74700b4eaa96c33441e71), averting collapse while forcing an industry-wide custody reckoning.
 
 If terms like _hot wallet_, _nonce_, or _EIP-7702_ are new to you, tap through this sixty-second visual decoder first:
 
@@ -76,42 +105,44 @@ If terms like _hot wallet_, _nonce_, or _EIP-7702_ are new to you, tap through t
 
 ## 2. The Day the Money Moved: Incident Timeline
 
-Big heists never start when the alarm goes off. Thirty-six hours before any public dashboard flashed red on Thursday afternoon, the attackers were already fueling their getaway wallets and rehearsing their code on live blockchains.
+Big heists never start when the alarm goes off. [Months before](https://www.binance.com/en/blog/community/3229153443759566763) any public dashboard flashed red, the attackers were already working on Binance's engineers. About thirty-six hours before, they began [fueling their getaway wallet](https://www.trmlabs.com/resources/blog/north-korea-steals-usd-6-36-billion-from-binance-in-the-largest-hack-in-history), and on the day itself they rehearsed their code on the live Ethereum network.
 
 Press **Auto-Play** or step forward through each timestamp in the simulator below to watch the ten-chain blitz, the thirty-seven-minute DeFi escape race, and the multi-billion-dollar freezes unfold in real time:
 
 <HeistTimelineSimulator />
 
-### Phase 1: The Dress Rehearsal (~36 Hours Before)
+### Phase 1: The Dress Rehearsal (June to October 29)
 
-Early on **Wednesday, October 28, 2026**, a fresh Ethereum address (`0x7C8601d4645b93cea45F71e118A729332e6B5CA0`) received small amounts of Ether to pay future transaction fees ("gas"). That seed money came out of **Tornado Cash**, an on-chain **mixer** (a privacy pool that blends deposits from thousands of users together so investigators cannot trace where a withdrawal originated).
+On **Wednesday, October 28, 2026**, a fresh Ethereum address (`0x7C8601d4645b93cea45F71e118A729332e6B5CA0`) began receiving [three small withdrawals](https://blockaid.io/blog/binance-55b-hack-using-advanced-ai-models-blockaid-detects-the-biggest-theft-in-crypto-history) of Ether to pay future transaction fees ("gas"). That seed money came out of **Tornado Cash**, an on-chain **mixer** (a privacy pool that blends deposits from thousands of users together so investigators cannot easily trace where a withdrawal originated).
 
-That same operator then deployed a custom **smart contract** (`0x63e842B054Bd624a465454D533C33F573e9c6fAe`). Think of a smart contract as a small, self-running computer program stored permanently on a blockchain: send it a trigger signal, and it moves money automatically with no human middleman.
+On October 29, the same operator tested early versions of its attack code, then deployed the final **smart contract** (`0x63e842B054Bd624a465454D533C33F573e9c6fAe`) at [11:59 AM ET (15:59 UTC)](https://blockaid.io/blog/binance-55b-hack-using-advanced-ai-models-blockaid-detects-the-biggest-theft-in-crypto-history). Think of a smart contract as a small, self-running computer program stored permanently on a blockchain: send it a trigger signal, and it moves money automatically with no human middleman.
 
-Over the next day and a half, forensics from TRM Labs and Blockaid caught the operators testing this program against disposable test wallets. Why rehearse? When you only get one shot at a multi-billion-dollar vault, a tiny coding bug or a miscalculated gas limit will cause the entire transaction to fail.
+Blockaid found that the operator ran the full routine against [three wallets it controlled](https://blockaid.io/blog/binance-55b-hack-using-advanced-ai-models-blockaid-detects-the-biggest-theft-in-crypto-history), moving only $2 to $6 each time. Why rehearse? When you only get one shot at a multi-billion-dollar vault, a tiny coding bug or a miscalculated gas limit can make the entire transaction fail.
 
-Inside Binance, quiet preparation was also complete. Starting from an infected software engineer's laptop, the intruders had reached the internal software container that queues payouts from Binance's **hot wallets**. Unlike offline **cold storage** vaults locked away without internet access, hot wallets stay connected to the internet like cash drawers behind a bank teller's window so customers can withdraw money in seconds.
+Inside Binance, quiet preparation was also complete. Starting from infected engineers' computers, the intruders had [deployed a container and triggered their script](https://www.binance.com/en/blog/community/3229153443759566763) between 1:15 PM and 3:56 PM ET that same day. From there they could reach the service that signs transfers from Binance's **hot wallets**. Unlike offline **cold storage** vaults locked away without internet access, hot wallets stay connected to the internet like cash drawers behind a bank teller's window so customers can withdraw money in seconds.
 
 ### Phase 2: Twenty Minutes Across Ten Blockchains (4:05 PM – 4:25 PM ET)
 
-Why rob ten blockchains at the exact same time? Because the instant an exchange's security team spots stolen funds leaving one network, they slam a master kill switch across every other network in the building. If the attackers moved sequentially, they might have walked away with one chain instead of ten.
+Why rob ten blockchains in one evening, most of them within half an hour? Because the instant an exchange's security team spots stolen funds leaving one network, they slam a master kill switch across every other network in the building. If the attackers had moved slowly, they might have walked away with one chain instead of ten.
 
-At **4:05 PM ET (20:05 UTC)** on October 29, the XRP Ledger fired first. Multiple Binance hot wallets abruptly consolidated **233.46 million XRP ($296 million)** into a single external account.
+At **4:05 PM ET (20:05 UTC)** on October 29, the XRP Ledger fired first. [Five Binance hot wallets](https://www.binance.com/en/blog/community/3229153443759566763) abruptly sent **233.46 million XRP ($296 million)** to a single external account.
 
-Seconds later, valid cryptographic signatures began clearing everywhere at once:
+Over the next half hour, transfers with valid signatures cleared on [one network after another](https://www.hypernative.io/insights/blog/inside-the-largest-crypto-theft-of-all-time-the-6-3b-binance-hot-wallet-drain):
 
-- **Bitcoin:** **18,270 BTC** (worth roughly **$1.47 billion to $1.50 billion**) slid out into fresh attacker wallets.
-- **Tron:** **$628 million** exited, mostly as **612.7 million USDT** alongside **46.4 million TRX**.
-- **Solana & Layer-2 Networks:** Nearly **970,500 SOL ($96 million)** drained from Solana, while **Arbitrum, Optimism, and Base** lost **$39 million** combined.
+- **Solana, Base & Optimism (4:10 PM to 4:18 PM ET):** Nearly [**970,500 SOL ($96 million)**](https://www.trmlabs.com/resources/blog/north-korea-steals-usd-6-36-billion-from-binance-in-the-largest-hack-in-history) drained from Solana. **Arbitrum, Optimism, and Base** lost **$39 million** combined, with Arbitrum hit later, around 4:30 PM ET.
+- **Bitcoin (4:20 PM ET):** [**18,270 BTC**](https://www.trmlabs.com/resources/blog/north-korea-steals-usd-6-36-billion-from-binance-in-the-largest-hack-in-history) (worth roughly **$1.47 billion to $1.50 billion**) left in the same minute as the Ethereum hijack below.
+- **Tron (within two minutes of that):** [**$628 million**](https://www.trmlabs.com/resources/blog/north-korea-steals-usd-6-36-billion-from-binance-in-the-largest-hack-in-history) exited, mostly as **612.7 million USDT** alongside **46.4 million TRX**.
 
 Yet the crown jewel sat waiting on Ethereum mainnet inside a famous operational account labeled **Binance 14** (`0x28C6c06298d514Db089934071355E5743bf21d60`).
 
-`Binance 14` held native Ether plus more than sixty separate token balances. Draining sixty tokens one withdrawal at a time would take too long and risk tripping automated rate limiters. So at **4:20:59 PM ET (20:20:59 UTC)**, external caller `0x7C86...5CA0` broadcast transaction `0xad99264d5532ae0dd04b2004eebda05f25657e70dacb764f7ac8d4ccd051298b`, packing **50 pre-signed EIP-7702 permission slips** into one envelope.
+`Binance 14` held native Ether plus more than sixty separate token balances. Draining sixty tokens one withdrawal at a time would take too long and risk tripping automated rate limiters. So at **4:20:59 PM ET (20:20:59 UTC)**, external caller `0x7C86...5CA0` broadcast transaction `0xad99264d5532ae0dd04b2004eebda05f25657e70dacb764f7ac8d4ccd051298b`, packing [**50 pre-signed EIP-7702 permission slips**](https://etherscan.io/tx/0xad99264d5532ae0dd04b2004eebda05f25657e70dacb764f7ac8d4ccd051298b) into one envelope.
 
-One slip matched `Binance 14`'s live counter, grafting the attackers' rehearsed sweeper program straight onto Binance's wallet. At **4:24:23 PM ET (20:24:23 UTC)**, transaction `0x53bd38b816c23e74134786c29a8c18d792777998a3b9326047b583100e88e2f3` pulled the trigger.
+One slip, [number 18,914,809](https://etherscan.io/tx/0xad99264d5532ae0dd04b2004eebda05f25657e70dacb764f7ac8d4ccd051298b), matched `Binance 14`'s live counter, grafting the attackers' rehearsed sweeper program straight onto Binance's wallet. At **4:24:23 PM ET (20:24:23 UTC)**, transaction `0x53bd38b816c23e74134786c29a8c18d792777998a3b9326047b583100e88e2f3` pulled the trigger.
 
 > **"4:24:23 PM ET (20:24:23 UTC): The $2.5 Billion Block"**
-> _In a single Ethereum transaction, `Binance 14` handed over **167,464 ETH**, **1.615 billion USDT**, and **63 other ERC-20 tokens**, marking the largest single-transaction theft in crypto history._
+> _In a single Ethereum transaction, `Binance 14` handed over [**167,464 ETH** and **63 ERC-20 tokens**](https://etherscan.io/tx/0x53bd38b816c23e74134786c29a8c18d792777998a3b9326047b583100e88e2f3), including **1.615 billion USDT**. That one transaction was worth more than the entire Bybit theft._
+
+`Binance 14` was not the only Ethereum wallet hit. Seconds later, a second hot wallet, **Binance 16**, sent the attackers [28,006 ETH and other tokens worth $174 million](https://www.elliptic.co/insights/binance-largest-hack-in-history/) through ordinary signed transfers. The attackers also used `Binance 14`'s owner rights over another Binance wallet to [pull out 823 million USDC](https://www.trmlabs.com/resources/blog/north-korea-steals-usd-6-36-billion-from-binance-in-the-largest-hack-in-history).
 
 ### Phase 3: The 37-Minute Freeze Race & Evening Aftershocks (4:25 PM – 8:10 PM ET)
 
@@ -119,29 +150,31 @@ The moment `0x53bd38...e2f3` cleared, a frantic race began between automated lau
 
 Bitcoin and Ether have no customer-support desk and no undo button. Centralized **stablecoins** (digital tokens pegged to $1.00 by private companies, such as Tether's USDT and Circle's USDC) are different: their smart contracts contain an emergency blacklist switch that freezes stolen tokens right inside a thief's wallet.
 
-Knowing that freeze switch was coming, attacker bots spent the thirty-seven minutes between **4:24 PM and 5:01 PM ET** flooding **DeFi (Decentralized Finance)**, automated trading and lending websites that run without human gatekeepers. Bots dumped stolen USDT for native Ether through swap routers such as **UniswapX** and **1inch**, and one attacker wallet also deposited about **$60 million in USDT** on the **Aave** lending protocol to borrow roughly **19,762 WETH**, which it unwrapped into unfreezable ETH.
+Knowing that freeze switch was coming, attacker bots spent the thirty-seven minutes between **4:24 PM and 5:01 PM ET** flooding **DeFi (Decentralized Finance)**, automated trading and lending websites that run without human gatekeepers. Bots dumped stolen USDT for native Ether through swap routers such as [**Uniswap** and **1inch**](https://www.elliptic.co/insights/binance-largest-hack-in-history/), and one attacker wallet also deposited about **$60 million in USDT** on the **Aave** lending protocol to borrow roughly [**19,762 ETH**](https://www.elliptic.co/insights/binance-largest-hack-in-history/), which no issuer can freeze.
 
-Meanwhile, emergency alerts flashed across **TRM Labs' Beacon Network** to stablecoin issuers and federal agents:
+Meanwhile, **TRM Labs** says it was [alerting partners through its Beacon Network](https://www.trmlabs.com/resources/blog/north-korea-steals-usd-6-36-billion-from-binance-in-the-largest-hack-in-history), and issuers started pulling the brake:
 
-- **5:01 PM ET (21:01 UTC):** **Tether** pulled the brake, blacklisting attacker wallets holding more than **$1.56 billion in USDT** (confirmed by Tether CEO Paolo Ardoino).
-- **5:04 PM ET (21:04 UTC):** Three minutes later, **Circle** froze **over $800 million in USDC** (confirmed by CEO Jeremy Allaire), bringing the two-issuer total to roughly **$2.38 billion** (_Reuters_).
-- **Over the following day:** Ripple froze stolen **RLUSD**, World Liberty Financial froze about **$27 million in USD1**, and on **October 30** the **Arbitrum Security Council** temporarily modified Arbitrum's Inbox contract to move **74.56M ARB** and **8,425 ETH** (about **$30.5 million**) out of the attacker's reach. Total frozen funds reached **$2.7 billion to $3.0 billion**.
+- **5:01 PM ET (21:01 UTC):** **Tether** [froze about 971 million USDT](https://www.trmlabs.com/resources/blog/north-korea-steals-usd-6-36-billion-from-binance-in-the-largest-hack-in-history) in the main attacker wallet, then blacklisted [four more addresses within 17 minutes](https://www.elliptic.co/insights/binance-largest-hack-in-history/). Tether CEO Paolo Ardoino confirmed a total of [more than **$1.56 billion in USDT**](https://investinglive.com/cryptocurrency/binance-pauses-withdrawals-after-suspected-3b-hack-as-tether-circle-freeze-2-4b/).
+- **5:04 PM ET (21:04 UTC):** **Circle** froze [**over $800 million in USDC**](https://investinglive.com/cryptocurrency/binance-pauses-withdrawals-after-suspected-3b-hack-as-tether-circle-freeze-2-4b/), bringing the two-issuer total to roughly **$2.4 billion**.
+- **Later that evening:** Ripple [froze 40.5 million stolen **RLUSD** and World Liberty Financial froze about **$27.8 million in USD1**](https://www.trmlabs.com/resources/blog/north-korea-steals-usd-6-36-billion-from-binance-in-the-largest-hack-in-history). At **8:08 PM ET** (00:08 UTC, October 30), the **Arbitrum Security Council** [temporarily modified Arbitrum's Inbox contract](https://www.tftc.io/arbitrum-security-council-freezes-30m-binance-hack-funds) to move **74.56M ARB** and **8,425 ETH** (about **$30 million**) out of the attacker's reach. Early estimates of the frozen total ran from [**$2.7 billion**](https://www.trmlabs.com/resources/blog/north-korea-steals-usd-6-36-billion-from-binance-in-the-largest-hack-in-history) to [**$3.0 billion**](https://www.binance.com/en/support/announcement/detail/c5a8729a97ac486d963784d96c5642d7). Binance later put it at about [**$2.85 billion**](https://www.binance.com/en/blog/community/3229153443759566763).
 
-Even after the stablecoin freezes landed, the bleeding inside Binance was not quite over. Because `Binance 14` still carried the attackers' sweeper code, fresh deposits sent by unsuspecting customers continued auto-draining. Around **7:05 PM ET (23:05 UTC)**, a smaller second wave took **$28 million on Avalanche** and **$10 million on Polygon** as Binance halted all withdrawals globally.
+Even after the stablecoin freezes landed, the bleeding inside Binance was not quite over. Because `Binance 14` still carried the attackers' sweeper code, the attackers could keep sweeping fresh deposits, and did so [several more times that evening](https://www.trmlabs.com/resources/blog/north-korea-steals-usd-6-36-billion-from-binance-in-the-largest-hack-in-history). Around **7:05 PM ET (23:05 UTC)**, a smaller second wave [hit Avalanche and Polygon](https://www.trmlabs.com/resources/blog/north-korea-steals-usd-6-36-billion-from-binance-in-the-largest-hack-in-history). Avalanche, which had already been [hit once in the first hour](https://www.hypernative.io/insights/blog/inside-the-largest-crypto-theft-of-all-time-the-6-3b-binance-hot-wallet-drain), lost **$28 million** in all, and Polygon lost **$10 million**.
 
-The final major Ethereum outflow cleared at **7:56 PM ET (23:56 UTC)**. Fourteen minutes later, at **8:10 PM ET (00:10 UTC, October 30)**, Binance engineers regained clean signing control and broadcast an override transaction that wiped the malicious delegation off `Binance 14`.
+The final unauthorized transfer, [2,961.9 ETH](https://www.binance.com/en/blog/community/3229153443759566763), cleared at **7:56 PM ET (23:56 UTC)**. Fourteen minutes later, at **8:10 PM ET (00:10 UTC, October 30)**, Binance [signed an override that wiped the malicious delegation](https://www.binance.com/en/blog/community/3229153443759566763) off `Binance 14`. Suspending withdrawals had not been enough, because the permission slip lived on the blockchain itself.
 
-### Phase 4: The 72-Hour Aftermath (Oct 30 – Nov 2)
+### Phase 4: The Aftermath (Oct 30 – Nov 26)
 
-By Friday morning, **October 30**, Bitcoin had dropped roughly **5% below $80,000**. Binance Co-CEO **Richard Teng** confirmed the breach publicly, attributing initial entry to an engineer's workstation while promising depositors that corporate reserves would cover every cent. That same day, **TRM Labs** and **Chainalysis** published independent analyses pointing to North Korea's **TraderTraitor** group.
+By 10 PM ET on Thursday, Bitcoin had dropped [about 4.5% to under $77,000](https://theblock.co/news/markets/2026-10-29-bitcoin-slides-below-77000-binance-hack-432183). Binance confirmed the breach publicly, [pointing first to an engineer's laptop](https://www.binance.com/en/support/announcement/detail/c5a8729a97ac486d963784d96c5642d7) while promising that the company would cover every loss. On **October 30**, **TRM Labs** and **Chainalysis** published analyses pointing to North Korea's **TraderTraitor** group.
 
-On **October 31**, the **FBI, U.S. Secret Service, and IRS-CI** issued formal TraderTraitor attribution, while Binance announced it had already **replenished 90% to 95% of stolen assets** (setting aside **$6.34 billion** from corporate treasury funds, its futures insurance fund, and part of its SAFU emergency reserve). On **November 1**, phased customer withdrawals began reopening token by token, with results from a fresh **Proof of Reserves** snapshot (taken October 31) due on **November 2**.
+On **October 31**, the [**FBI** named TraderTraitor](https://www.elliptic.co/insights/binance-largest-hack-in-history/), in an alert issued with the [Secret Service and IRS-CI](https://www.justice.gov/opa/pr/justice-department-announces-actions-disrupt-north-koreas-massive-theft-cryptocurrency). The same day, Binance announced it had [**replenished about 90% of stolen assets**](https://www.binance.com/en-GB/support/announcement/security-incident-recovery-update-3-90-of-stolen-assets-replenished-proof-of-reserves-snapshot-provided-2026-10-31-1fdf1f61559c401da0435895ffcccb62), after setting aside more than **$6.34 billion** from its corporate treasury, its futures insurance fund, and part of its SAFU emergency reserve. It later gave the figure for that date as [**98% of affected tokens**](https://www.binance.com/en/blog/community/3229153443759566763).
+
+On **November 1**, customer withdrawals [began reopening in phases, starting with Bitcoin](https://www.elliptic.co/insights/binance-largest-hack-in-history/). Binance [completed coverage of the affected assets](https://www.binance.com/en/support/announcement/detail/0729ad59cde74700b4eaa96c33441e71) by **November 12**, alongside a new **Proof of Reserves** snapshot covering 198 tokens, and [fully lifted the withdrawal suspension](https://www.binance.com/en/support/announcement/detail/95c463396a034f1ab3994814225e6d69) on **November 26**.
 
 ---
 
 ## 3. The Attack Vector: How They Got In
 
-Here is the puzzle that confused many readers when news first broke: Binance insisted that **not a single private key was leaked**.
+Here is the puzzle that confused many readers when news first broke: Binance said it had [**no evidence that any wallet private key was leaked**](https://www.binance.com/en/support/announcement/detail/c5a8729a97ac486d963784d96c5642d7).
 
 If nobody stole the keys to the vault, how did **$6.36 billion** walk out the front door across ten separate blockchains?
 
@@ -149,23 +182,33 @@ If nobody stole the keys to the vault, how did **$6.36 billion** walk out the fr
 
 Imagine a bank that keeps its official rubber signature stamp sealed inside a solid titanium box. No clerk can open the box or photograph the stamp. Instead, clerks upstairs type up withdrawal slips and drop them down a pneumatic tube into the box, which stamps them automatically and sends them out.
 
-Modern crypto exchanges work the exact same way. They lock cryptographic keys inside Hardware Security Modules (HSMs), Multi-Party Computation (MPC) clusters, and **multisig (multi-signature)** setups, which require multiple independent cryptographic checks before money moves and prevent raw secret keys from ever being copied out.
+Modern crypto exchanges work in much the same way. They protect cryptographic keys with Hardware Security Modules (HSMs), Multi-Party Computation (MPC), and **multisig (multi-signature)** setups, which are designed so that raw secret keys are never copied out. Binance says the hijacked Ethereum wallet [used MPC](https://www.binance.com/en/blog/community/3229153443759566763), so no single key existed in one place.
 
 Because you cannot steal the stamp out of the titanium box, smart attackers **hijack the clerk upstairs feeding slips into the tube**.
 
-According to Richard Teng, the attackers started by compromising a **DevOps / software engineer's laptop**. Teng noted this was no single careless click: the intruders chained multiple internal steps together and ran anti-forensic wiper tools to cover their tracks on the machine.
+Early statements blamed one DevOps engineer's laptop. [Binance's November 3 report](https://www.binance.com/en/blog/community/3229153443759566763) tells a longer story, and co-CEO Richard Teng has [rejected the idea of a single point of failure](https://www.cnbc.com/2026/11/03/binance-co-ceo-teng-says-hackers-used-fake-job-interviews-to-steal-6point3-billion-in-crypto.html):
 
-Using cloud credentials stolen from that laptop, the attackers pivoted into an internal **withdrawal-submission container** (a lightweight cloud microservice that formats customer payouts and sends them to the hardware signer). Toggle between a normal payout and the October 29 hijack below to see how that single pivot unlocked all ten blockchains:
+- **June 2026:** A wallet DevOps engineer searched for a popular AI coding tool and downloaded a **tampered Homebrew installer**. Binance caught it, replaced the device, and rotated credentials. By then the attackers knew who worked on the wallet team.
+- **September 2026:** A software engineer was approached with a **fake job offer**. After two interviews, one with a supposed CEO, the engineer was told to download an "assignment" repository. Its setup step ran malware that endpoint protection did not catch. Binance has since confirmed that the company was [CITA Lab](https://insurancejournal.com/news/international/2026/12/21/896612.htm).
+- **October 20, 2026:** From that computer, the attackers abused an **internal AI tool** to take over two more engineers' machines. One of them held a **container deployment token**.
+
+Teng also said a [self-destruct mechanism erased tools and traces](https://www.elliptic.co/insights/binance-largest-hack-in-history/).
+
+On October 29, the attackers used the stolen token to deploy their own container. It reached the **internal wallet signing service** and [started transactions outside the normal withdrawal process](https://www.binance.com/en/blog/community/3229153443759566763). TRM had already [reached a similar view from blockchain data alone](https://www.trmlabs.com/resources/blog/north-korea-steals-usd-6-36-billion-from-binance-in-the-largest-hack-in-history): wallets with different keys on ten chains all signed for the attacker within about half an hour, which points to the signing system.
+
+How the signing service came to accept those requests has not been fully explained. Binance says it is [withholding some technical details](https://www.binance.com/en/blog/community/3229153443759566763).
+
+Toggle between a normal payout and the October 29 hijack below. The panel is a simplified picture of that final step:
 
 <SigningCoercionVisualizer />
 
 ### Part B: How EIP-7702 Turned a Wallet Into a Siphon
 
-On nine of the ten blockchains (such as Bitcoin, XRP, Tron, and Solana), the attackers simply used that hijacked container to feed their own wallet addresses into the signing machine.
+On nine of the ten blockchains (such as Bitcoin, XRP, Tron, and Solana), the attackers simply had the signing service approve ordinary transfers to their own wallet addresses.
 
-On Ethereum, however, `Binance 14` held **over sixty different tokens** worth billions of dollars. Sending sixty-four separate withdrawal requests risked waking up automated fraud alarms halfway through. So the attackers reached for a brand-new Ethereum feature called **EIP-7702 (Ethereum Improvement Proposal 7702)**.
+On Ethereum, however, `Binance 14` held **over sixty different tokens** worth billions of dollars. Sending sixty-four separate withdrawal requests would likely have been slower and easier to spot. So the attackers reached for a fairly new Ethereum feature called **EIP-7702 (Ethereum Improvement Proposal 7702)**.
 
-Added during Ethereum's Pectra upgrade, EIP-7702 was built with good intentions: it lets an ordinary user wallet temporarily borrow smart-contract superpowers (like paying fees in stablecoins or bundling three DeFi clicks into one).
+Added during Ethereum's [Pectra upgrade in May 2025](https://www.trmlabs.com/resources/blog/north-korea-steals-usd-6-36-billion-from-binance-in-the-largest-hack-in-history), EIP-7702 was built with good intentions: it lets an ordinary user wallet temporarily borrow smart-contract superpowers (like paying fees in stablecoins or bundling three DeFi clicks into one).
 
 Here is how the attackers weaponized it in three simple steps:
 
@@ -179,29 +222,29 @@ There was still one technical catch that nearly every casual observer missed.
 
 Every Ethereum wallet has a strict sequential check-number counter called a **nonce** (`1, 2, 3...`). Every time `Binance 14` paid out a real customer, its nonce ticked up by one. An EIP-7702 permission slip is **only valid if its number matches the wallet's exact live counter** at the moment Ethereum processes it.
 
-Because `Binance 14` was paying real customers every couple of seconds, signing just _one_ number inside the hijacked container would go stale before the attackers could broadcast it on-chain!
+Because `Binance 14` was paying real customers every couple of seconds, a signature for just _one_ number would probably go stale before the attackers could broadcast it on-chain!
 
-Their solution was surgical: they coerced Binance's signing service into pre-signing **50 consecutive numbers (`18,914,775` through `18,914,824`)** and packed all fifty into transaction `0xad9926...298b`. Forty-nine missed harmlessly. One hit the moving bullseye.
+Their solution was surgical: they got Binance's signing service to pre-sign [**50 consecutive numbers (`18,914,775` through `18,914,824`)**](https://blockaid.io/blog/binance-55b-hack-using-advanced-ai-models-blockaid-detects-the-biggest-theft-in-crypto-history) and packed all fifty into transaction `0xad9926...298b`. Forty-nine missed harmlessly. [Number `18,914,809`](https://etherscan.io/tx/0xad99264d5532ae0dd04b2004eebda05f25657e70dacb764f7ac8d4ccd051298b) hit the moving bullseye.
 
 Try firing **1 signature** versus **50 signatures** against `Binance 14`'s live ticking counter in the interactive lab below:
 
 <Eip7702ExploitSimulator />
 
-> **KEY TAKEAWAY:** _Zero private keys leaked: by poisoning an upstream container and firing 50 consecutive EIP-7702 signatures, attackers turned Binance's main Ethereum wallet into a self-emptying $2.5B+ smart contract._
+> **KEY TAKEAWAY:** _No private key is known to have leaked: by reaching the signing service through their own container and firing 50 consecutive EIP-7702 signatures, attackers turned Binance's main Ethereum wallet into a self-emptying $2.5B+ smart contract._
 
 ### Complete Six-Step Attack Chain
 
-1. **Laptop Intrusion:** Attackers infect a Binance DevOps engineer's workstation, harvest internal cloud credentials, and deploy anti-forensic wipers.
-2. **Container Takeover:** Using stolen developer access, intruders enter the trusted internal microservice container that submits customer withdrawal jobs.
-3. **On-Chain Rehearsal (~T-36h):** External wallet `0x7C8601d4645b93cea45F71e118A729332e6B5CA0` pulls clean gas from Tornado Cash and dry-runs batch-sweeper contract `0x63e842B054Bd624a465454D533C33F573e9c6fAe`.
-4. **Multi-Chain Signing Blitz (from 4:05 PM ET):** Scripts inside the container submit unauthorized payouts across XRP, Bitcoin, Tron, Solana, Arbitrum, Optimism, and Base (Avalanche and Polygon follow around 7:05 PM ET), receiving valid hardware signatures.
-5. **50-Nonce EIP-7702 Salvo (4:20:59 PM ET):** The signing engine is coerced into pre-signing nonces `18,914,775`–`18,914,824` for `Binance 14`, broadcast externally in Type-4 tx `0xad9926...298b`.
-6. **Single-Block $2.5B+ Sweep (4:24:23 PM ET):** Delegated to `0x63e8...6fAe`, `Binance 14` executes tx `0x53bd38...e2f3`, draining 167,464 ETH, 1.615B USDT, and 63 ERC-20 tokens while skimming new deposits until 8:10 PM ET.
+1. **Engineer Intrusion (June to October 20):** Attackers use a tampered installer, a fake job interview, and an internal AI tool to take over three Binance engineers' computers.
+2. **Container Deployment (October 29):** Using a stolen deployment token, intruders launch their own container inside Binance and reach the wallet signing service.
+3. **On-Chain Rehearsal (from about T-36h):** External wallet `0x7C8601d4645b93cea45F71e118A729332e6B5CA0` pulls gas from Tornado Cash, tests its code on its own wallets, and deploys batch-sweeper contract `0x63e842B054Bd624a465454D533C33F573e9c6fAe` about four hours before the theft.
+4. **Multi-Chain Signing Blitz (from 4:05 PM ET):** Unauthorized transfers with valid signatures leave Binance wallets on XRP, Solana, Optimism, Base, Bitcoin, Tron, Arbitrum, and Avalanche (Avalanche is hit again, with Polygon, around 7:05 PM ET).
+5. **50-Nonce EIP-7702 Salvo (4:20:59 PM ET):** The signing service pre-signs nonces `18,914,775`–`18,914,824` for `Binance 14`, broadcast externally in Type-4 tx `0xad9926...298b`.
+6. **Single-Block $2.5B+ Sweep (4:24:23 PM ET):** Delegated to `0x63e8...6fAe`, `Binance 14` executes tx `0x53bd38...e2f3`, draining 167,464 ETH and 63 ERC-20 tokens (1.615B USDT among them). Repeat sweeps of new deposits continue until 7:56 PM ET, and the delegation is cleared at 8:10 PM ET.
 
 ```mermaid
 flowchart TD
-    A["1. Infected DevOps Laptop"] -->|"Stolen Cloud Credentials"| B["2. Trusted Withdrawal Container"]
-    B -->|"Fake Payout Requests (Keys Stay in Hardware)"| C["3. Binance Hardware Signing Engine"]
+    A["1. Three Infected Engineer Machines"] -->|"Stolen Deployment Token"| B["2. Attacker-Deployed Container"]
+    B -->|"Unauthorized Signing Requests (No Known Key Leak)"| C["3. Binance Wallet Signing Service"]
 
     C -->|"Standard Signed Transfers"| D["4A. 9 Other Blockchains (~$2.57B Drained)"]
     C -->|"50 Pre-Signed EIP-7702 Slips"| G["4B. Type-4 Tx 0xad9926...298b"]
@@ -218,17 +261,17 @@ flowchart TD
 
 ## 4. Attribution: Who Did This and Why
 
-Within twenty-four hours of the first stolen XRP, private investigators and federal intelligence analysts were looking at the same suspect.
+Within a day of the first stolen XRP, private investigators were pointing at the same suspect. Within two, the FBI agreed.
 
-On **October 30**, **TRM Labs** and **Chainalysis** independently linked the heist with high confidence to North Korea. On **October 31**, the **FBI**, **U.S. Secret Service**, and **IRS-CI** formally attributed the operation to **TraderTraitor**. _(In keeping with threat intelligence standards, attribution remains labeled **high-confidence attributed / suspected**, as Pyongyang routinely denies cyber operations and host forensics remain ongoing.)_
+On **October 30**, [**TRM Labs**](https://www.trmlabs.com/resources/blog/north-korea-steals-usd-6-36-billion-from-binance-in-the-largest-hack-in-history) linked the heist to TraderTraitor with high confidence, and [**Chainalysis**](https://www.chainalysis.com/blog/binance-exploit-latest-findings-and-response/) made the same call after watching the stolen funds mix with money from September's Bitget theft. On **October 31**, the **FBI** formally [attributed the operation to **TraderTraitor**](https://www.elliptic.co/insights/binance-largest-hack-in-history/), in an alert issued with the [**U.S. Secret Service** and **IRS-CI**](https://www.justice.gov/opa/pr/justice-department-announces-actions-disrupt-north-koreas-massive-theft-cryptocurrency). _(In keeping with threat intelligence standards, attribution remains labeled **high-confidence attributed / suspected**. Pyongyang [called the accusation "absurd"](https://therecord.media/binance-cryptocurrency-theft-months-long-campaign-nkorea).)_
 
 ### Meet TraderTraitor: Bank Robbers Posing as Recruiters
 
-First named in a joint 2022 FBI, CISA, and Treasury advisory, **TraderTraitor** (tracked by other vendors as **Jade Sleet** or **UNC4899**, and part of the broader **Lazarus Group** umbrella) operates under North Korea's military intelligence agency, the **Reconnaissance General Bureau (RGB)**.
+First named in a [joint 2022 FBI, CISA, and Treasury advisory](https://www.cisa.gov/news-events/cybersecurity-advisories/aa22-108a), **TraderTraitor** is part of the broader **Lazarus Group** umbrella. Google's Mandiant team tracks a cluster called **UNC4899** that it says [likely corresponds to TraderTraitor](https://cloud.google.com/blog/topics/threat-intelligence/north-korea-supply-chain), and places it under North Korea's military intelligence agency, the **Reconnaissance General Bureau (RGB)**.
 
-Most cybercriminals scan the internet for unpatched servers. TraderTraitor hunts **people**. Their operators spend weeks building convincing LinkedIn recruiter profiles, messaging blockchain and DevOps engineers with lucrative remote job offers, and asking candidates to run a quick coding test from GitHub. The moment an engineer runs that test on a work MacBook or Linux laptop, silent malware steals their cloud tokens and SSH keys.
+Many cybercriminals scan the internet for unpatched servers. TraderTraitor hunts **people**. Its operators pose as recruiters, contact [system administrators and DevOps staff](https://www.cisa.gov/news-events/cybersecurity-advisories/aa22-108a) with well-paid job offers, and ask candidates to run software they supply. In the CITA Lab campaign, that meant [cloning a repository for a skills test or code review](https://www.ic3.gov/PSA/2026/PSA261217). The moment an engineer runs it on a work computer, malware can start stealing credentials.
 
-Look at the progression: in **March 2022**, a fake job PDF let Lazarus drain **$625 million** from the Ronin Network. In **February 2025**, TraderTraitor infected a Safe multisig developer's machine to steal **$1.5 billion** from Bybit. Hijacking Binance's withdrawal container and weaponizing EIP-7702 is the direct sequel to Bybit, scaled up more than fourfold.
+Look at the progression: in **March 2022**, [a fake job PDF](https://www.malwarebytes.com/blog/news/2022/07/fake-job-offer-leads-to-600-million-theft) let Lazarus drain **more than $600 million** from the Ronin Network. In **February 2025**, TraderTraitor [infected a Safe multisig developer's machine](https://www.elastic.co/security-labs/bit-bybit) to steal **$1.5 billion** from Bybit. Reaching Binance's signing service and weaponizing EIP-7702 looks like a sequel to Bybit, scaled up more than fourfold.
 
 Click through the three forensic clues behind the attribution, and compare the sheer size of October 2026 against every previous record-holder, in the interactive explorer below:
 
@@ -238,36 +281,44 @@ Click through the three forensic clues behind the attribution, and compare the s
 
 No ordinary criminal gang wants **$6.36 billion** in a single afternoon. Cashing out even a fraction of that sum draws every intelligence agency on the planet onto your trail.
 
-North Korea plays by different rules. Cut off from normal international banking, shipping, and currency markets by heavy UN and U.S. sanctions, Pyongyang treats its cyber units as a national treasury department. U.S. officials have estimated that cyber theft funds roughly **half of North Korea's ballistic missile program**, and UN sanctions monitors have repeatedly linked stolen crypto to its weapons development. Even after losing nearly $3 billion to stablecoin freezes, walking away with **$3.36 billion to $3.66 billion** in hard Bitcoin and Ether hands the regime years of sanctions-proof purchasing power.
+North Korea plays by different rules. Cut off from normal international banking, shipping, and currency markets by heavy UN and U.S. sanctions, Pyongyang treats its cyber units as a national treasury department. In 2023, a White House official estimated that cyberattacks and crypto theft fund roughly [**half of North Korea's missile program**](https://forklog.com/en/white-house-north-korea-funds-about-half-of-its-missile-program-through-cryptocurrency-theft/), and UN investigators have also [linked stolen crypto to its weapons programs](https://therecord.media/binance-cryptocurrency-theft-months-long-campaign-nkorea). Even after losing nearly $3 billion to freezes, the thieves kept roughly **$3.5 billion** in crypto that no issuer can switch off. Turning it into spendable money is the hard part.
 
 ---
 
 ## 5. The Money Trail: Follow the Funds
 
-When you add up all ten blockchains, gross outflows reached **$6.36 billion** (**$6.3B to $6.4B**). Yet two networks accounted for more than four-fifths of the entire heist: **Ethereum ($3.80 billion, or 59.7%)** and **Bitcoin ($1.50 billion, or 23.6%)**.
+When you add up all ten blockchains, gross outflows reached [**$6.36 billion**](https://www.trmlabs.com/resources/blog/north-korea-steals-usd-6-36-billion-from-binance-in-the-largest-hack-in-history) (**$6.3B to $6.4B**). Yet two networks accounted for more than four-fifths of the entire heist: **Ethereum ($3.80 billion, or 59.7%)** and **Bitcoin ($1.50 billion, or 23.6%)**.
 
 Behind them came **Tron ($628 million)**, **XRP ($296 million)**, and **Solana ($96 million)**, while five smaller networks (**Arbitrum, Optimism, Base, Avalanche, and Polygon**) lost **$77 million** combined.
 
-Click any blockchain bar below to see exactly which coins were taken and whether defenders managed to freeze them:
+Click any blockchain bar below to see which coins were taken and how much defenders managed to freeze. The frozen split per chain is my estimate, built from the TRM and Elliptic reports:
 
 <MoneyTrailExplorer />
 
 ### How Attackers Turned Stolen Dollars Into 420,000+ Unfreezable Ether
 
-If you look closely at the post-attack wallets, one number jumps off the screen. The thieves directly stole roughly **200,630 native ETH** from Binance. Yet soon afterward, their wallets held **more than 420,000 ETH** (some later trackers put the figure even higher, as the swapping continued). Where did the extra Ether come from?
+If you look closely at the post-attack wallets, one number jumps off the screen. The thieves directly stole roughly [**200,630 native ETH**](https://www.trmlabs.com/resources/blog/north-korea-steals-usd-6-36-billion-from-binance-in-the-largest-hack-in-history) from Binance. Yet by that same evening, their wallets held [**more than 420,000 ETH**](https://www.trmlabs.com/resources/blog/north-korea-steals-usd-6-36-billion-from-binance-in-the-largest-hack-in-history), and by November 1 Elliptic counted [about **584,000 ETH**](https://www.elliptic.co/insights/binance-largest-hack-in-history/) as the swapping continued. Where did the extra Ether come from?
 
-Mostly from a thirty-seven-minute race against Tether and Circle.
+Much of it came from a thirty-seven-minute race against Tether and Circle.
 
-Between **4:24 PM ET** (when `Binance 14` emptied) and **5:01 PM ET** (when Tether hit its blacklist switch), automated scripts worked at machine speed. The bulk of the conversion came from swapping stolen stablecoins for Ether through aggregators and request-for-quote routers such as **UniswapX** and **1inch**, often accepting steep slippage just to get out in time. A smaller but clever piece came from **Aave** (an automated crypto lending market): an attacker wallet posted about **$60 million in USDT** as collateral and borrowed roughly **19,762 WETH**. Once the USDT sat inside Aave's contracts, a blacklist on the attacker's wallet no longer touched it, and the borrowed Ether was free to move.
+Between **4:24 PM ET** (when `Binance 14` emptied) and **5:01 PM ET** (when Tether hit its blacklist switch), automated scripts worked at machine speed. Elliptic traced [434 million USDT swapped for 160,451 ETH](https://www.elliptic.co/insights/binance-largest-hack-in-history/) through Uniswap, 1inch, and market makers, at prices 12% to 26% worse than the market. A smaller but clever piece came from **Aave** (an automated crypto lending market): an attacker wallet posted about **$60 million in USDT** as collateral and [borrowed roughly **19,762 ETH**](https://www.elliptic.co/insights/binance-largest-hack-in-history/). Once the USDT sat inside Aave's contracts, a blacklist on the attacker's wallet no longer touched it, and the borrowed Ether was free to move.
 
-Even so, the defenders' counterpunch broke every historical speed record:
+Even so, the defenders' counterpunch was unusually fast:
 
-- **Tether (more than $1.56B USDT frozen at 5:01 PM ET)** and **Circle (over $800M USDC frozen at 5:04 PM ET)** locked roughly **$2.38 billion** within three minutes of each other.
-- Follow-up actions by Ripple (RLUSD), World Liberty Financial (about $27M in USD1), and the **Arbitrum Security Council** (about $30.5M in ARB and ETH on October 30) pushed total immobilized funds to **$2.70 billion to $3.00 billion** (roughly 42% to 47% of the gross theft).
+- **Tether** and **Circle** locked roughly **$1.8 billion** in the main attacker wallet [within three minutes of each other](https://www.trmlabs.com/resources/blog/north-korea-steals-usd-6-36-billion-from-binance-in-the-largest-hack-in-history), and about [**$2.4 billion** in total](https://investinglive.com/cryptocurrency/binance-pauses-withdrawals-after-suspected-3b-hack-as-tether-circle-freeze-2-4b/) that evening.
+- Follow-up actions by Ripple (RLUSD), World Liberty Financial (USD1), the **Arbitrum Security Council**, and others pushed the total to about [**$2.85 billion**](https://www.elliptic.co/insights/binance-largest-hack-in-history/) (roughly 44% of the gross theft). After Bybit, Elliptic says, [only about 3%](https://www.elliptic.co/insights/how-north-korea-is-laundering-the-6-4-billion-stolen-from-binance/) was frozen.
 
-> **KEY TAKEAWAY:** _Issuers froze about $2.4B within an hour and up to $3.0B within a day, yet 37 minutes of open DeFi pools gave attacker bots enough runway to build an unfreezable war chest of 420,000+ ETH and 18,270 BTC._
+> **KEY TAKEAWAY:** _Issuers froze about $2.4B within hours and about $2.85B in all, yet 37 minutes of open DeFi pools gave attacker bots enough runway to help build a war chest of 420,000+ ETH and 18,270 BTC that no issuer can freeze._
 
-What happens to that remaining **$3.36 billion to $3.66 billion**? Because frozen stablecoins take months of court warrants before Tether or Circle can burn and reissue replacements to Binance, Binance covered users out of its own pocket right away, while federal investigators now track North Korea's multi-year laundering machine. Step through all four stages of that laundering pipeline below:
+What happens to the rest? Getting frozen stablecoins back usually takes [a court order or seizure warrant](https://www.cnbc.com/2026/10/30/billions-in-crypto-frozen-in-binance-hack-heres-what-happens-next-.html) before Tether or Circle can burn and reissue them, so Binance covered users out of its own pocket right away. The unfrozen part is on the move. As of **December 14**, [Elliptic's tracking](https://www.elliptic.co/insights/how-north-korea-is-laundering-the-6-4-billion-stolen-from-binance/) showed:
+
+- About **412,000 ETH** had been converted since November 17, mostly into Bitcoin, with THORChain as the main bridge.
+- At least **14,330 BTC (about $830 million)** had gone through coinjoins, which mix many people's Bitcoin payments together.
+- The **18,270 BTC** taken directly from Binance had not moved since the night of the theft.
+- The thieves had even [minted throwaway meme coins](https://www.elliptic.co/insights/north-korea-meme-coins-binance-hack/) to hide transfers.
+- The **vast majority had not been cashed out**.
+
+Step through the four stages of that laundering pipeline below:
 
 <FreezeAndLaunderingFlow />
 
@@ -277,11 +328,11 @@ What happens to that remaining **$3.36 billion to $3.66 billion**? Because froze
 
 Four years ago, when FTX collapsed over an $8 billion balance-sheet hole in November 2022, millions of depositors were locked out of their savings into bankruptcy court.
 
-On October 29, 2026, Binance took a **$6.36 billion** hit in twenty minutes, replenished **90% to 95% of the stolen assets within about forty-eight hours** from corporate reserves, its insurance fund, and SAFU, and began turning customer withdrawals back on by **November 1**.
+On October 29, 2026, Binance took a **$6.36 billion** hit in one evening, replenished [**about 90% of the stolen assets within forty-eight hours**](https://www.binance.com/en-GB/support/announcement/security-incident-recovery-update-3-90-of-stolen-assets-replenished-proof-of-reserves-snapshot-provided-2026-10-31-1fdf1f61559c401da0435895ffcccb62) from corporate reserves, its insurance fund, and SAFU, and began turning customer withdrawals back on by [**November 1**](https://www.elliptic.co/insights/binance-largest-hack-in-history/).
 
 ### Market Shockwaves Meet Regulatory Reality
 
-Avoiding insolvency did not stop Wall Street and crypto markets from flinching hard. Already jittery over shifting Federal Reserve rate expectations, traders pushed **Bitcoin down roughly 5% below $80,000** (touching a six-week low near **$76,400**) and triggered **$1.5 billion to $1.6 billion** in liquidations, mostly leveraged long bets. On Friday, October 30, crypto stocks slid across the board: **Coinbase** fell roughly **11%** (on top of a Q3 revenue miss at **$1.20 billion**), **Robinhood** came under heavy pressure (its own Q3 report showed crypto transaction revenue down **55%** year over year), and **Strategy (MSTR)** dropped roughly **7% to 8%**.
+Avoiding insolvency did not stop Wall Street and crypto markets from flinching hard. On Thursday evening, **Bitcoin** slid [about 4.5% to under $77,000](https://theblock.co/news/markets/2026-10-29-bitcoin-slides-below-77000-binance-hack-432183), and about **$1.55 billion** in leveraged bets were liquidated in 24 hours, mostly long positions. On Friday, October 30, crypto stocks fell across the board. At the close, [**Coinbase** was down 10.6%, **Robinhood** 7.2%, and **Strategy (MSTR)** 7.8%](https://cappnotes.substack.com/p/closing-look-friday-october-30-2026). The hack was not the only cause. Coinbase had also reported a weak quarter, with [net revenue down 34% to $1.16 billion](https://247wallst.com/investing/2026/10/30/coinbase-tumbles-11-as-record-binance-hack-hits-crypto-and-trading-revenue-slides-strategy-sinks-12-robinhood-plunges-10-circle-drops-9/), and Robinhood's crypto revenue was [55% lower than a year earlier](https://www.crowdfundinsider.com/2026/10/320701-robinhood-markets-hood-q3-crypto-revenue-rises-20-to-120-million-on-26-million-debut-from-robinhood-chain/).
 
 Switch between the Friday market sell-off and Binance's three-day solvency rescue below:
 
@@ -289,13 +340,13 @@ Switch between the Friday market sell-off and Binance's three-day solvency rescu
 
 Now comes the harder question from banking regulators in Europe (under MiCA), Singapore, Dubai, and Tokyo: **why was $6.36 billion sitting inside internet-connected hot wallets in the first place?**
 
-Even for an exchange processing tens of billions in daily volume, keeping more than **$2.5 billion inside a single Ethereum address (`Binance 14`)** connected to an automated signing pipeline broke the most basic rule of compartmentalization. Meanwhile, institutional eyes are fixed on Binance's **November 2, 2026 Proof of Reserves** report, verifying that customer balances are backed 1:1 by _spendable, liquid_ coins today rather than frozen USDT sitting motionless inside hacker wallets.
+Even for an exchange processing tens of billions in daily volume, keeping more than **$2.5 billion inside a single Ethereum address (`Binance 14`)** connected to an automated signing pipeline broke the most basic rule of compartmentalization. Binance's answer came in its [**November 12 Proof of Reserves** snapshot](https://www.binance.com/en/support/announcement/detail/0729ad59cde74700b4eaa96c33441e71), which it says shows user assets backed at least 1:1 across 198 tokens. It has also hired [Mandiant, SlowMist, and Verichains](https://www.binance.com/en/blog/security/577230787767302989) for independent security reviews. I found no published results from those reviews yet.
 
 ---
 
 ## 7. Lessons & Recommendations
 
-Locking private keys inside expensive hardware enclaves will not save an exchange if an infected engineer's laptop can reach a container that asks the hardware to give away control of the wallet.
+Locking private keys inside expensive hardware enclaves will not save an exchange if someone on an infected engineer's laptop can deploy a container that asks the signer to give away control of the wallet.
 
 What concrete architectural changes would have stopped the October 29 heist cold? Switch on each of the four post-Pectra custody controls in the interactive lab below to see how the **$6.36 billion** loss could shrink. _(The dollar figures in this lab are the author's illustrative estimates, not numbers published by Binance or investigators.)_
 
@@ -341,7 +392,7 @@ Copy the verified Ethereum mainnet addresses, attack transaction hashes, and byt
 
 ## One-Page TL;DR Briefing
 
-Need the entire October 2026 Binance incident on a single screen? Here is the complete executive snapshot:
+Need the entire October 2026 Binance incident on a single screen? Here is the executive snapshot, with money figures as of November 1:
 
 <BriefingSummaryCard />
 
@@ -349,9 +400,51 @@ Need the entire October 2026 Binance incident on a single screen? Here is the co
 
 ## Sources & Further Reading
 
-- **Federal Advisories:** FBI, U.S. Secret Service, and IRS-CI public attribution of the Binance theft to TraderTraitor (Oct 31, 2026); CISA/FBI/Treasury Advisory AA22-108A (_TraderTraitor: North Korean State-Sponsored APT Targets Blockchain Companies_, 2022).
-- **On-Chain Intelligence:** TRM Labs and Chainalysis incident analyses and attribution (Oct 30–31, 2026); Blockaid, Elliptic, and Bitquery on-chain teardowns of the EIP-7702 delegation, swap routing, and ETH accumulation (Oct 30–31, 2026).
-- **Primary Journalism:** _The New York Times_ ("What to Know" & "How Binance's $6.3 Billion Hack Went Down," Oct 30–31, 2026); _Reuters_ (Tether/Circle $2.38 billion freeze and Binance replenishment reporting, Oct 30–31, 2026); _Forbes_, _NPR_, _BBC News_, _The Guardian_, _CNBC_, _Sky News_, _DW_, and _Euronews_ (Oct 29–31, 2026).
-- **Public Ledger & Aggregations:** Ethereum Mainnet records for `0x28C6c06298d514Db089934071355E5743bf21d60`, `0xad99264d5532ae0dd04b2004eebda05f25657e70dacb764f7ac8d4ccd051298b`, and `0x53bd38b816c23e74134786c29a8c18d792777998a3b9326047b583100e88e2f3`; Wikipedia (_2026 Binance hack_, accessed Nov 1, 2026); Rod Trent (_Security Check-In Quick Hits_, Oct 2026).
+Every page below was opened and checked for this update on December 22, 2026.
 
-_Figures reflect public reporting as of November 1, 2026. Frozen and recovered totals are still evolving._
+**Government**
+
+- [FBI / IC3: TraderTraitor operated fictitious company "CITA Lab"](https://www.ic3.gov/PSA/2026/PSA261217) (Dec 17, 2026)
+- [U.S. Justice Department: actions to disrupt North Korea's cryptocurrency theft](https://www.justice.gov/opa/pr/justice-department-announces-actions-disrupt-north-koreas-massive-theft-cryptocurrency) (Nov 12, 2026)
+- [CISA, FBI and Treasury: TraderTraitor advisory AA22-108A](https://www.cisa.gov/news-events/cybersecurity-advisories/aa22-108a) (Apr 2022)
+
+**Binance**
+
+- [Security incident update](https://www.binance.com/en/support/announcement/detail/c5a8729a97ac486d963784d96c5642d7) and [update #2](https://www.binance.com/en/support/announcement/detail/d3306d9dca5243548c813b605e1d1751) (Oct 30, 2026)
+- [Recovery update #3: about 90% replenished](https://www.binance.com/en-GB/support/announcement/security-incident-recovery-update-3-90-of-stolen-assets-replenished-proof-of-reserves-snapshot-provided-2026-10-31-1fdf1f61559c401da0435895ffcccb62) (Oct 31, 2026)
+- [Initial findings and response update](https://www.binance.com/en/blog/community/3229153443759566763) (Nov 3, 2026)
+- [Asset coverage completed and new Proof of Reserves](https://www.binance.com/en/support/announcement/detail/0729ad59cde74700b4eaa96c33441e71) (Nov 12, 2026)
+- [Court orders from the ADGM Courts](https://www.binance.com/en/blog/compliance/4100322350300314528) (Nov 18, 2026)
+- [Withdrawal recovery complete](https://www.binance.com/en/support/announcement/detail/95c463396a034f1ab3994814225e6d69) (Nov 26, 2026)
+- [Summary of the full response](https://www.binance.com/en/blog/security/577230787767302989) (Dec 14, 2026)
+
+**Blockchain investigators and on-chain records**
+
+- [TRM Labs: North Korea steals $6.36 billion from Binance](https://www.trmlabs.com/resources/blog/north-korea-steals-usd-6-36-billion-from-binance-in-the-largest-hack-in-history)
+- [Chainalysis: latest findings and response](https://www.chainalysis.com/blog/binance-exploit-latest-findings-and-response/) and [the fake interview playbook](https://www.chainalysis.com/blog/binance-hack-dprk-employment-fraud/)
+- [Elliptic: the $6.4 billion Binance hack](https://www.elliptic.co/insights/binance-largest-hack-in-history/), [how the money is being laundered](https://www.elliptic.co/insights/how-north-korea-is-laundering-the-6-4-billion-stolen-from-binance/), and [meme coin laundering](https://www.elliptic.co/insights/north-korea-meme-coins-binance-hack/)
+- [Blockaid: technical teardown](https://blockaid.io/blog/binance-55b-hack-using-advanced-ai-models-blockaid-detects-the-biggest-theft-in-crypto-history)
+- [Hypernative: chain-by-chain timeline](https://www.hypernative.io/insights/blog/inside-the-largest-crypto-theft-of-all-time-the-6-3b-binance-hot-wallet-drain)
+- Etherscan: [the 50-authorization transaction](https://etherscan.io/tx/0xad99264d5532ae0dd04b2004eebda05f25657e70dacb764f7ac8d4ccd051298b) and [the $2.5 billion sweep](https://etherscan.io/tx/0x53bd38b816c23e74134786c29a8c18d792777998a3b9326047b583100e88e2f3)
+
+**News coverage**
+
+- The Record: [the theft](https://therecord.media/binance-hit-by-record-6-billion-crypto-hack), [the FBI attribution](https://therecord.media/fbi-blames-tradertraitor-for-binance-hack), [the months-long campaign](https://therecord.media/binance-cryptocurrency-theft-months-long-campaign-nkorea), and [the CITA Lab warning](https://therecord.media/fbi-warns-of-fake-cita-lab-company-operating-as-north-korean-front)
+- [Insurance Journal: how CITA Lab reached a Binance engineer](https://insurancejournal.com/news/international/2026/12/21/896612.htm) (Dec 21, 2026)
+- CNBC: [what happens to frozen crypto](https://www.cnbc.com/2026/10/30/billions-in-crypto-frozen-in-binance-hack-heres-what-happens-next-.html) and [the Richard Teng interview](https://www.cnbc.com/2026/11/03/binance-co-ceo-teng-says-hackers-used-fake-job-interviews-to-steal-6point3-billion-in-crypto.html)
+- [investingLive: Tether and Circle freezes](https://investinglive.com/cryptocurrency/binance-pauses-withdrawals-after-suspected-3b-hack-as-tether-circle-freeze-2-4b/)
+- [TFTC: the Arbitrum Security Council action](https://www.tftc.io/arbitrum-security-council-freezes-30m-binance-hack-funds)
+- [IFC Review, republishing Sky News](https://www.ifcreview.com/news/2026/october/global-crypto-industry-suffers-largest-bank-heist-in-human-history-as-billions-stolen-in-hack/)
+- [TechRadar: the $1.2 billion court action](https://www.techradar.com/pro/security/fbi-seizes-tools-used-by-north-korean-hackers-freezes-usd1-2bilion-in-stolen-binance-funds)
+- Markets: [The Block](https://theblock.co/news/markets/2026-10-29-bitcoin-slides-below-77000-binance-hack-432183), [CAPP Notes](https://cappnotes.substack.com/p/closing-look-friday-october-30-2026), [24/7 Wall St.](https://247wallst.com/investing/2026/10/30/coinbase-tumbles-11-as-record-binance-hack-hits-crypto-and-trading-revenue-slides-strategy-sinks-12-robinhood-plunges-10-circle-drops-9/), and [Crowdfund Insider](https://www.crowdfundinsider.com/2026/10/320701-robinhood-markets-hood-q3-crypto-revenue-rises-20-to-120-million-on-26-million-debut-from-robinhood-chain/)
+
+**Background**
+
+- [Google Cloud / Mandiant on UNC4899](https://cloud.google.com/blog/topics/threat-intelligence/north-korea-supply-chain)
+- [Elastic Security Labs on the Bybit theft](https://www.elastic.co/security-labs/bit-bybit)
+- [Malwarebytes on the Ronin theft](https://www.malwarebytes.com/blog/news/2022/07/fake-job-offer-leads-to-600-million-theft)
+- [ForkLog on the White House missile-funding estimate](https://forklog.com/en/white-house-north-korea-funds-about-half-of-its-missile-program-through-cryptocurrency-theft/)
+
+The FBI's October 31 alert, _North Korea Responsible for $6 Billion+ Binance Attack_, is on fbi.gov. That site blocked my automated check, so I rely on the Justice Department and The Record for what it says.
+
+_Figures reflect public reporting as of December 22, 2026. Binance calls its own report an initial one, and frozen and recovered totals may still change._

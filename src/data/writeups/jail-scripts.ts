@@ -366,7 +366,8 @@ JAIL_PORT = 7411
 export const jailScripts: AttachedFile[] = [
   {
     name: "breakout.py",
-    description: "32-bit x86 stack buffer overflow exploit with DEBUG pointer leak and custom 27-byte socket-reuse shellcode (dup2 + execve).",
+    description:
+      "32-bit x86 stack buffer overflow exploit with DEBUG pointer leak and custom 27-byte socket-reuse shellcode (dup2 + execve).",
     language: "python",
     size: "4.0 KB",
     code: breakoutCode,
@@ -374,7 +375,8 @@ export const jailScripts: AttachedFile[] = [
   },
   {
     name: "adm_pick.py",
-    description: "PTY-driven sudo rvim escape handling swap-file dialogues and injecting the :py embedded Python escape payload.",
+    description:
+      "PTY-driven sudo rvim escape handling swap-file dialogues and injecting the :py embedded Python escape payload.",
     language: "python",
     size: "3.1 KB",
     code: admPickCode,
@@ -382,7 +384,8 @@ export const jailScripts: AttachedFile[] = [
   },
   {
     name: "rvim_escape.py",
-    description: "Direct pwntools-based PTY wrapper to execute commands as adm through the sudo /usr/bin/rvim rule.",
+    description:
+      "Direct pwntools-based PTY wrapper to execute commands as adm through the sudo /usr/bin/rvim rule.",
     language: "python",
     size: "1.5 KB",
     code: rvimEscapeCode,
@@ -390,7 +393,8 @@ export const jailScripts: AttachedFile[] = [
   },
   {
     name: "diag2.py",
-    description: "Diagnostic script verifying stack address stability and fork() memory persistence across concurrent TCP sessions.",
+    description:
+      "Diagnostic script verifying stack address stability and fork() memory persistence across concurrent TCP sessions.",
     language: "python",
     size: "1.5 KB",
     code: diagStableCode,
@@ -398,7 +402,8 @@ export const jailScripts: AttachedFile[] = [
   },
   {
     name: "htb_jail_solve.py",
-    description: "Full autonomous solver pipeline executing the complete 5-stage attack chain from reconnaissance to root flag recovery.",
+    description:
+      "Full autonomous solver pipeline executing the complete 5-stage attack chain from reconnaissance to root flag recovery.",
     language: "python",
     size: "8.2 KB",
     code: autosolveJailCode,

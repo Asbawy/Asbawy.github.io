@@ -7,18 +7,16 @@ import { HashIdentifier } from "@/components/cyber/tools/HashIdentifier";
 import { SubnetCalculator } from "@/components/cyber/tools/SubnetCalculator";
 import { CyberCodec } from "@/components/cyber/tools/CyberCodec";
 import { Wrench, Zap, Hash, Network, Code2, Github } from "lucide-react";
+import { pageHead } from "@/lib/seo";
 
 export const Route = createFileRoute("/tools")({
-  head: () => ({
-    meta: [
-      { title: "Offensive Security Tools - Browser Pentest Utilities" },
-      {
-        name: "description",
-        content:
-          "Zero-telemetry client-side pentester utilities - Reverse shell generator, hash identifier, subnet calculator, and cyber multi-codec by Asbawy.",
-      },
-    ],
-  }),
+  head: () =>
+    pageHead({
+      title: "Offensive Security Tools - Asbawy",
+      description:
+        "Free pentest tools that run only in your browser: reverse shell generator, hash identifier, subnet calculator and encoder. Nothing you type is sent away.",
+      path: "/tools",
+    }),
   component: ToolsPage,
 });
 
@@ -43,12 +41,13 @@ function ToolsPage() {
               <div className="flex items-center justify-center w-10 h-10 rounded-lg bg-emerald-500/10 border border-emerald-500/30">
                 <Wrench className="w-5 h-5 text-emerald-400" />
               </div>
-              <h1 className="text-4xl md:text-5xl font-extrabold tracking-tight bg-gradient-to-r from-foreground via-foreground to-emerald-400 bg-clip-text text-transparent">
+              <h1 className="text-4xl md:text-5xl font-extrabold tracking-tight bg-gradient-to-r from-foreground via-foreground to-emerald-400 bg-clip-text text-transparent pb-1">
                 Offensive Tools
               </h1>
             </div>
             <p className="text-sm md:text-base text-muted-foreground max-w-2xl leading-relaxed">
-              Client-side offensive security and pentester utilities. 100% private, zero network telemetry - everything computes directly in your browser memory.
+              Client-side offensive security and pentester utilities. 100% private, zero network
+              telemetry - everything computes directly in your browser memory.
             </p>
           </div>
 

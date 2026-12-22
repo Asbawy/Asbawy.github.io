@@ -18,10 +18,10 @@ tags:
   - "Pwn"
   - "Linux"
 excerpt: "An Insane Linux box with five stages: a beginner-friendly 32-bit stack buffer overflow behind a jail service, an NFS no_all_squash share that hands us the next user, a restricted-vim escape, and a crypto chain (Atbash -> RAR -> Wiener) that unlocks root."
-readTime: "25 min"
 retired: true
 rating: 5.0
 url: "https://asbawy.com/writeups/htb-jail"
+description: "Hack The Box Jail, step by step: a 32-bit buffer overflow, an open NFS share, an escape from restricted vim and a crypto puzzle lead to root."
 ---
 
 import { Callout } from "@/components/Callout";
@@ -395,7 +395,7 @@ first flag:
 ssh -i ~/.ssh/id_ed25519 frank@10.129.63.36 "cat /home/frank/user.txt"
 ```
 
-<SpoilerFlag label="User Flag" flag="5af9d49cd3924175345b0be9fc5bbae6" />
+<SpoilerFlag label="User Flag" />
 
 ## The Guard's Terminal - frank → adm
 
@@ -494,7 +494,7 @@ ssh -i loot/loot_private.pem \
     root@10.129.63.36 "cat /root/root.txt"
 ```
 
-<SpoilerFlag label="Root Flag" flag="45117d8bdfe55732abf98b9484ce0d83" />
+<SpoilerFlag label="Root Flag" />
 
 ## References
 

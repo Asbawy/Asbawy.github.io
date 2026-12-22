@@ -17,10 +17,11 @@ tags:
   - "Path Traversal"
   - "Sudoers"
 excerpt: "An Easy Linux box chaining a Gitea git-history password leak into a Krayin CRM file-upload RCE, a .env credential reuse for SSH, and a root-run template-sync script abused with crafted git tree objects containing a literal '..' directory to write a sudoers rule."
-readTime: "18 min"
 rating: 4.8
 hasAutoScript: true
 url: "https://asbawy.com/writeups/htb-nexus"
+description: "Hack The Box Nexus, step by step: a password in Gitea history, a file upload in Krayin CRM and a crafted Git tree that writes a sudo rule for root."
+retired: true
 ---
 
 import { Callout } from "@/components/Callout";
@@ -233,7 +234,7 @@ jones@nexus:~$ cat /home/jones/user.txt
 f4ab38...03079dc74
 ```
 
-<SpoilerFlag flag="f4ab384ca8f95f2ddf5782703079dc74" label="user.txt" />
+<SpoilerFlag label="user.txt" />
 
 ## Privilege Escalation - Root Timer + Git Tree-Object Traversal
 
@@ -417,7 +418,7 @@ Two independent confirmations that the timer (not something else) wrote the file
 3e8d8e...b72a6aed4
 ```
 
-<SpoilerFlag flag="3e8d8eaf2929889e806930bb72a6aed4" label="root.txt" />
+<SpoilerFlag label="root.txt" />
 
 ## Autosolve
 
@@ -426,8 +427,8 @@ The entire chain - history leak, CRM login, webshell upload, RCE, `.env` harvest
 <TerminalReplay
   title="htb_nexus_solve.py"
   flags={[
-    { label: "user.txt", flag: "f4ab384ca8f95f2ddf5782703079dc74" },
-    { label: "root.txt", flag: "3e8d8eaf2929889e806930bb72a6aed4" },
+    { label: "user.txt", flag: "[hidden]" },
+    { label: "root.txt", flag: "[hidden]" },
   ]}
   flagSummary={[
     "Recovered Krayin CRM DB password from Gitea git commit history.",
@@ -468,7 +469,7 @@ The entire chain - history leak, CRM login, webshell upload, RCE, `.env` harvest
       label: "Step 4/5 - SSH as jones & user flag",
       output: [
         { text: "[4/5] SSH as jones", color: "blue" },
-        { text: "  user.txt  f4ab384ca8f95f2ddf5782703079dc74", color: "magenta" },
+        { text: "  user.txt  [hidden]", color: "magenta" },
       ],
       delayAfter: 800,
     },
@@ -480,7 +481,7 @@ The entire chain - history leak, CRM login, webshell upload, RCE, `.env` harvest
         { text: "  tree      README.md", color: "magenta" },
         { text: "  tree      ../../../../../../etc/sudoers.d/pwn", color: "magenta" },
         { text: "  sudoers   jones ALL=(ALL) NOPASSWD: ALL written by root timer", color: "green" },
-        { text: "  root.txt  3e8d8eaf2929889e806930bb72a6aed4", color: "magenta" },
+        { text: "  root.txt  [hidden]", color: "magenta" },
       ],
       delayAfter: 0,
     },
@@ -494,7 +495,7 @@ Run the full solver with `python3 autosolve/htb_nexus_solve.py <TARGET_IP>`. It 
 ## References
 
 - [Gitea API - Repository Endpoints](https://docs.gitea.com/development/api-usage)
-- [HackTricks - File Upload Bypass Techniques](https://book.hacktricks.wiki/en/pentesting-web/file-upload.html)
+- [HackTricks - File Upload Bypass Techniques](https://hacktricks.wiki/en/pentesting-web/file-upload/index.html)
 - [Git Internals - Tree & Blob Object Specification](https://git-scm.com/book/en/v2/Git-Internals-Git-Objects)
 - [GTFOBins - Sudo Security & Misconfigurations](https://gtfobins.github.io/)
 - [Source Code Review: Unearthing Critical Flaws in PHP](/logs/php-code-review)

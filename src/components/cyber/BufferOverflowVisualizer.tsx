@@ -55,7 +55,7 @@ const STAGES: StepData[] = [
     subtitle: "Clean memory layout inside auth() before password input",
     summary:
       "When auth() is called, the CPU allocates a 16-byte userpass buffer and pushes the saved frame pointer (EBP) and saved return address (EIP) onto the stack. Saved EIP points back to handle() at 0x080489b0.",
-    instruction: "auth(\"admin\", password) initialized. Stack pointer ESP = 0xffffd610.",
+    instruction: 'auth("admin", password) initialized. Stack pointer ESP = 0xffffd610.',
     registers: {
       eip: "0x080488f2 (auth+0)",
       esp: "0xffffd610",
@@ -161,7 +161,7 @@ const STAGES: StepData[] = [
     subtitle: "Sending valid length password '1974jailbreak!'",
     summary:
       "When a normal password is provided, strcpy() copies exactly 15 ASCII bytes plus a null terminator '\\0'. The input stays completely inside userpass[16]. Saved EBP and Saved EIP remain untouched, and the function returns normally.",
-    instruction: "strcpy(userpass, \"1974jailbreak!\") -> Stays within 16-byte boundary.",
+    instruction: 'strcpy(userpass, "1974jailbreak!") -> Stays within 16-byte boundary.',
     registers: {
       eip: "0x08048924 (auth+50)",
       esp: "0xffffd610",
@@ -640,11 +640,11 @@ export function BufferOverflowVisualizer() {
               <span className="text-xs font-bold uppercase tracking-wider text-foreground">
                 Stack_Memory_Inspector
               </span>
-              <span className="rounded bg-red-500/20 px-1.5 py-0.2 text-[10px] font-mono font-bold text-red-400">
+              <span className="rounded bg-red-500/20 px-1.5 py-0.2 text-[12px] font-mono font-bold text-red-400">
                 x86 32-bit (execstack)
               </span>
             </div>
-            <p className="text-[11px] text-muted-foreground font-mono">
+            <p className="text-[12px] text-muted-foreground font-mono">
               Live simulation of jail.c auth() buffer overflow & EIP hijack
             </p>
           </div>
@@ -683,7 +683,7 @@ export function BufferOverflowVisualizer() {
               <Layers className="h-3.5 w-3.5 text-accent-primary" />
               Stack Memory Tower (High -&gt; Low)
             </span>
-            <span className="text-[10px] font-mono text-muted-foreground">
+            <span className="text-[12px] font-mono text-muted-foreground">
               ESP: <strong className="text-foreground">{step.registers.esp}</strong>
             </span>
           </div>
@@ -695,10 +695,12 @@ export function BufferOverflowVisualizer() {
               let badgeCol = "bg-muted text-muted-foreground";
 
               if (slot.isShellcode) {
-                borderCol = "border-cyan-500/60 bg-cyan-500/10 shadow-[0_0_12px_rgba(6,182,212,0.2)]";
+                borderCol =
+                  "border-cyan-500/60 bg-cyan-500/10 shadow-[0_0_12px_rgba(6,182,212,0.2)]";
                 badgeCol = "bg-cyan-500/20 text-cyan-300 font-bold";
               } else if (slot.isHijacked) {
-                borderCol = "border-red-500/80 bg-red-500/15 shadow-[0_0_12px_rgba(239,68,68,0.25)] animate-pulse";
+                borderCol =
+                  "border-red-500/80 bg-red-500/15 shadow-[0_0_12px_rgba(239,68,68,0.25)] animate-pulse";
                 badgeCol = "bg-red-500/30 text-red-300 font-bold";
               } else if (slot.role === "eip") {
                 borderCol = "border-amber-500/50 bg-amber-500/5";
@@ -715,27 +717,32 @@ export function BufferOverflowVisualizer() {
                 >
                   <div className="flex items-center justify-between text-xs mb-1">
                     <div className="flex items-center gap-2">
-                      <span className="font-mono text-[11px] font-bold text-foreground">
+                      <span className="font-mono text-[12px] font-bold text-foreground">
                         {slot.address}
                       </span>
-                      <span className="font-mono text-[10px] text-muted-foreground">
+                      <span className="font-mono text-[12px] text-muted-foreground">
                         {slot.offset}
                       </span>
                     </div>
-                    <span className={`rounded px-1.5 py-0.5 text-[9px] font-mono uppercase tracking-wider ${badgeCol}`}>
+                    <span
+                      className={`rounded px-1.5 py-0.5 text-[12px] font-mono uppercase tracking-wider ${badgeCol}`}
+                    >
                       {slot.role}
                     </span>
                   </div>
 
                   <div className="flex items-center justify-between text-xs font-mono">
-                    <span className="text-muted-foreground truncate max-w-[200px]" title={slot.name}>
+                    <span
+                      className="text-muted-foreground truncate max-w-[200px]"
+                      title={slot.name}
+                    >
                       {slot.name}
                     </span>
                     <div className="flex items-center gap-2">
-                      <span className="text-[11px] font-semibold text-foreground">
+                      <span className="text-[12px] font-semibold text-foreground">
                         {slot.currentHex}
                       </span>
-                      <span className="rounded bg-background/80 px-1 py-0.5 text-[10px] text-muted-foreground border border-border/40">
+                      <span className="rounded bg-background/80 px-1 py-0.5 text-[12px] text-muted-foreground border border-border/40">
                         {slot.currentAscii}
                       </span>
                     </div>
@@ -745,7 +752,7 @@ export function BufferOverflowVisualizer() {
             })}
           </div>
 
-          <div className="flex items-center justify-center text-[10px] text-muted-foreground font-mono gap-1 pt-1">
+          <div className="flex items-center justify-center text-[12px] text-muted-foreground font-mono gap-1 pt-1">
             <ArrowDown className="h-3 w-3" /> Stack grows downward towards lower memory
           </div>
         </div>
@@ -760,14 +767,14 @@ export function BufferOverflowVisualizer() {
                   {step.title}
                 </span>
                 <span
-                  className={`inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[10px] font-bold font-mono uppercase ${
+                  className={`inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[12px] font-bold font-mono uppercase ${
                     step.status === "pwned"
                       ? "bg-cyan-500/20 text-cyan-300 border border-cyan-500/40"
                       : step.status === "danger"
-                      ? "bg-red-500/20 text-red-300 border border-red-500/40"
-                      : step.status === "warning"
-                      ? "bg-amber-500/20 text-amber-300 border border-amber-500/40"
-                      : "bg-emerald-500/20 text-emerald-300 border border-emerald-500/40"
+                        ? "bg-red-500/20 text-red-300 border border-red-500/40"
+                        : step.status === "warning"
+                          ? "bg-amber-500/20 text-amber-300 border border-amber-500/40"
+                          : "bg-emerald-500/20 text-emerald-300 border border-emerald-500/40"
                   }`}
                 >
                   {step.status === "pwned" && <Zap className="h-3 w-3" />}
@@ -777,12 +784,8 @@ export function BufferOverflowVisualizer() {
                   {step.status}
                 </span>
               </div>
-              <h4 className="text-sm font-semibold text-foreground mb-1.5">
-                {step.subtitle}
-              </h4>
-              <p className="text-xs text-muted-foreground leading-relaxed">
-                {step.summary}
-              </p>
+              <h4 className="text-sm font-semibold text-foreground mb-1.5">{step.subtitle}</h4>
+              <p className="text-xs text-muted-foreground leading-relaxed">{step.summary}</p>
             </div>
 
             {/* Live CPU Registers Box */}
@@ -791,12 +794,14 @@ export function BufferOverflowVisualizer() {
                 <span className="flex items-center gap-1.5">
                   <Cpu className="h-3.5 w-3.5 text-accent-primary" /> CPU Registers
                 </span>
-                <span className="text-[10px] text-muted-foreground">x86 Intel State</span>
+                <span className="text-[12px] text-muted-foreground">x86 Intel State</span>
               </div>
               <div className="grid grid-cols-2 gap-2 text-xs">
                 <div className="flex items-center justify-between rounded bg-muted/40 p-1.5 border border-border/30">
                   <span className="text-muted-foreground font-bold">EIP:</span>
-                  <span className={`font-bold ${currentStepIdx >= 3 ? "text-red-400" : "text-foreground"}`}>
+                  <span
+                    className={`font-bold ${currentStepIdx >= 3 ? "text-red-400" : "text-foreground"}`}
+                  >
                     {step.registers.eip}
                   </span>
                 </div>
@@ -806,7 +811,9 @@ export function BufferOverflowVisualizer() {
                 </div>
                 <div className="flex items-center justify-between rounded bg-muted/40 p-1.5 border border-border/30">
                   <span className="text-muted-foreground font-bold">EBP:</span>
-                  <span className={`font-bold ${currentStepIdx >= 2 ? "text-amber-400" : "text-foreground"}`}>
+                  <span
+                    className={`font-bold ${currentStepIdx >= 2 ? "text-amber-400" : "text-foreground"}`}
+                  >
                     {step.registers.ebp}
                   </span>
                 </div>

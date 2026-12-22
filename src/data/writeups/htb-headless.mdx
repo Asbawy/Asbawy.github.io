@@ -17,10 +17,10 @@ tags:
   - "Werkzeug"
   - "Python"
 excerpt: "An easy-rated Linux machine involving blind XSS cookie exfiltration from an admin dashboard, command injection in a reporting feature, and privilege escalation via a PAM authentication backdoor injected through a relative path hijack in a sudo script."
-readTime: "10 min"
 retired: true
 rating: 4.6
 url: "https://asbawy.com/writeups/htb-headless"
+description: "Hack The Box Headless, step by step: blind XSS steals an admin cookie, command injection gives a shell, and a script with a relative path gives root."
 ---
 
 import { Callout } from "@/components/Callout";
@@ -87,7 +87,7 @@ Service Info: OS: Linux; CPE: cpe:/o:linux:linux_kernel
 
 Browsing to `http://10.129.41.89:5000` shows an "Under Construction" countdown page with a button linking to the support form.
 
-![Homepage countdown page](https://i.imgur.com/P7mMA4Y.png)
+![Homepage countdown page](/images/htb-headless/P7mMA4Y.webp)
 
 ```bash
 gobuster dir -u http://10.129.41.89:5000 -w /usr/share/seclists/Discovery/Web-Content/raft-medium-directories.txt
@@ -103,7 +103,7 @@ Key findings:
   flag, making it vulnerable to JavaScript-based cookie theft.
 </Callout>
 
-![Support contact form](https://i.imgur.com/v1dGIz7.png)
+![Support contact form](/images/htb-headless/v1dGIz7.webp)
 
 ---
 
@@ -169,7 +169,7 @@ curl -s http://10.129.41.89:5000/dashboard \
 
 The dashboard contains a **"Generate Report"** feature with a date input field.
 
-![Admin dashboard with report generation form](https://i.imgur.com/djK4qz0.png)
+![Admin dashboard with report generation form](/images/htb-headless/djK4qz0.webp)
 
 ### Testing for Injection
 
@@ -209,7 +209,7 @@ We land a shell as `dvir` and can read the user flag:
 dvir@headless:~$ cat ~/user.txt
 ```
 
-<SpoilerFlag label="User Flag" flag="17d97e6813907471aec119f2bfd94805" />
+<SpoilerFlag label="User Flag" />
 
 ---
 
@@ -324,10 +324,10 @@ auth sufficient pam_permit.so
 dvir@headless:~$ su root -c 'whoami && cat /root/root.txt'
 Password: [literally anything]
 root
-a244939a6b0c136f7b53d76e1dee9f9f
+[hidden]
 ```
 
-<SpoilerFlag label="Root Flag" flag="a244939a6b0c136f7b53d76e1dee9f9f" />
+<SpoilerFlag label="Root Flag" />
 
 <Callout type="warning">
   **Why this is dangerous in the real world:** A PAM backdoor is persistent - it survives across
@@ -342,6 +342,6 @@ a244939a6b0c136f7b53d76e1dee9f9f
 - [OWASP - Cross-Site Scripting (XSS)](https://owasp.org/www-community/attacks/xss/)
 - [OWASP - Command Injection](https://owasp.org/www-community/attacks/Command_Injection)
 - [GTFOBins - Sudo](https://gtfobins.github.io/gtfobins/bash/#sudo)
-- [HackTricks - Linux Privilege Escalation](https://book.hacktricks.xyz/linux-hardening/privilege-escalation)
-- [Linux PAM Backdoor Persistence](https://book.hacktricks.xyz/linux-hardening/privilege-escalation#pam-backdoor)
+- [HackTricks - Linux Privilege Escalation](https://hacktricks.wiki/en/linux-hardening/linux-basics/linux-privilege-escalation/index.html)
+- [HackTricks - PAM (pam_permit in a service stack)](https://hacktricks.wiki/en/linux-hardening/software-information/pam-pluggable-authentication-modules.html#pam_permit-in-a-service-stack)
 - [pam_permit(8) - Linux man page](https://man7.org/linux/man-pages/man8/pam_permit.8.html)

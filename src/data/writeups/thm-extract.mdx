@@ -16,9 +16,9 @@ tags:
   - "PHP Object Serialization"
   - "Golang"
 excerpt: "A TryHackMe machine involving Server-Side Request Forgery (SSRF) escalated to internal service interaction via Gopher, bypassing Next.js middleware authentication, and exploiting PHP object serialization for 2FA bypass."
-readTime: "15 min"
 rating: 4.3
 url: "https://asbawy.com/writeups/thm-extract"
+description: "TryHackMe Extract, step by step: turn SSRF into requests to internal services with Gopher, skip a Next.js login check and beat 2FA with PHP objects."
 ---
 
 import { Callout } from "@/components/Callout";
@@ -96,13 +96,13 @@ We can see two open ports: SSH (22) and an Apache web server (80). Let's see wha
 
 Visiting `http://10.112.147.90:80`, we find a web application named "TryBookMe" for viewing documents.
 
-![TryBookMe Web Service](https://i.imgur.com/JTJiEIq.png)
+![TryBookMe Web Service](/images/thm-extract/JTJiEIq.webp)
 
 When we choose one of the available documents, the application generates a preview. By inspecting the network tab in the browser, we observe that the application sends a request to the `/preview.php` endpoint with a `url` parameter:
 
 `http://10.112.147.90/preview.php?url=http%3A%2F%2Fcvssm1%2Fpdf%2Fdummy.pdf`
 
-![Network Tab Request](https://i.imgur.com/7itP6d7.png)
+![Network Tab Request](/images/thm-extract/7itP6d7.webp)
 
 This structure strongly indicates a potential **Server-Side Request Forgery (SSRF)** vulnerability.
 
@@ -110,13 +110,13 @@ This structure strongly indicates a potential **Server-Side Request Forgery (SSR
 
 To test for SSRF, we send the request to Burp Suite Repeater and set up a local Python HTTP server (`python3 -m http.server`). We then modify the `url` parameter to point to our local server.
 
-![Directory Listing via SSRF](https://i.imgur.com/4Z4hMKr.png)
+![Directory Listing via SSRF](/images/thm-extract/4Z4hMKr.webp)
 
 The application fetches and renders the directory listing from our local machine, confirming the SSRF!
 
 Next, we test common payloads to read local files, such as `file:///etc/passwd`.
 
-![SSRF Blocked Error](https://i.imgur.com/s4RpXNX.png)
+![SSRF Blocked Error](/images/thm-extract/s4RpXNX.webp)
 
 The application blocks this attempt, returning: `'URL blocked due to keyword: file:/'`.
 
@@ -126,7 +126,7 @@ Since the `file://` scheme is blocked, we can test other protocols. The `gopher:
 
 Let's test `gopher://` by sending a dummy message to our Python server: `gopher://10.112.72.139:8000/_asbawy_say_hello`
 
-![Working Gopher Payload](https://i.imgur.com/rU9FLcq.png)
+![Working Gopher Payload](/images/thm-extract/rU9FLcq.webp)
 
 We successfully receive the message on our Python server! This confirms we can use the `gopher://` protocol to interact with internal services.
 
@@ -298,7 +298,7 @@ go run main.go
 
 Now we can visit `http://127.0.0.1:1234` in our browser to seamlessly interact with the internal service.
 
-![Internal Service on Port 10000](https://i.imgur.com/u6K2AJh.png)
+![Internal Service on Port 10000](/images/thm-extract/u6K2AJh.webp)
 
 ### Bypassing Next.js Middleware (CVE-2025-29927)
 
@@ -314,7 +314,7 @@ curl -s -H "x-middleware-subrequest: middleware:middleware:middleware:middleware
 
 This successfully bypasses the authentication! We retrieve the first flag and a set of credentials: `librarian:L1br4r1AN!!`
 
-<SpoilerFlag flag="THM{363bec60df12c2cadbe9ff35393fa468}" />
+<SpoilerFlag />
 
 ---
 
@@ -324,15 +324,15 @@ This successfully bypasses the authentication! We retrieve the first flag and a 
 
 With our newly acquired credentials, we can explore restricted areas of the main web application on port 80, such as the `/management` endpoint. To simplify access, we update our Golang proxy script to target `internalPort = "80"` instead of `10000`.
 
-![Management Login Interface](https://i.imgur.com/24JkAsk.png)
+![Management Login Interface](/images/thm-extract/24JkAsk.webp)
 
 After logging in with `librarian:L1br4r1AN!!`, we are presented with a Two-Factor Authentication (2FA) prompt.
 
-![2FA Prompt](https://i.imgur.com/KMgp069.png)
+![2FA Prompt](/images/thm-extract/KMgp069.webp)
 
 Inspecting our browser cookies, we find an `auth_token` that looks suspicious:
 
-![Auth Token Cookie](https://i.imgur.com/7zl9iZ9.png)
+![Auth Token Cookie](/images/thm-extract/7zl9iZ9.webp)
 
 ```text
 auth_token=O%3A9%3A%22AuthToken%22%3A1%3A%7Bs%3A9%3A%22validated%22%3Bb%3A0%3B%7D
@@ -361,9 +361,9 @@ curl -s -b "PHPSESSID=p54ou6ghk3flecsbur4socgfm3; auth_token=O%3A9%3A%22AuthToke
 
 The authentication bypass is successful, granting us access to the final flag!
 
-<SpoilerFlag flag="THM{804326748394ff9fb288e059653f0db7}" />
+<SpoilerFlag />
 
-![Flag 2](https://i.imgur.com/cLBwVyS.png)
+![Flag 2](/images/thm-extract/cLBwVyS.webp)
 
 ---
 
