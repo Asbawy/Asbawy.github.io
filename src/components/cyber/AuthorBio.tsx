@@ -4,7 +4,7 @@ import { Github, ExternalLink, BookOpen } from "lucide-react";
 export function AuthorBio() {
   return (
     <section className="mt-12 rounded-lg border border-panel-border bg-panel/80 overflow-hidden">
-      <header className="flex items-center border-b border-panel-border px-4 py-2 font-mono text-[11px] uppercase tracking-[0.18em] text-muted-foreground">
+      <header className="flex items-center border-b border-panel-border px-4 py-2 font-mono text-[12px] uppercase tracking-[0.18em] text-muted-foreground">
         <span className="flex items-center gap-2">
           <span className="text-foreground">▸</span>
           about the author
@@ -33,11 +33,11 @@ export function AuthorBio() {
               className="font-mono text-sm text-foreground hover:text-foreground transition-colors"
             >
               Asbawy
-              <span className="ml-2 text-[10px] text-muted-foreground font-normal">
+              <span className="ml-2 text-[12px] text-muted-foreground font-normal">
                 (Mohammed Elkasabi)
               </span>
             </Link>
-            <p className="mt-1 font-mono text-[11px] text-foreground">
+            <p className="mt-1 font-mono text-[12px] text-foreground">
               Red Team Consultant · Penetration Tester · Bug Bounty Hunter
             </p>
             <p className="mt-2 text-xs text-muted-foreground leading-relaxed max-w-lg">
@@ -52,7 +52,7 @@ export function AuthorBio() {
                 href="https://github.com/Asbawy"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 font-mono text-[10px] text-muted-foreground hover:text-foreground transition-colors"
+                className="inline-flex items-center gap-1.5 font-mono text-[12px] text-muted-foreground hover:text-foreground transition-colors"
               >
                 <Github className="h-3 w-3" />
                 github
@@ -61,7 +61,7 @@ export function AuthorBio() {
                 href="https://asbawy.medium.com"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 font-mono text-[10px] text-muted-foreground hover:text-foreground transition-colors"
+                className="inline-flex items-center gap-1.5 font-mono text-[12px] text-muted-foreground hover:text-foreground transition-colors"
               >
                 <BookOpen className="h-3 w-3" />
                 medium
@@ -70,7 +70,7 @@ export function AuthorBio() {
                 href="https://www.linkedin.com/in/asbawy/"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 font-mono text-[10px] text-muted-foreground hover:text-foreground transition-colors"
+                className="inline-flex items-center gap-1.5 font-mono text-[12px] text-muted-foreground hover:text-foreground transition-colors"
               >
                 <ExternalLink className="h-3 w-3" />
                 linkedin

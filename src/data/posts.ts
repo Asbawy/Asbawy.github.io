@@ -1,13 +1,18 @@
+import type { MdxProps } from "./mdx";
 import { lazy, type ComponentType } from "react";
 
 export type PostMeta = {
   slug: string;
   title: string;
   date: string;
-  category: "Web" | "AI Security" | "Automation" | "Scripting" | "Network" | "Windows";
+  category: string;
   tags: string[];
   severity: "Low" | "Medium" | "High" | "Critical";
+  /** Shown on cards. */
   excerpt: string;
+  /** 120 to 155 characters for search results and share cards. */
+  description: string;
+  updated?: string;
   readTime: string;
 };
 
@@ -22,9 +27,10 @@ const mdxModules = import.meta.glob<PostMeta>("./posts/*.mdx", {
 });
 
 // Lazy: code-split each MDX article into its own on-demand chunk.
-const contentLoaders = import.meta.glob<{ default: ComponentType<any>; frontmatter: PostMeta }>(
-  "./posts/*.mdx",
-);
+const contentLoaders = import.meta.glob<{
+  default: ComponentType<MdxProps>;
+  frontmatter: PostMeta;
+}>("./posts/*.mdx");
 
 export const postsMeta: PostMeta[] = Object.values(mdxModules)
   .map((mod) => mod)
@@ -35,8 +41,8 @@ export function getPostMeta(slug: string): PostMeta | undefined {
   return postsMeta.find((p) => p.slug === slug);
 }
 
-const loadedPostComponents: Record<string, ComponentType<any>> = {};
-const lazyPostComponents: Record<string, ComponentType<any>> = {};
+const loadedPostComponents: Record<string, ComponentType<MdxProps>> = {};
+const lazyPostComponents: Record<string, ComponentType<MdxProps>> = {};
 
 function findPostKey(slug: string): string | undefined {
   return Object.keys(contentLoaders).find((k) => k.endsWith(`/${slug}.mdx`));
@@ -48,10 +54,10 @@ export async function getPostContent(slug: string): Promise<Post | undefined> {
 
   const mod = await contentLoaders[key]();
   loadedPostComponents[slug] = mod.default;
-  return (mod.frontmatter || getPostMeta(slug)) as Post;
+  return getPostMeta(slug);
 }
 
-export function getPostComponent(slug: string): ComponentType<any> {
+export function getPostComponent(slug: string): ComponentType<MdxProps> {
   if (loadedPostComponents[slug]) {
     return loadedPostComponents[slug];
   }

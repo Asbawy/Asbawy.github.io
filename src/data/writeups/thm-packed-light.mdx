@@ -15,10 +15,10 @@ tags:
   - "XOR Encryption"
   - "Keylogger"
 excerpt: "A TryHackMe Network Forensics challenge involving PCAP inspection of HTTP C2 traffic, extracting a Python keylogger C2 script, reverse engineering its XOR encryption quirk, and recovering the keystroke stream from HTTP cookie headers - plus an automated Python solver script."
-readTime: "7 min"
 rating: 3
 hasAutoScript: true
 url: "https://asbawy.com/writeups/thm-packed-light"
+description: "TryHackMe Packed Light, step by step: find a Python keylogger in network traffic, undo its XOR encryption and rebuild what the user typed."
 ---
 
 import { Callout } from "@/components/Callout";
@@ -216,7 +216,7 @@ print(f"[+] Recovered Flag: {flag}")
 
 ## Flag Capture
 
-<SpoilerFlag label="TryHackMe Challenge Flag" flag="THM{V3r4_1s_w4tch1ng_0veR_y0u}" />
+<SpoilerFlag label="TryHackMe Challenge Flag" />
 
 ---
 
@@ -226,7 +226,7 @@ This entire challenge - from parsing the PCAPNG file to extracting the C2 stagin
 
 <TerminalReplay
   title="packed_light_solve.py"
-  flag="THM{V3r4_1s_w4tch1ng_0veR_y0u}"
+  flag="THM{...}"
   flagSummary={[
     "Single-byte XOR keystroke encryption broken using C2 key ('H', 0x48).",
     "Fully reconstructed exfiltrated USB keystroke stream.",

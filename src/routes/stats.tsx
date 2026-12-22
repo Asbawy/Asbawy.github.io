@@ -4,18 +4,16 @@ import { postsMeta } from "@/data/posts";
 import { cheatsheetFiles } from "@/data/cheatsheets";
 import { writeupsMeta } from "@/data/writeups";
 import { Activity, Swords, FileTerminal, BookOpen, Tag as TagIcon, BarChart2 } from "lucide-react";
+import { pageHead } from "@/lib/seo";
 
 export const Route = createFileRoute("/stats")({
-  head: () => ({
-    meta: [
-      { title: "Stats & Analytics - Asbawy Blog" },
-      {
-        name: "description",
-        content:
-          "Aggregate stats, machine telemetry, and metrics across all writeups, logs, and cheatsheets.",
-      },
-    ],
-  }),
+  head: () =>
+    pageHead({
+      title: "Stats - Asbawy Blog",
+      description:
+        "What is on this blog in numbers: writeups by platform and difficulty, research logs by category, cheatsheets, and every tag you can browse by topic.",
+      path: "/stats",
+    }),
   component: StatsPage,
 });
 
@@ -104,7 +102,7 @@ function StatsPage() {
               <div className="flex items-center justify-center w-10 h-10 rounded-lg bg-sky-500/10 border border-sky-500/30">
                 <BarChart2 className="w-5 h-5 text-sky-400" />
               </div>
-              <h1 className="text-4xl md:text-5xl font-extrabold tracking-tight bg-gradient-to-r from-foreground via-foreground to-sky-400 bg-clip-text text-transparent">
+              <h1 className="text-4xl md:text-5xl font-extrabold tracking-tight bg-gradient-to-r from-foreground via-foreground to-sky-400 bg-clip-text text-transparent pb-1">
                 Stats & Analytics
               </h1>
             </div>
@@ -118,8 +116,10 @@ function StatsPage() {
             <div className="group/stat relative rounded-xl border border-border bg-card p-5 text-center transition-all duration-300 overflow-hidden hover:border-sky-500/30 hover:bg-sky-500/[0.02]">
               <div className="absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-sky-500/80 to-sky-500/20" />
               <BarChart2 className="w-5 h-5 text-sky-400 mx-auto mb-2 opacity-70 group-hover/stat:opacity-100 group-hover/stat:scale-110 transition-all duration-300" />
-              <div className="text-3xl font-extrabold text-foreground tabular-nums">{combinedTotal}</div>
-              <div className="text-[10px] text-muted-foreground font-semibold uppercase tracking-widest mt-1">
+              <div className="text-3xl font-extrabold text-foreground tabular-nums">
+                {combinedTotal}
+              </div>
+              <div className="text-[12px] text-muted-foreground font-semibold uppercase tracking-widest mt-1">
                 Total Entries
               </div>
             </div>
@@ -127,8 +127,10 @@ function StatsPage() {
             <div className="group/stat relative rounded-xl border border-border bg-card p-5 text-center transition-all duration-300 overflow-hidden hover:border-emerald-500/30 hover:bg-emerald-500/[0.02]">
               <div className="absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-emerald-500/80 to-emerald-500/20" />
               <Swords className="w-5 h-5 text-emerald-400 mx-auto mb-2 opacity-70 group-hover/stat:opacity-100 group-hover/stat:scale-110 transition-all duration-300" />
-              <div className="text-3xl font-extrabold text-foreground tabular-nums">{totalWriteups}</div>
-              <div className="text-[10px] text-muted-foreground font-semibold uppercase tracking-widest mt-1">
+              <div className="text-3xl font-extrabold text-foreground tabular-nums">
+                {totalWriteups}
+              </div>
+              <div className="text-[12px] text-muted-foreground font-semibold uppercase tracking-widest mt-1">
                 Writeups
               </div>
             </div>
@@ -136,17 +138,21 @@ function StatsPage() {
             <div className="group/stat relative rounded-xl border border-border bg-card p-5 text-center transition-all duration-300 overflow-hidden hover:border-cyan-500/30 hover:bg-cyan-500/[0.02]">
               <div className="absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-cyan-500/80 to-cyan-500/20" />
               <FileTerminal className="w-5 h-5 text-cyan-400 mx-auto mb-2 opacity-70 group-hover/stat:opacity-100 group-hover/stat:scale-110 transition-all duration-300" />
-              <div className="text-3xl font-extrabold text-foreground tabular-nums">{totalLogs}</div>
-              <div className="text-[10px] text-muted-foreground font-semibold uppercase tracking-widest mt-1">
+              <div className="text-3xl font-extrabold text-foreground tabular-nums">
+                {totalLogs}
+              </div>
+              <div className="text-[12px] text-muted-foreground font-semibold uppercase tracking-widest mt-1">
                 Logs
               </div>
             </div>
 
             <div className="group/stat relative rounded-xl border border-border bg-card p-5 text-center transition-all duration-300 overflow-hidden hover:border-teal-500/30 hover:bg-teal-500/[0.02]">
               <div className="absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-teal-500/80 to-teal-500/20" />
-              <BookOpen className="w-5 h-5 text-[#4ec9b0] mx-auto mb-2 opacity-70 group-hover/stat:opacity-100 group-hover/stat:scale-110 transition-all duration-300" />
-              <div className="text-3xl font-extrabold text-foreground tabular-nums">{totalCheatsheets}</div>
-              <div className="text-[10px] text-muted-foreground font-semibold uppercase tracking-widest mt-1">
+              <BookOpen className="w-5 h-5 text-emerald-700 dark:text-[#4ec9b0] mx-auto mb-2 opacity-70 group-hover/stat:opacity-100 group-hover/stat:scale-110 transition-all duration-300" />
+              <div className="text-3xl font-extrabold text-foreground tabular-nums">
+                {totalCheatsheets}
+              </div>
+              <div className="text-[12px] text-muted-foreground font-semibold uppercase tracking-widest mt-1">
                 Cheatsheets
               </div>
             </div>
@@ -154,8 +160,10 @@ function StatsPage() {
             <div className="group/stat relative rounded-xl border border-border bg-card p-5 text-center col-span-2 sm:col-span-1 transition-all duration-300 overflow-hidden hover:border-purple-500/30 hover:bg-purple-500/[0.02]">
               <div className="absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-purple-500/80 to-purple-500/20" />
               <TagIcon className="w-5 h-5 text-purple-400 mx-auto mb-2 opacity-70 group-hover/stat:opacity-100 group-hover/stat:scale-110 transition-all duration-300" />
-              <div className="text-3xl font-extrabold text-foreground tabular-nums">{combinedTags.length}</div>
-              <div className="text-[10px] text-muted-foreground font-semibold uppercase tracking-widest mt-1">
+              <div className="text-3xl font-extrabold text-foreground tabular-nums">
+                {combinedTags.length}
+              </div>
+              <div className="text-[12px] text-muted-foreground font-semibold uppercase tracking-widest mt-1">
                 Tags
               </div>
             </div>

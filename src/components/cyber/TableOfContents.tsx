@@ -100,12 +100,12 @@ export const TableOfContents: React.FC<TableOfContentsProps> = React.memo(functi
   return (
     <nav aria-label="Table of contents" className="w-full font-sans text-xs">
       {/* Header & Progress Indicator */}
-      <div className="mb-3 flex items-center justify-between font-mono text-[11px] uppercase tracking-wider text-muted-foreground">
+      <div className="mb-3 flex items-center justify-between font-mono text-[12px] uppercase tracking-wider text-muted-foreground">
         <div className="flex items-center gap-1.5 font-bold text-foreground/90">
           <ListTree className="h-3.5 w-3.5 text-accent-primary" />
           <span>{title}</span>
         </div>
-        <span className="text-[10px] text-muted-foreground/80 font-mono">
+        <span className="text-[12px] text-muted-foreground font-mono">
           [{String(activeCountDisplay).padStart(2, "0")} /{" "}
           {String(headings.length).padStart(2, "0")}]
         </span>
@@ -145,14 +145,14 @@ export const TableOfContents: React.FC<TableOfContentsProps> = React.memo(functi
                 }`}
               >
                 <div className="flex items-center gap-2 min-w-0 truncate">
-                  <span className="text-[10px] font-mono text-muted-foreground/60 shrink-0">
+                  <span className="text-[12px] font-mono text-muted-foreground shrink-0">
                     {String(groupIdx + 1).padStart(2, "0")}.
                   </span>
                   <span className="truncate">{group.parent.title}</span>
                 </div>
                 {group.children.length > 0 && (
                   <ChevronRight
-                    className={`h-3 w-3 shrink-0 text-muted-foreground/60 transition-transform duration-200 ${
+                    className={`h-3 w-3 shrink-0 text-muted-foreground transition-transform duration-200 ${
                       isGroupExpanded ? "rotate-90 text-accent-primary" : ""
                     }`}
                   />
@@ -177,7 +177,7 @@ export const TableOfContents: React.FC<TableOfContentsProps> = React.memo(functi
                         <a
                           href={`#${child.id}`}
                           onClick={(e) => handleHeadingClick(e, child.id)}
-                          className={`flex items-center gap-2 w-full rounded px-2 py-1 text-[11px] transition-all duration-200 ${
+                          className={`flex items-center gap-2 w-full rounded px-2 py-1 text-[12px] transition-all duration-200 ${
                             isChildSelfActive
                               ? "bg-accent-primary/15 text-accent-primary font-bold shadow-[0_0_8px_rgba(52,211,153,0.15)]"
                               : "text-muted-foreground hover:text-foreground hover:bg-white/[0.03]"

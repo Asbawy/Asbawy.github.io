@@ -91,7 +91,13 @@ export function CyberCodec() {
     const rot = rot13(input);
 
     // JWT analysis
-    let jwtData: { header: string | null; payload: string | null; sig: string; alg: string | null; expDate: string | null } | null = null;
+    let jwtData: {
+      header: string | null;
+      payload: string | null;
+      sig: string;
+      alg: string | null;
+      expDate: string | null;
+    } | null = null;
     const parts = input.trim().split(".");
     if (parts.length === 3) {
       const h = safeJsonPretty(b64urlDecode(parts[0]));
@@ -106,7 +112,9 @@ export function CyberCodec() {
             expDate = new Date(parsedP.exp * 1000).toISOString();
           }
         }
-      } catch {}
+      } catch {
+        // The payload is not JSON: show the token without an expiry date.
+      }
       jwtData = { header: h, payload: p, sig: parts[2], alg, expDate };
     }
 
@@ -139,7 +147,9 @@ export function CyberCodec() {
               <Code2 className="w-4 h-4 text-fuchsia-400" />
             </div>
             <div>
-              <h2 className="text-base font-bold text-foreground">Cyber Multi-Codec & JWT Inspector</h2>
+              <h2 className="text-base font-bold text-foreground">
+                Cyber Multi-Codec & JWT Inspector
+              </h2>
               <p className="text-xs text-muted-foreground">
                 Real-time bidirectional conversion across encodings, ciphers, and tokens
               </p>
@@ -148,7 +158,11 @@ export function CyberCodec() {
 
           <div className="flex items-center gap-2">
             <button
-              onClick={() => setInput("eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMzM3IiwibmFtZSI6IkFzYmF3eSIsInJvbGUiOiJhZG1pbiIsImV4cCI6MTc5ODc2MTYwMH0.signature_sample")}
+              onClick={() =>
+                setInput(
+                  "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMzM3IiwibmFtZSI6IkFzYmF3eSIsInJvbGUiOiJhZG1pbiIsImV4cCI6MTc5ODc2MTYwMH0.signature_sample",
+                )
+              }
               className="px-2.5 py-1 rounded-md text-xs font-mono bg-muted/40 hover:bg-muted text-muted-foreground hover:text-foreground border border-border transition-colors cursor-pointer"
             >
               Load JWT
@@ -190,7 +204,7 @@ export function CyberCodec() {
             </div>
             {conversions.jwtData.alg && (
               <span
-                className={`text-[11px] font-mono px-2 py-0.5 rounded-md border ${
+                className={`text-[12px] font-mono px-2 py-0.5 rounded-md border ${
                   conversions.jwtData.alg === "none"
                     ? "bg-destructive/20 text-destructive border-destructive/40"
                     : "bg-emerald-500/15 text-emerald-400 border-emerald-500/30 font-semibold"
@@ -210,19 +224,19 @@ export function CyberCodec() {
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4 font-mono text-xs">
             <div className="space-y-1.5">
-              <span className="text-[10px] text-muted-foreground uppercase">Header</span>
+              <span className="text-[12px] text-muted-foreground uppercase">Header</span>
               <pre className="p-3 rounded-lg border border-border bg-background/70 text-emerald-300 overflow-x-auto max-h-[160px]">
                 {conversions.jwtData.header || "null"}
               </pre>
             </div>
             <div className="space-y-1.5">
-              <span className="text-[10px] text-muted-foreground uppercase">Payload</span>
+              <span className="text-[12px] text-muted-foreground uppercase">Payload</span>
               <pre className="p-3 rounded-lg border border-border bg-background/70 text-cyan-300 overflow-x-auto max-h-[160px]">
                 {conversions.jwtData.payload || "null"}
               </pre>
             </div>
             <div className="space-y-1.5">
-              <span className="text-[10px] text-muted-foreground uppercase">Signature</span>
+              <span className="text-[12px] text-muted-foreground uppercase">Signature</span>
               <div className="p-3 rounded-lg border border-border bg-background/70 text-muted-foreground break-all max-h-[160px] overflow-y-auto">
                 {conversions.jwtData.sig || "(empty)"}
               </div>
@@ -248,7 +262,7 @@ export function CyberCodec() {
             className="rounded-xl border border-border bg-card p-4 space-y-2 hover:border-fuchsia-500/30 transition-all flex flex-col justify-between"
           >
             <div className="flex items-center justify-between">
-              <span className="text-[11px] font-mono uppercase tracking-wider text-muted-foreground font-semibold">
+              <span className="text-[12px] font-mono uppercase tracking-wider text-muted-foreground font-semibold">
                 {item.label}
               </span>
               <button

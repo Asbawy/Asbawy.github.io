@@ -1,4 +1,4 @@
-import React from "react";
+import React, { type ReactNode } from "react";
 import { UserX, Server, ShieldAlert, ArrowRight, ArrowLeft, Key, Terminal } from "lucide-react";
 
 export const CertiGhostFlow = () => {
@@ -104,7 +104,7 @@ export const CertiGhostFlow = () => {
               dir="right"
               dashed
             />
-            <div className="mt-2 text-center text-[10px] uppercase tracking-widest text-red-500 font-bold">
+            <div className="mt-2 text-center text-[12px] uppercase tracking-widest text-red-500 font-bold">
               [ Trust Boundary Failure: Chase reply treated as trusted ]
             </div>
           </div>
@@ -173,7 +173,18 @@ function Step({
   action,
   dir,
   dashed = false,
-}: any) {
+}: {
+  num: number | string;
+  from: string;
+  fromIcon: ReactNode;
+  fromColor: string;
+  to: string;
+  toIcon: ReactNode;
+  toColor: string;
+  action: ReactNode;
+  dir: string;
+  dashed?: boolean;
+}) {
   const getColorClasses = (color: string) => {
     switch (color) {
       case "red":
@@ -188,28 +199,34 @@ function Step({
   };
 
   return (
-    <div className="flex items-center gap-3 w-full">
+    <div className="flex flex-col gap-3 w-full xl:flex-row xl:items-center">
       <div
-        className={`flex items-center gap-1.5 flex-shrink-0 px-2 py-1.5 rounded-md border text-xs font-semibold uppercase tracking-wider w-[180px] justify-center ${getColorClasses(dir === "right" ? fromColor : toColor)}`}
+        className={`flex items-center gap-1.5 flex-shrink-0 px-2 py-1.5 rounded-md border text-xs font-semibold uppercase tracking-wider w-full xl:w-[180px] justify-center ${getColorClasses(dir === "right" ? fromColor : toColor)}`}
       >
         {dir === "right" ? fromIcon : toIcon}
         <span className="truncate">{dir === "right" ? from : to}</span>
       </div>
 
-      <div className="relative flex-grow flex items-center justify-center min-w-[200px] h-10">
+      <div className="relative flex-grow flex items-center justify-center py-1 xl:min-w-[200px] xl:h-10 xl:py-0">
         <div
-          className={`absolute w-full h-[2px] ${dashed ? "border-t-2 border-dashed border-muted-foreground/60" : "bg-muted-foreground/60"}`}
+          className={`hidden xl:block absolute w-full h-[2px] ${dashed ? "border-t-2 border-dashed border-muted-foreground/60" : "bg-muted-foreground/60"}`}
         />
 
         {dir === "right" && (
-          <ArrowRight className="absolute right-0 text-muted-foreground/60 -mt-[1px]" size={16} />
+          <ArrowRight
+            className="hidden xl:block absolute right-0 text-muted-foreground -mt-[1px]"
+            size={16}
+          />
         )}
         {dir === "left" && (
-          <ArrowLeft className="absolute left-0 text-muted-foreground/60 -mt-[1px]" size={16} />
+          <ArrowLeft
+            className="hidden xl:block absolute left-0 text-muted-foreground -mt-[1px]"
+            size={16}
+          />
         )}
 
-        <div className="absolute -top-3 bg-card px-2 text-[10px] text-cyan-400/90 font-medium tracking-wide flex items-center gap-1.5 whitespace-nowrap">
-          <span className="bg-cyan-500/20 text-cyan-400 rounded-full w-4 h-4 flex items-center justify-center font-bold border border-cyan-500/30">
+        <div className="flex items-center gap-1.5 bg-card px-2 text-[12px] font-medium tracking-wide text-cyan-700 dark:text-cyan-400 xl:absolute xl:-top-3 xl:whitespace-nowrap">
+          <span className="bg-cyan-500/20 text-cyan-400 rounded-full w-4 h-4 shrink-0 flex items-center justify-center font-bold border border-cyan-500/30">
             {num}
           </span>
           {action}
@@ -217,7 +234,7 @@ function Step({
       </div>
 
       <div
-        className={`flex items-center gap-1.5 flex-shrink-0 px-2 py-1.5 rounded-md border text-xs font-semibold uppercase tracking-wider w-[180px] justify-center ${getColorClasses(dir === "right" ? toColor : fromColor)}`}
+        className={`flex items-center gap-1.5 flex-shrink-0 px-2 py-1.5 rounded-md border text-xs font-semibold uppercase tracking-wider w-full xl:w-[180px] justify-center ${getColorClasses(dir === "right" ? toColor : fromColor)}`}
       >
         {dir === "right" ? toIcon : fromIcon}
         <span className="truncate">{dir === "right" ? to : from}</span>

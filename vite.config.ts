@@ -1,5 +1,4 @@
-/* eslint-disable @typescript-eslint/no-explicit-any, no-empty */
-import { readdirSync, readFileSync } from "node:fs";
+import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { defineConfig, type Plugin } from "vite";
 import { tanstackStart } from "@tanstack/react-start/plugin/vite";
@@ -11,11 +10,12 @@ import remarkFrontmatter from "remark-frontmatter";
 import remarkMdxFrontmatter from "remark-mdx-frontmatter";
 import remarkGfm from "remark-gfm";
 import rehypeSlug from "rehype-slug";
-import { parse as parseYaml } from "yaml";
+import { listContent, parseContent } from "./build/content-meta.ts";
+import { rehypeArticle } from "./build/rehype-article.ts";
 
 /**
- * Serves `*.mdx?meta` as a lightweight virtual module exporting only the YAML frontmatter,
- * allowing Rollup to keep full `.mdx` article components in separate code-split chunks.
+ * Serves `*.mdx?meta` as a small module with only the frontmatter (and the calculated
+ * reading time), so lists do not have to load full articles.
  */
 function mdxFrontmatterOnlyPlugin(): Plugin {
   const prefix = "\0mdx-meta:";
@@ -33,62 +33,11 @@ function mdxFrontmatterOnlyPlugin(): Plugin {
     load(id) {
       if (!id.startsWith(prefix) || !id.endsWith(suffix)) return null;
       const filePath = id.slice(prefix.length, -suffix.length);
-      const raw = readFileSync(filePath, "utf-8");
-      const match = raw.match(/^---\r?\n([\s\S]*?)\r?\n---/);
-      const data = match ? parseYaml(match[1]) : {};
-      return `export const frontmatter = ${JSON.stringify(data || {})};`;
+      this.addWatchFile(filePath);
+      const { data } = parseContent(readFileSync(filePath, "utf-8"));
+      return `export const frontmatter = ${JSON.stringify(data)};`;
     },
   };
-}
-
-function getPrerenderPages() {
-  const pages: any[] = [];
-
-  // Posts
-  const postsDir = join(process.cwd(), "src/data/posts");
-  try {
-    const postFiles = readdirSync(postsDir);
-    postFiles
-      .filter((f) => f.endsWith(".mdx"))
-      .forEach((file) => {
-        pages.push({
-          path: `/logs/${file.replace(/\.mdx$/, "")}`,
-          prerender: { enabled: true },
-        });
-      });
-  } catch (e) {}
-
-  // Cheatsheets (recursive)
-  const cheatDir = join(process.cwd(), "src/data/cheatsheets");
-  try {
-    const cheatFiles = readdirSync(cheatDir, { recursive: true });
-    cheatFiles
-      .filter((f) => typeof f === "string" && f.endsWith(".mdx"))
-      .forEach((file) => {
-        // file path might have backslashes on windows, so normalize to forward slashes
-        const normalizedPath = (file as string).replace(/\\/g, "/").replace(/\.mdx$/, "");
-        pages.push({
-          path: `/cheatsheet/${normalizedPath}`,
-          prerender: { enabled: true },
-        });
-      });
-  } catch (e) {}
-
-  // Writeups
-  const writeupDir = join(process.cwd(), "src/data/writeups");
-  try {
-    const writeupFiles = readdirSync(writeupDir);
-    writeupFiles
-      .filter((f) => f.endsWith(".mdx"))
-      .forEach((file) => {
-        pages.push({
-          path: `/writeups/${file.replace(/\.mdx$/, "")}`,
-          prerender: { enabled: true },
-        });
-      });
-  } catch (e) {}
-
-  return pages;
 }
 
 export default defineConfig({
@@ -102,8 +51,10 @@ export default defineConfig({
         crawlLinks: true,
         autoSubfolderIndex: false,
         concurrency: 4,
+        // "?q=" and "#part" links point at pages that are already in the list.
+        filter: ({ path }) => !/[?#]|\/$/.test(path) || path === "/",
       },
-      pages: getPrerenderPages(),
+      pages: listContent().map(({ path }) => ({ path, prerender: { enabled: true } })),
     }),
     tailwindcss(),
     tsConfigPaths({ projects: ["./tsconfig.json"] }),
@@ -111,7 +62,7 @@ export default defineConfig({
     mdx({
       exclude: /\?meta$/,
       remarkPlugins: [remarkFrontmatter, remarkMdxFrontmatter, remarkGfm],
-      rehypePlugins: [rehypeSlug],
+      rehypePlugins: [rehypeSlug, rehypeArticle],
       providerImportSource: "@mdx-js/react",
     }),
   ],

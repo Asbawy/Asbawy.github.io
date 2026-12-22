@@ -16,13 +16,13 @@ export function ConceptGlossaryExplorer() {
       <div className="flex flex-wrap items-center justify-between gap-3 px-5 py-3.5 border-b border-border bg-muted/30">
         <div className="flex items-center gap-2.5 font-mono">
           <div className="flex h-7 w-7 items-center justify-center rounded-md bg-emerald-500/15 border border-emerald-500/30">
-            <BookOpen className="h-4 w-4 text-emerald-600 dark:text-emerald-400" />
+            <BookOpen className="h-4 w-4 text-emerald-700 dark:text-emerald-400" />
           </div>
           <div>
             <div className="text-xs font-bold uppercase tracking-widest text-foreground">
               60-Second Jargon Decoder
             </div>
-            <div className="text-[11px] text-muted-foreground font-sans">
+            <div className="text-[12px] text-muted-foreground font-sans">
               New to crypto security? Tap any term below before diving into the heist
             </div>
           </div>
@@ -31,7 +31,7 @@ export function ConceptGlossaryExplorer() {
         <div
           role="group"
           aria-label="Explanation mode"
-          className="inline-flex rounded-lg border border-border bg-background/70 p-0.5 font-mono text-[11px]"
+          className="inline-flex rounded-lg border border-border bg-background/70 p-0.5 font-mono text-[12px]"
         >
           <button
             type="button"
@@ -39,7 +39,7 @@ export function ConceptGlossaryExplorer() {
             onClick={() => setViewMode("analogy")}
             className={`flex items-center gap-1.5 px-3 py-1.5 rounded-md font-semibold transition-all cursor-pointer ${
               viewMode === "analogy"
-                ? "bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border border-emerald-500/30"
+                ? "bg-emerald-500/15 text-emerald-700 dark:text-emerald-400 border border-emerald-500/30"
                 : "text-muted-foreground hover:text-foreground border border-transparent"
             }`}
           >
@@ -52,7 +52,7 @@ export function ConceptGlossaryExplorer() {
             onClick={() => setViewMode("technical")}
             className={`flex items-center gap-1.5 px-3 py-1.5 rounded-md font-semibold transition-all cursor-pointer ${
               viewMode === "technical"
-                ? "bg-cyan-500/15 text-cyan-600 dark:text-cyan-400 border border-cyan-500/30"
+                ? "bg-cyan-500/15 text-cyan-700 dark:text-cyan-400 border border-cyan-500/30"
                 : "text-muted-foreground hover:text-foreground border border-transparent"
             }`}
           >
@@ -108,9 +108,9 @@ export function ConceptGlossaryExplorer() {
         </div>
 
         <div className="flex items-start gap-2 text-xs text-amber-700 dark:text-amber-300 font-sans pt-0.5">
-          <Crosshair className="h-3.5 w-3.5 shrink-0 mt-0.5 text-amber-600 dark:text-amber-400" />
+          <Crosshair className="h-3.5 w-3.5 shrink-0 mt-0.5 text-amber-700 dark:text-amber-400" />
           <span>
-            <strong className="font-mono uppercase text-amber-600 dark:text-amber-400">
+            <strong className="font-mono uppercase text-amber-700 dark:text-amber-400">
               Oct 29 Impact:
             </strong>{" "}
             {active.roleInHeist}

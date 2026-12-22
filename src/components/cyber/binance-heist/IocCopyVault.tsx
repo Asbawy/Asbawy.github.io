@@ -18,13 +18,13 @@ export function IocCopyVault() {
     >
       <div className="flex items-center gap-2.5 px-5 py-3.5 border-b border-border bg-muted/30">
         <div className="flex h-7 w-7 items-center justify-center rounded-md bg-cyan-500/15 border border-cyan-500/30">
-          <Shield className="h-4 w-4 text-cyan-600 dark:text-cyan-400" />
+          <Shield className="h-4 w-4 text-cyan-700 dark:text-cyan-400" />
         </div>
         <div>
           <div className="text-xs font-bold uppercase tracking-widest text-foreground">
             Verified On-Chain IOC Vault (One-Click Copy)
           </div>
-          <div className="text-[11px] text-muted-foreground font-sans">
+          <div className="text-[12px] text-muted-foreground font-sans">
             Primary Ethereum mainnet wallets, transaction hashes, and EIP-7702 bytecode markers
           </div>
         </div>
@@ -40,15 +40,15 @@ export function IocCopyVault() {
             >
               <div className="min-w-0 space-y-0.5">
                 <div className="flex flex-wrap items-center gap-2">
-                  <span className="rounded bg-cyan-500/15 border border-cyan-500/30 px-1.5 py-0.5 text-[9.5px] font-bold text-cyan-700 dark:text-cyan-300">
+                  <span className="rounded bg-cyan-500/15 border border-cyan-500/30 px-1.5 py-0.5 text-[12px] font-bold text-cyan-700 dark:text-cyan-300">
                     {ioc.tag}
                   </span>
                   <span className="text-xs font-semibold text-foreground font-sans">
                     {ioc.label}
                   </span>
-                  <span className="text-[11px] text-muted-foreground font-sans">({ioc.note})</span>
+                  <span className="text-[12px] text-muted-foreground font-sans">({ioc.note})</span>
                 </div>
-                <div className="text-[11.5px] text-cyan-700 dark:text-cyan-200/90 break-all">
+                <div className="text-[12px] text-cyan-700 dark:text-cyan-200/90 break-all">
                   {ioc.value}
                 </div>
               </div>
@@ -57,12 +57,12 @@ export function IocCopyVault() {
                 type="button"
                 onClick={() => handleCopy(ioc.value)}
                 aria-label={`Copy ${ioc.label}`}
-                className="self-start sm:self-center shrink-0 inline-flex items-center gap-1 px-2.5 py-1 rounded border border-border bg-card text-[11px] text-muted-foreground hover:text-foreground transition-colors cursor-pointer"
+                className="self-start sm:self-center shrink-0 inline-flex items-center gap-1 px-2.5 py-1 rounded border border-border bg-card text-[12px] text-muted-foreground hover:text-foreground transition-colors cursor-pointer"
               >
                 {isCopied ? (
                   <>
-                    <Check className="h-3 w-3 text-emerald-600 dark:text-emerald-400" />
-                    <span className="text-emerald-600 dark:text-emerald-400 font-bold">Copied</span>
+                    <Check className="h-3 w-3 text-emerald-700 dark:text-emerald-400" />
+                    <span className="text-emerald-700 dark:text-emerald-400 font-bold">Copied</span>
                   </>
                 ) : (
                   <>

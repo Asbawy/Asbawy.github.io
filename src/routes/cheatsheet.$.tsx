@@ -1,4 +1,5 @@
-/* eslint-disable @typescript-eslint/no-explicit-any, no-empty */
+import type { MdxProps } from "@/data/mdx";
+/* eslint-disable no-empty */
 import { createFileRoute, notFound, Link, useNavigate } from "@tanstack/react-router";
 import { memo, Suspense, useMemo, useEffect, useState } from "react";
 import {
@@ -10,7 +11,6 @@ import {
   ArrowUp,
   Clock,
   ArrowRight,
-  BookOpen,
 } from "lucide-react";
 import { useSharedMdxComponents } from "@/components/cyber/SharedMdxComponents";
 import {
@@ -20,8 +20,10 @@ import {
 } from "@/data/cheatsheets";
 import { useArticleToc } from "@/hooks/use-article-toc";
 import { TableOfContents } from "@/components/cyber/TableOfContents";
-import { getRelatedCheatsheets } from "@/lib/related-cheatsheets";
-import { Panel, Tag, tagVariantFor, handleTagClick } from "@/components/cyber/Layout";
+import { NextReads } from "@/components/cyber/NextReads";
+import { MobileToc } from "@/components/cyber/MobileToc";
+import { articleJsonLd, pageHead } from "@/lib/seo";
+import { Tag, tagVariantFor, handleTagClick } from "@/components/cyber/Layout";
 import { ReadingProgress } from "@/components/cyber/ReadingProgress";
 
 export const Route = createFileRoute("/cheatsheet/$")({
@@ -36,68 +38,36 @@ export const Route = createFileRoute("/cheatsheet/$")({
     await preloadCheatsheetContent(slug);
     return { slug, meta: meta.meta };
   },
-  head: ({ loaderData }) => {
-    if (!loaderData) return { title: "Cheatsheet Explorer" };
-    const { slug, meta } = loaderData;
-    const url = `https://asbawy.com/cheatsheet/${slug}`;
-    const ogImage = "https://asbawy.com/eye-of-ra.png";
-
-    const titleStr = meta.title ? `${meta.title} - Cheatsheet Explorer` : "Cheatsheet Explorer";
-    const descStr = meta.excerpt || `Cheat sheet for ${meta.title || slug}`;
-
-    return {
-      meta: [
-        { title: titleStr },
-        { name: "description", content: descStr },
-        { property: "og:title", content: meta.title || "Cheatsheet Explorer" },
-        { property: "og:description", content: descStr },
-        { property: "og:type", content: "article" },
-        { property: "og:url", content: url },
-        { property: "og:image", content: ogImage },
-        { name: "twitter:card", content: "summary_large_image" },
-        { name: "twitter:title", content: meta.title || "Cheatsheet Explorer" },
-        { name: "twitter:description", content: descStr },
-        { name: "twitter:image", content: ogImage },
-      ],
-      links: [{ rel: "canonical", href: url }],
-      scripts: [
-        {
-          type: "application/ld+json",
-          children: JSON.stringify({
-            "@context": "https://schema.org",
-            "@type": "TechArticle",
-            headline: meta.title || "Cheatsheet Explorer",
-            description: descStr,
-            datePublished: meta.date || "2026-01-01",
-            dateModified: meta.updated || meta.date || "2026-01-01",
-            author: {
-              "@type": "Person",
-              name: "Asbawy",
-              url: "https://asbawy.com/about",
-            },
-            publisher: {
-              "@type": "Person",
-              name: "Asbawy",
-              url: "https://asbawy.com",
-            },
-            dependencies: meta.tags?.join(", ") || "",
-            proficiencyLevel: meta.difficulty || "Intermediate",
-            inLanguage: "en",
-            mainEntityOfPage: {
-              "@type": "WebPage",
-              "@id": url,
-            },
-          }),
-        },
-      ],
-    };
+  head: ({ params }) => {
+    const slug = params._splat || "";
+    const meta = cheatsheetFiles.find((c) => c.path === slug)?.meta;
+    if (!meta) return {};
+    const title = meta.title || slug;
+    const description = meta.description || `Cheatsheet for ${title}`;
+    const path = `/cheatsheet/${slug}`;
+    return pageHead({
+      title: `${title} - Asbawy Blog`,
+      shareTitle: title,
+      description,
+      path,
+      type: "article",
+      jsonLd: articleJsonLd({
+        type: "TechArticle",
+        title,
+        description,
+        path,
+        published: meta.date,
+        updated: meta.updated,
+        tags: meta.tags,
+      }),
+    });
   },
   component: CheatsheetViewer,
   notFoundComponent: () => (
     <div className="h-full flex flex-col items-center justify-center text-muted-foreground font-sans opacity-50 p-8">
       <FileText className="h-12 w-12 mb-4" />
       <p className="text-sm">File not found.</p>
-      <p className="text-xs mt-1 text-muted-foreground/60">Check the path and try again.</p>
+      <p className="text-xs mt-1 text-muted-foreground">Check the path and try again.</p>
     </div>
   ),
 });
@@ -107,7 +77,7 @@ const MemoizedCheatsheetMdx = memo(function MemoizedCheatsheetMdx({
   components,
 }: {
   slug: string;
-  components: Record<string, any>;
+  components: MdxProps["components"];
 }) {
   const MDXContent = getCheatsheetComponent(slug) || (() => <div>Component not found</div>);
   return (
@@ -158,12 +128,6 @@ function CheatsheetViewer() {
     } catch (e) {}
   }, [slug, meta.title]);
 
-  // Related cheatsheets list
-  const related = useMemo(() => {
-    const currentEntry = { path: slug, meta };
-    return getRelatedCheatsheets(currentEntry, cheatsheetFiles, 3);
-  }, [slug, meta]);
-
   // Sibling sequential cheatsheets (prev/next)
   const { prevItem, nextItem } = useMemo(() => {
     const currentFolder = slug.split("/").slice(0, -1).join("/");
@@ -189,6 +153,7 @@ function CheatsheetViewer() {
   return (
     <div className="h-full flex flex-col bg-background">
       <ReadingProgress progress={progress} />
+      <MobileToc headings={headings} activeId={activeId} />
       {/* Sticky Action Top Bar + Breadcrumbs */}
       <div className="sticky top-0 z-40 border-b border-white/[0.08] bg-background/95 backdrop-blur-md">
         <div className="flex items-center justify-between px-4 md:px-8 py-2.5 font-sans text-xs">
@@ -197,7 +162,7 @@ function CheatsheetViewer() {
             <span className="text-foreground font-bold">~</span>
             {breadcrumbs.map((segment, i) => (
               <span key={i} className="flex items-center gap-1.5 truncate">
-                <ChevronRight className="h-3 w-3 text-muted-foreground/40 shrink-0" />
+                <ChevronRight className="h-3 w-3 text-muted-foreground shrink-0" />
                 <span
                   className={i === breadcrumbs.length - 1 ? "text-foreground font-semibold" : ""}
                 >
@@ -267,7 +232,7 @@ function CheatsheetViewer() {
                   {/* Badge Row */}
                   <div className="flex flex-wrap items-center justify-between gap-3 font-sans text-xs mb-4">
                     <div className="flex items-center gap-2">
-                      <span className="bg-accent-primary/15 text-accent-primary border border-accent-primary/30 px-2.5 py-0.5 rounded text-[11px] font-bold">
+                      <span className="bg-accent-primary/15 text-accent-primary border border-accent-primary/30 px-2.5 py-0.5 rounded text-[12px] font-bold">
                         {meta.category || "General"}
                       </span>
                       <span className="text-muted-foreground">·</span>
@@ -285,10 +250,10 @@ function CheatsheetViewer() {
                       </span>
                     </div>
 
-                    <div className="flex items-center gap-3 text-muted-foreground text-[11px]">
+                    <div className="flex items-center gap-3 text-muted-foreground text-[12px]">
                       {meta.readTime && (
                         <span className="flex items-center gap-1">
-                          <Clock className="w-3 h-3 text-muted-foreground/60" />
+                          <Clock className="w-3 h-3 text-muted-foreground" />
                           {meta.readTime}
                         </span>
                       )}
@@ -305,7 +270,7 @@ function CheatsheetViewer() {
 
                   {/* Excerpt */}
                   {meta.excerpt && (
-                    <p className="text-sm md:text-base text-muted-foreground/90 leading-relaxed font-sans mb-5">
+                    <p className="text-sm md:text-base text-muted-foreground leading-relaxed font-sans mb-5">
                       {meta.excerpt}
                     </p>
                   )}
@@ -345,7 +310,7 @@ function CheatsheetViewer() {
                       params={{ _splat: prevItem.path }}
                       className="group cheatsheet-card-hover flex flex-col items-start justify-between gap-2 p-4 rounded-lg glass-panel border border-white/[0.08] transition-all text-muted-foreground hover:text-foreground"
                     >
-                      <span className="text-[10px] text-accent-primary uppercase font-bold flex items-center gap-1">
+                      <span className="text-[12px] text-accent-primary uppercase font-bold flex items-center gap-1">
                         <ArrowLeft className="w-3 h-3 group-hover:-translate-x-1 transition-transform" />
                         PREV_MODULE
                       </span>
@@ -363,7 +328,7 @@ function CheatsheetViewer() {
                       params={{ _splat: nextItem.path }}
                       className="group cheatsheet-card-hover flex flex-col items-end justify-between gap-2 p-4 rounded-lg glass-panel border border-white/[0.08] transition-all text-muted-foreground hover:text-foreground text-right"
                     >
-                      <span className="text-[10px] text-accent-primary uppercase font-bold flex items-center gap-1">
+                      <span className="text-[12px] text-accent-primary uppercase font-bold flex items-center gap-1">
                         NEXT_MODULE
                         <ArrowRight className="w-3 h-3 group-hover:translate-x-1 transition-transform" />
                       </span>
@@ -377,42 +342,7 @@ function CheatsheetViewer() {
                 </div>
               )}
 
-              {/* Bottom Related Reference Modules Grid */}
-              {related.length > 0 && (
-                <div className="mt-12 pt-8 border-t border-white/[0.08]">
-                  <div className="flex items-center gap-2 font-sans text-xs uppercase tracking-[0.18em] text-muted-foreground mb-4">
-                    <BookOpen className="w-3.5 h-3.5 text-accent-primary" />
-                    <span>RELATED REFERENCE MODULES</span>
-                  </div>
-                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-                    {related.map((p) => (
-                      <Link
-                        key={p.path}
-                        to="/cheatsheet/$"
-                        params={{ _splat: p.path }}
-                        className="group cheatsheet-card-hover rounded-lg glass-panel p-4 border border-white/[0.08] flex flex-col justify-between"
-                      >
-                        <div>
-                          <span className="font-sans text-[10px] text-accent-primary uppercase font-bold">
-                            {p.meta.category || "General"}
-                          </span>
-                          <h4 className="mt-1 font-sans text-sm font-bold text-foreground group-hover:text-accent-primary transition-colors line-clamp-1">
-                            {p.meta.title || p.path.split("/").pop()}
-                          </h4>
-                          {p.meta.excerpt && (
-                            <p className="mt-1.5 text-xs text-muted-foreground line-clamp-2">
-                              {p.meta.excerpt}
-                            </p>
-                          )}
-                        </div>
-                        <div className="mt-3 flex items-center justify-end font-sans text-[10px] text-accent-primary opacity-0 group-hover:opacity-100 transition-opacity">
-                          LOAD →
-                        </div>
-                      </Link>
-                    ))}
-                  </div>
-                </div>
-              )}
+              <NextReads path={`/cheatsheet/${slug}`} />
             </div>
 
             {/* Sticky right rail (TOC / Related) */}
@@ -422,30 +352,6 @@ function CheatsheetViewer() {
                 <div className="glass-panel p-4 rounded-xl border border-white/[0.08] shadow-[0_0_20px_rgba(0,0,0,0.3)] relative overflow-hidden">
                   <TableOfContents headings={headings} activeId={activeId} progress={progress} />
                 </div>
-
-                {/* Related Cheatsheets Sidebar Cards */}
-                {related.length > 0 && (
-                  <Panel title="related modules">
-                    <div className="space-y-2.5 font-sans text-xs">
-                      {related.map((p) => (
-                        <Link
-                          key={p.path}
-                          to="/cheatsheet/$"
-                          params={{ _splat: p.path }}
-                          className="group block rounded-md bg-white/[0.02] border border-white/[0.06] hover:border-accent-primary/30 p-3 transition-all"
-                        >
-                          <div className="flex items-center justify-between text-[10px] text-accent-primary mb-1">
-                            <span>{p.meta.category || "General"}</span>
-                            <span className="text-muted-foreground">→</span>
-                          </div>
-                          <span className="font-bold text-foreground group-hover:text-accent-primary transition-colors block truncate">
-                            {p.meta.title || p.path.split("/").pop()}
-                          </span>
-                        </Link>
-                      ))}
-                    </div>
-                  </Panel>
-                )}
               </div>
             </aside>
           </div>

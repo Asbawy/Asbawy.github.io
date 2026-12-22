@@ -16,10 +16,10 @@ tags:
   - "Python"
   - "Linux"
 excerpt: "Reversing a kitchen-themed custom virtual machine ('cook') on Linux, analyzing custom assembly opcodes ('recipe.asm'), reversing a two-stage permutation algorithm, and automating key recovery and VM emulation in Python."
-readTime: "12 min"
 rating: 4.9
 hasAutoScript: true
 url: "https://asbawy.com/writeups/htb-hexecution"
+description: "Hack The Box Hexecution, step by step: reverse a kitchen-themed virtual machine, understand its two-stage shuffle and write a Python solver for the key."
 ---
 
 import { Callout } from "@/components/Callout";
@@ -276,7 +276,7 @@ We execute the native Linux binary inside an Ubuntu 24.04 container:
 
 ```bash
 $ docker run --rm -v "$PWD":/chall:ro -w /chall ubuntu:24.04 \
-    bash -c "printf 'cU510m_I54_aNd_eMuL4t10n_4r3_fUn\n' | ./cook recipe.asm"
+    bash -c "printf '<recovered key>\n' | ./cook recipe.asm"
 Enter the flag: Nice! The flag is HTB{YOUR_INPUT} :)
 ```
 
@@ -284,7 +284,7 @@ Enter the flag: Nice! The flag is HTB{YOUR_INPUT} :)
 
 ## Flag Capture
 
-<SpoilerFlag label="HTB Challenge Flag" flag="HTB{cU510m_I54_aNd_eMuL4t10n_4r3_fUn}" />
+<SpoilerFlag label="HTB Challenge Flag" />
 
 ---
 
@@ -294,7 +294,7 @@ Here is an interactive replay of `htb_hexecution_solve.py` in action:
 
 <TerminalReplay
   title="htb_hexecution_solve.py"
-  flag="HTB{cU510m_I54_aNd_eMuL4t10n_4r3_fUn}"
+  flag="HTB{...}"
   flagSummary={[
     "Dynamically extracted 32-byte target buffer from AES256 instructions in recipe.asm.",
     "Algebraically inverted 2-stage permutation and confirmed verification via VM emulation.",

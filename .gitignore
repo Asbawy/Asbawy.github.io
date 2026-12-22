@@ -46,3 +46,6 @@ Rproject/
 
 src/data/writeups/templates/
 POSTS.md
+
+# Made again on every build
+public/og

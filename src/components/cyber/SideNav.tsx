@@ -3,6 +3,7 @@ import {
   Home,
   FileTerminal,
   Wrench,
+  Route,
   Activity,
   BookOpen,
   User,
@@ -16,12 +17,14 @@ import {
 import { useState } from "react";
 import { EyeOfRa } from "./EyeOfRa";
 import { ThemeToggle } from "./ThemeToggle";
+import { openSearch } from "@/lib/open-search";
 
 const items = [
   { to: "/", label: "Home", icon: Home },
   { to: "/writeups", label: "Writeups", icon: Swords },
   { to: "/cheatsheet", label: "Cheatsheets", icon: BookOpen },
   { to: "/logs", label: "Logs", icon: FileTerminal },
+  { to: "/paths", label: "Paths", icon: Route },
   { to: "/tools", label: "Tools", icon: Wrench },
   { to: "/stats", label: "Stats", icon: Activity },
   { to: "/about", label: "About", icon: User },
@@ -30,12 +33,6 @@ const items = [
 export function SideNav() {
   const pathname = useRouterState({ select: (s) => s.location.pathname });
   const isActive = (to: string) => (to === "/" ? pathname === "/" : pathname.startsWith(to));
-
-  const triggerSearch = () => {
-    document.dispatchEvent(
-      new KeyboardEvent("keydown", { key: "k", ctrlKey: true, bubbles: true }),
-    );
-  };
 
   return (
     <aside className="hidden md:flex w-64 shrink-0 flex-col border-r border-border bg-sidebar sticky top-0 h-screen font-sans transition-colors duration-300">
@@ -50,7 +47,7 @@ export function SideNav() {
           </div>
         </Link>
         <div className="flex flex-col leading-tight">
-          <span className="text-[11px] font-mono font-semibold tracking-wider text-muted-foreground uppercase">
+          <span className="text-[12px] font-mono font-semibold tracking-wider text-muted-foreground uppercase">
             SECURITY RESEARCH
           </span>
           <span className="text-lg font-extrabold text-foreground font-sans tracking-tight">
@@ -61,7 +58,7 @@ export function SideNav() {
 
       {/* Navigation Links */}
       <nav className="flex-1 px-3 py-4 space-y-1 text-sm">
-        <p className="px-3 pb-2 text-[10px] uppercase font-mono tracking-[0.2em] text-muted-foreground/70">
+        <p className="px-3 pb-2 text-[12px] uppercase font-mono tracking-[0.2em] text-muted-foreground">
           Navigation
         </p>
         {items.map(({ to, label, icon: Icon }) => {
@@ -72,14 +69,14 @@ export function SideNav() {
               to={to}
               className={`group flex items-center gap-3 rounded-lg px-3.5 py-2.5 font-sans text-sm font-medium transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400/50 ${
                 active
-                  ? "bg-emerald-500/10 text-emerald-500 dark:text-emerald-400 border-l-2 border-emerald-500 dark:border-emerald-400 font-semibold shadow-[0_0_15px_rgba(52,211,153,0.12)]"
+                  ? "bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border-l-2 border-emerald-500 dark:border-emerald-400 font-semibold shadow-[0_0_15px_rgba(52,211,153,0.12)]"
                   : "text-muted-foreground hover:text-foreground hover:bg-muted/50 border-l-2 border-transparent"
               }`}
             >
               <Icon
                 className={`h-4 w-4 transition-colors ${
                   active
-                    ? "text-emerald-500 dark:text-emerald-400"
+                    ? "text-emerald-700 dark:text-emerald-400"
                     : "text-muted-foreground group-hover:text-foreground"
                 }`}
               />
@@ -93,12 +90,12 @@ export function SideNav() {
       <div className="mx-3 mt-auto mb-4 space-y-3 pt-3 border-t border-border">
         {/* Search trigger */}
         <button
-          onClick={triggerSearch}
+          onClick={openSearch}
           className="flex w-full items-center gap-2.5 rounded-lg border border-border bg-muted/30 px-3 py-2 text-xs font-sans text-muted-foreground hover:border-emerald-400/40 hover:text-foreground transition-all focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-emerald-400 cursor-pointer"
         >
           <Search className="h-3.5 w-3.5 text-muted-foreground" />
           <span className="flex-1 text-left">Search...</span>
-          <kbd className="rounded border border-border bg-muted px-1.5 py-0.5 font-mono text-[10px] text-foreground">
+          <kbd className="rounded border border-border bg-muted px-1.5 py-0.5 font-mono text-[12px] text-foreground">
             ⌘K
           </kbd>
         </button>
@@ -139,7 +136,7 @@ export function SideNav() {
         </div>
 
         {/* Copyright */}
-        <p className="text-[11px] text-center text-muted-foreground/70 font-sans pt-1">
+        <p className="text-[12px] text-center text-muted-foreground font-sans pt-1">
           © 2026 Asbawy
         </p>
       </div>
@@ -162,7 +159,7 @@ export function TopBar() {
             </div>
           </Link>
           <div className="flex flex-col leading-tight">
-            <span className="text-[9px] font-mono tracking-wider text-muted-foreground uppercase">
+            <span className="text-[12px] font-mono tracking-wider text-muted-foreground uppercase">
               SECURITY RESEARCH
             </span>
             <span className="text-sm font-bold text-foreground">Asbawy</span>
@@ -171,15 +168,11 @@ export function TopBar() {
 
         <div className="flex items-center gap-2">
           <button
-            onClick={() => {
-              document.dispatchEvent(
-                new KeyboardEvent("keydown", { key: "k", ctrlKey: true, bubbles: true }),
-              );
-            }}
+            onClick={openSearch}
             className="p-2 rounded-lg border border-border text-foreground hover:bg-muted/50 transition-colors cursor-pointer"
             aria-label="Open search dialog"
           >
-            <Search className="w-4 h-4 text-emerald-500 dark:text-emerald-400" />
+            <Search className="w-4 h-4 text-emerald-700 dark:text-emerald-400" />
           </button>
           <ThemeToggle />
           <button
@@ -204,7 +197,7 @@ export function TopBar() {
                 onClick={() => setMobileMenuOpen(false)}
                 className={`flex items-center gap-3 rounded-lg px-4 py-2.5 text-sm font-medium transition-all ${
                   active
-                    ? "bg-emerald-500/10 text-emerald-500 dark:text-emerald-400 font-semibold border-l-2 border-emerald-500 dark:border-emerald-400"
+                    ? "bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 font-semibold border-l-2 border-emerald-500 dark:border-emerald-400"
                     : "text-muted-foreground hover:text-foreground hover:bg-muted/50"
                 }`}
               >

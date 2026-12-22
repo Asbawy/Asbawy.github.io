@@ -19,9 +19,9 @@ tags:
   - "Flask"
   - "Werkzeug"
 excerpt: "A medium-rated TryHackMe machine involving source code recovery from an exposed zip archive, predictable password-reset token forgery via SHA-1 timestamp abuse, SSRF filter bypass using an open redirect, MySQL credential extraction, and caching_sha2_password hash cracking to escalate to root."
-readTime: "15 min"
 rating: 3
 url: "https://asbawy.com/writeups/thm-clocky"
+description: "TryHackMe Clocky, step by step: leaked source code, a password-reset token you can predict, an SSRF filter bypass and a cracked MySQL hash for root."
 ---
 
 import { Callout } from "@/components/Callout";
@@ -126,7 +126,7 @@ Disallow: /*.zip$
 Disallow: /*.bak$
 ```
 
-<SpoilerFlag label="Flag 1" flag="THM{14b45bb9eefdb584b79063eca6a31b7a}" />
+<SpoilerFlag label="Flag 1" />
 
 <Callout type="warning">
   The `robots.txt` explicitly disallows indexing of `.sql`, `.zip`, and `.bak` files - a strong
@@ -162,7 +162,7 @@ Archive: index.zip
  extracting: flag2.txt
 ```
 
-<SpoilerFlag label="Flag 2" flag="THM{1d3d62de34a3692518d03ec474159eaf}" />
+<SpoilerFlag label="Flag 2" />
 
 ---
 
@@ -206,7 +206,7 @@ lnk = hashlib.sha1(lnk.encode("utf-8")).hexdigest()
 
 Send a password reset request for the `administrator` account and capture the server's response timestamp from the `Date` header using Burp Suite:
 
-![Burp Suite capturing the password reset request and server timestamp](https://i.imgur.com/RZeYBXI.png)
+![Burp Suite capturing the password reset request and server timestamp](/images/thm-clocky/RZeYBXI.webp)
 
 <Callout type="info">
   The server's `Date` response header provides the base timestamp. The token generation uses
@@ -271,9 +271,9 @@ http://10.114.156.245:8080/password_reset?token=4bc3340cad35f7094e5d428ef1138c26
 
 Set a new password, then log in at `/administrator` with the credentials `administrator:<new_password>`.
 
-<SpoilerFlag label="Flag 3" flag="THM{ee68e42f755f6ebbcd89439432d7b462}" />
+<SpoilerFlag label="Flag 3" />
 
-![Administrator dashboard showing Flag 3](https://i.imgur.com/geBunES.png)
+![Administrator dashboard showing Flag 3](/images/thm-clocky/geBunES.webp)
 
 ---
 
@@ -283,7 +283,7 @@ Set a new password, then log in at `/administrator` with the credentials `admini
 
 The admin dashboard contains a "location" input field. After testing for common injection types (command injection, LFI, template injection) with no results, testing for SSRF confirms the application makes outbound HTTP requests:
 
-![SSRF confirmation via HTTP callback](https://i.imgur.com/QITATD9.png)
+![SSRF confirmation via HTTP callback](/images/thm-clocky/QITATD9.webp)
 
 ### SSRF Filter Bypass via Open Redirect
 
@@ -314,15 +314,15 @@ python3 redi.py
   already been bypassed. This is a classic redirect-based SSRF filter evasion technique.
 </Callout>
 
-![Burp Suite showing successful SSRF via redirect bypass](https://i.imgur.com/Xykri03.png)
+![Burp Suite showing successful SSRF via redirect bypass](/images/thm-clocky/Xykri03.webp)
 
 ### Exfiltrating the Database
 
 From the source code analysis, we know a `database.sql` file exists on the server. Using the SSRF redirect to fetch it:
 
-![database.sql exfiltrated via SSRF containing Flag 4](https://i.imgur.com/idWqqr4.png)
+![database.sql exfiltrated via SSRF containing Flag 4](/images/thm-clocky/idWqqr4.webp)
 
-<SpoilerFlag label="Flag 4" flag="THM{350020dc1a53e50e1e92bac2c35dd0a2}" />
+<SpoilerFlag label="Flag 4" />
 
 The database dump also reveals a plaintext password: `Th1s_1s_4_v3ry_s3cur3_p4ssw0rd`.
 
@@ -344,7 +344,7 @@ app  flag5.txt  snap
 clarice@clocky:~$ cat flag5.txt
 ```
 
-<SpoilerFlag label="Flag 5" flag="THM{e57dfa35e62d518cfd215dd7729d0877}" />
+<SpoilerFlag label="Flag 5" />
 
 ---
 
@@ -438,7 +438,7 @@ Password: armadillo
 root@clocky:~# cat /root/flag6.txt
 ```
 
-<SpoilerFlag label="Flag 6 (Root)" flag="THM{6ad86ac1463ea8afbe0edd6cdd708f36}" />
+<SpoilerFlag label="Flag 6 (Root)" />
 
 ---
 
@@ -456,7 +456,7 @@ Clocky demonstrates a realistic attack chain where multiple small vulnerabilitie
 
 ## References
 
-- [OWASP - Server-Side Request Forgery (SSRF)](https://owasp.org/www-community/attacks/Server-Side_Request_Forgery)
+- [OWASP - Server-Side Request Forgery (SSRF)](https://owasp.org/www-community/attacks/Server_Side_Request_Forgery)
 - [OWASP - Insufficient Entropy / Predictable Tokens](https://owasp.org/www-community/vulnerabilities/Insufficient_Entropy)
 - [PortSwigger - SSRF with Filter Bypass via Open Redirection](https://portswigger.net/web-security/ssrf#circumventing-common-ssrf-defenses)
 - [Hashcat - Example Hashes (mode 7401: MySQL caching_sha2_password)](https://hashcat.net/wiki/doku.php?id=example_hashes)
