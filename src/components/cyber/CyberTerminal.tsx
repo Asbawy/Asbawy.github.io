@@ -288,7 +288,7 @@ T H E   M A T R I X   H A S   Y O U .
         </div>
 
         <div className="flex items-center gap-2">
-          <span className="text-[10px] text-emerald-400/80 light:text-emerald-600 font-mono font-medium hidden sm:inline">
+          <span className="text-[12px] text-emerald-400/80 light:text-emerald-600 font-mono font-medium hidden sm:inline">
             [TAB: AUTOCOMPLETE]
           </span>
           <button
@@ -361,7 +361,7 @@ T H E   M A T R I X   H A S   Y O U .
                       {link.label}
                     </Link>
                     {link.badge && (
-                      <span className="text-[10px] px-1.5 py-0.5 rounded border border-border light:border-zinc-300 bg-muted/40 light:bg-zinc-200/70 text-muted-foreground light:text-zinc-700 font-semibold">
+                      <span className="text-[12px] px-1.5 py-0.5 rounded border border-border light:border-zinc-300 bg-muted/40 light:bg-zinc-200/70 text-muted-foreground light:text-zinc-700 font-semibold">
                         {link.badge}
                       </span>
                     )}

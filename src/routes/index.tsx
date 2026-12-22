@@ -10,31 +10,26 @@ import {
   Cpu,
   Sparkles,
   Flame,
+  Route as Route2,
 } from "lucide-react";
 import { CyberLayout } from "@/components/cyber/Layout";
 import { postsMeta, type PostMeta } from "@/data/posts";
 import { cheatsheetFiles, type CheatsheetEntry } from "@/data/cheatsheets";
 import { writeupsMeta, type WriteupMeta } from "@/data/writeups";
+import { learningPaths } from "@/data/paths";
+import { pageHead } from "@/lib/seo";
 import { AutoScriptBadge } from "@/components/cyber/WriteupComponents";
 import { CyberTerminal } from "@/components/cyber/CyberTerminal";
 import { HeistCardPreview } from "@/components/cyber/binance-heist/HeistCardPreview";
 
 export const Route = createFileRoute("/")({
-  head: () => ({
-    meta: [
-      { title: "Asbawy - Security Research & Dev Logs" },
-      {
-        name: "description",
-        content: "Offensive security research, CTF writeups, dev logs, and cheatsheets by Asbawy.",
-      },
-      { property: "og:title", content: "Asbawy - Security Research" },
-      {
-        property: "og:description",
-        content:
-          "Offensive security research, CTF walkthroughs, dev logs, and cheatsheets by Asbawy.",
-      },
-    ],
-  }),
+  head: () =>
+    pageHead({
+      title: "Asbawy - Security Research & CTF Writeups",
+      description:
+        "Offensive security research by Mohammed Elkasabi (Asbawy): vulnerability deep dives, Hack The Box and TryHackMe writeups, cheatsheets and learning paths.",
+      path: "/",
+    }),
   component: Index,
 });
 
@@ -73,12 +68,12 @@ const HomePostCard = memo(function HomePostCard({ p }: { p: PostMeta }) {
       <div className="relative z-10 space-y-2.5">
         <div className="flex items-center justify-between gap-2 flex-wrap text-xs">
           <div className="flex items-center gap-2 flex-wrap">
-            <span className="px-2.5 py-0.5 rounded-full bg-cyan-500/15 text-cyan-800 dark:text-cyan-400 border border-cyan-500/35 dark:border-cyan-500/30 text-[11px] font-semibold">
+            <span className="px-2.5 py-0.5 rounded-full bg-cyan-500/15 text-cyan-800 dark:text-cyan-400 border border-cyan-500/35 dark:border-cyan-500/30 text-[12px] font-semibold">
               {p.category}
             </span>
             {p.severity && (
               <span
-                className={`inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full border text-[10px] font-bold uppercase tracking-wider ${sevStyle}`}
+                className={`inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full border text-[12px] font-bold uppercase tracking-wider ${sevStyle}`}
               >
                 {p.severity.toLowerCase() === "critical" && (
                   <span className="w-1.5 h-1.5 rounded-full bg-rose-500 dark:bg-rose-400 animate-pulse" />
@@ -87,14 +82,14 @@ const HomePostCard = memo(function HomePostCard({ p }: { p: PostMeta }) {
               </span>
             )}
             {isBinanceHeist && (
-              <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-amber-500/15 text-amber-800 dark:text-amber-300 border border-amber-500/40 dark:border-amber-500/35 text-[10px] font-mono font-bold uppercase tracking-wider">
-                <Sparkles className="w-3 h-3 text-amber-600 dark:text-amber-400" />
+              <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-amber-500/15 text-amber-800 dark:text-amber-300 border border-amber-500/40 dark:border-amber-500/35 text-[12px] font-mono font-bold uppercase tracking-wider">
+                <Sparkles className="w-3 h-3 text-amber-700 dark:text-amber-400" />
                 Featured Threat Intel
               </span>
             )}
           </div>
 
-          <div className="flex items-center gap-2.5 text-muted-foreground font-mono text-[11px]">
+          <div className="flex items-center gap-2.5 text-muted-foreground font-mono text-[12px]">
             {p.readTime && (
               <span className="flex items-center gap-1">
                 <Clock className="w-3 h-3 opacity-60" />
@@ -138,7 +133,7 @@ const HomePostCard = memo(function HomePostCard({ p }: { p: PostMeta }) {
               : "text-cyan-700 dark:text-cyan-400 opacity-0 group-hover:opacity-100"
           }`}
         >
-          {isBinanceHeist && <Flame className="w-3.5 h-3.5 text-rose-600 dark:text-rose-400" />}
+          {isBinanceHeist && <Flame className="w-3.5 h-3.5 text-rose-700 dark:text-rose-400" />}
           <span>{isBinanceHeist ? "Explore Interactive Report" : "Read"}</span>
           <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" />
         </span>
@@ -168,11 +163,11 @@ const HomeWriteupCard = memo(function HomeWriteupCard({ w }: { w: WriteupMeta })
   const platformStyle = (() => {
     switch (w.platform) {
       case "HackTheBox":
-        return "bg-[#9FEF00]/10 text-[#9FEF00] border-[#9FEF00]/30";
+        return "bg-[#9FEF00]/10 text-lime-800 dark:text-[#9FEF00] border-[#9FEF00]/30";
       case "TryHackMe":
-        return "bg-[#FF3E3E]/10 text-[#FF3E3E] border-[#FF3E3E]/30";
+        return "bg-[#FF3E3E]/10 text-red-700 dark:text-[#FF6B6B] border-[#FF3E3E]/30";
       case "VulnHub":
-        return "bg-[#4FC3F7]/10 text-[#4FC3F7] border-[#4FC3F7]/30";
+        return "bg-[#4FC3F7]/10 text-sky-700 dark:text-[#4FC3F7] border-[#4FC3F7]/30";
       default:
         return "bg-emerald-500/15 text-emerald-400 border-emerald-500/30";
     }
@@ -188,20 +183,20 @@ const HomeWriteupCard = memo(function HomeWriteupCard({ w }: { w: WriteupMeta })
         <div className="flex items-center justify-between gap-2 flex-wrap">
           <div className="flex items-center gap-2 flex-wrap">
             <span
-              className={`inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full border text-[11px] font-bold uppercase tracking-wider ${platformStyle}`}
+              className={`inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full border text-[12px] font-bold uppercase tracking-wider ${platformStyle}`}
             >
               <Swords className="w-3 h-3" />
               {w.platform}
             </span>
 
             <span
-              className={`inline-flex items-center px-2.5 py-0.5 rounded-full border text-[11px] ${diffColor}`}
+              className={`inline-flex items-center px-2.5 py-0.5 rounded-full border text-[12px] ${diffColor}`}
             >
               {w.difficulty}
             </span>
 
             {w.category && (
-              <span className="hidden sm:inline-flex items-center px-2 py-0.5 rounded-full border border-border/80 bg-muted/60 text-muted-foreground text-[10px] font-medium">
+              <span className="hidden sm:inline-flex items-center px-2 py-0.5 rounded-full border border-border/80 bg-muted/60 text-muted-foreground text-[12px] font-medium">
                 {w.category}
               </span>
             )}
@@ -216,7 +211,7 @@ const HomeWriteupCard = memo(function HomeWriteupCard({ w }: { w: WriteupMeta })
 
         <p className="text-sm text-muted-foreground line-clamp-2 leading-relaxed">{w.excerpt}</p>
 
-        <div className="flex items-center gap-3 text-xs text-muted-foreground/70 font-mono">
+        <div className="flex items-center gap-3 text-xs text-muted-foreground font-mono">
           {w.date && (
             <span className="flex items-center gap-1">
               <Clock className="w-3 h-3 opacity-60" />
@@ -261,7 +256,7 @@ const HomeCheatsheetCard = memo(function HomeCheatsheetCard({ file }: { file: Ch
     >
       <div className="space-y-2.5">
         <div className="flex items-center justify-between text-xs">
-          <span className="px-2.5 py-0.5 rounded-full bg-fuchsia-500/15 text-fuchsia-400 border border-fuchsia-500/30 text-[11px] font-semibold">
+          <span className="px-2.5 py-0.5 rounded-full bg-fuchsia-500/15 text-fuchsia-400 border border-fuchsia-500/30 text-[12px] font-semibold">
             {file.meta.category || "General"}
           </span>
           <span className="text-muted-foreground">{file.meta.readTime || "5 min"}</span>
@@ -296,11 +291,14 @@ const HomeCheatsheetCard = memo(function HomeCheatsheetCard({ file }: { file: Ch
 });
 
 function Index() {
-  const triggerSearch = () => {
-    document.dispatchEvent(
-      new KeyboardEvent("keydown", { key: "k", ctrlKey: true, bubbles: true }),
+  // The big report first, then the newest research.
+  const featured = useMemo(() => {
+    const isFlagship = (p: PostMeta) => p.slug === "october-2026-binance-heist";
+    return [...postsMeta.filter(isFlagship), ...postsMeta.filter((p) => !isFlagship(p))].slice(
+      0,
+      5,
     );
-  };
+  }, []);
 
   const sortedCheatsheets = useMemo(
     () =>
@@ -318,92 +316,38 @@ function Index() {
     <CyberLayout>
       <div className="w-full min-h-full bg-background text-foreground py-10 px-6 md:px-12 lg:px-16">
         <div className="mx-auto max-w-6xl space-y-12">
-          {/* Hero Section */}
-          <div className="rounded-2xl border border-border bg-card p-8 md:p-10 font-sans shadow-[0_10px_30px_rgba(0,0,0,0.5)] transition-all duration-300">
-            {/* Title & Subtitle */}
-            <div className="space-y-2">
-              <h1 className="text-4xl md:text-5xl font-extrabold tracking-tight text-foreground font-sans">
+          {/* Who this is, in one line, with one main action */}
+          <header className="flex flex-col gap-5 font-sans lg:flex-row lg:items-end lg:justify-between">
+            <div>
+              <h1 className="text-4xl font-extrabold tracking-tight text-foreground md:text-5xl">
                 Asbawy
               </h1>
-              <p className="text-lg md:text-xl font-medium text-emerald-400 font-sans">
-                Security Research & Offensive Operations
+              <p className="mt-2 max-w-2xl text-base leading-relaxed text-muted-foreground md:text-lg">
+                Red team consultant and bug hunter. I take real vulnerabilities and CTF labs apart
+                and explain how they work.
               </p>
             </div>
-
-            {/* Description */}
-            <p className="mt-4 max-w-2xl text-sm md:text-base text-muted-foreground leading-relaxed font-sans">
-              Offensive security research, reverse engineering, endpoint security, and CTF
-              walkthroughs. Documenting exploit development, low-level internals, and red teaming
-              tools.
-            </p>
-
-            {/* Action Buttons Row */}
-            <div className="mt-8 flex flex-wrap items-center gap-3 font-sans">
+            <div className="flex shrink-0 items-center gap-3">
               <Link
-                to="/writeups"
-                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-xs font-semibold bg-emerald-500/15 text-emerald-400 border border-emerald-500/30 hover:bg-emerald-500/25 transition-all shadow-[0_0_15px_rgba(52,211,153,0.12)]"
+                to="/paths"
+                className="inline-flex items-center gap-2 rounded-lg bg-accent-primary px-5 py-3 text-sm font-semibold text-background transition-opacity hover:opacity-90"
               >
-                <Swords className="h-4 w-4" />
-                <span>Writeups</span>
-              </Link>
-              <Link
-                to="/cheatsheet"
-                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-xs font-semibold bg-fuchsia-500/15 text-fuchsia-400 border border-fuchsia-500/30 hover:bg-fuchsia-500/25 transition-all shadow-[0_0_15px_rgba(232,121,249,0.12)]"
-              >
-                <BookOpen className="h-4 w-4" />
-                <span>Cheatsheets</span>
-              </Link>
-              <Link
-                to="/logs"
-                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-xs font-semibold bg-cyan-500/15 text-cyan-400 border border-cyan-500/30 hover:bg-cyan-500/25 transition-all shadow-[0_0_15px_rgba(34,211,238,0.12)]"
-              >
-                <FileTerminal className="h-4 w-4" />
-                <span>Logs</span>
+                Start a learning path
+                <ArrowRight className="h-4 w-4" />
               </Link>
             </div>
-
-            {/* Global Search Hint */}
-            <div className="mt-8 flex items-center justify-between border-t border-border pt-4 text-xs text-muted-foreground font-sans">
-              <button
-                onClick={triggerSearch}
-                className="flex items-center gap-2 text-xs text-muted-foreground hover:text-emerald-400 transition-colors cursor-pointer"
-              >
-                <Search className="h-3.5 w-3.5" />
-                <span>
-                  Press{" "}
-                  <kbd className="rounded border border-border bg-muted px-1.5 py-0.5 text-[10px] text-foreground font-mono font-bold">
-                    ⌘K
-                  </kbd>{" "}
-                  to search dedicated research library
-                </span>
-              </button>
-            </div>
-          </div>
-
-          {/* Interactive Cyber Terminal Console */}
-          <div className="space-y-2 font-sans">
-            <div className="flex items-center justify-between px-1">
-              <span className="text-xs font-mono font-semibold uppercase tracking-wider text-muted-foreground flex items-center gap-2">
-                <FileTerminal className="w-3.5 h-3.5 text-emerald-500 dark:text-emerald-400" />
-                Live Interactive Operations Terminal
-              </span>
-              <span className="text-[11px] font-mono text-muted-foreground/70">
-                Interactive shell session
-              </span>
-            </div>
-            <CyberTerminal />
-          </div>
+          </header>
 
           {/* Section: Dev Logs & Research */}
           <div className="space-y-4 font-sans">
             <div className="flex items-center justify-between border-b border-border pb-3">
               <div className="flex items-center gap-2 text-lg font-bold text-foreground">
-                <FileTerminal className="w-5 h-5 text-cyan-400" />
+                <FileTerminal className="w-5 h-5 text-cyan-700 dark:text-cyan-400" />
                 <h2>Security Research Logs</h2>
               </div>
               <Link
                 to="/logs"
-                className="text-xs font-semibold text-cyan-400 hover:text-cyan-300 transition-colors flex items-center gap-1"
+                className="text-xs font-semibold text-cyan-700 dark:text-cyan-400 hover:underline transition-colors flex items-center gap-1"
               >
                 <span>View all</span>
                 <ArrowRight className="w-3.5 h-3.5" />
@@ -411,7 +355,7 @@ function Index() {
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-              {postsMeta.slice(0, 5).map((p) => (
+              {featured.map((p) => (
                 <HomePostCard key={p.slug} p={p} />
               ))}
             </div>
@@ -440,6 +384,47 @@ function Index() {
             </div>
           </div>
 
+          {/* Learning paths */}
+          <section className="space-y-4 font-sans">
+            <div className="flex items-center justify-between border-b border-border pb-3">
+              <h2 className="flex items-center gap-2 text-lg font-bold text-foreground">
+                <Route2 className="h-5 w-5 text-accent-primary" />
+                Learning paths
+              </h2>
+              <Link
+                to="/paths"
+                className="flex items-center gap-1 text-xs font-semibold text-accent-primary"
+              >
+                <span>View all</span>
+                <ArrowRight className="h-3.5 w-3.5" />
+              </Link>
+            </div>
+            <ul className="divide-y divide-border">
+              {learningPaths.map((path) => (
+                <li key={path.id}>
+                  <Link
+                    to="/paths/$id"
+                    params={{ id: path.id }}
+                    className="group flex items-center justify-between gap-4 py-4"
+                  >
+                    <span>
+                      <span className="block text-lg font-bold text-foreground group-hover:text-accent-primary">
+                        {path.title}
+                      </span>
+                      <span className="mt-0.5 block text-sm text-muted-foreground">
+                        {path.tagline}
+                      </span>
+                    </span>
+                    <span className="flex shrink-0 items-center gap-3 text-sm text-muted-foreground">
+                      {path.steps.length} steps
+                      <ArrowRight className="h-4 w-4 text-accent-primary transition-transform group-hover:translate-x-1" />
+                    </span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </section>
+
           {/* Section: Reference Cheatsheets */}
           <div className="space-y-4 font-sans">
             <div className="flex items-center justify-between border-b border-border pb-3">
@@ -461,6 +446,19 @@ function Index() {
                 <HomeCheatsheetCard key={file.path} file={file} />
               ))}
             </div>
+          </div>
+          {/* Interactive Cyber Terminal Console */}
+          <div className="space-y-2 font-sans">
+            <div className="flex items-center justify-between px-1">
+              <span className="text-xs font-mono font-semibold uppercase tracking-wider text-muted-foreground flex items-center gap-2">
+                <FileTerminal className="w-3.5 h-3.5 text-emerald-500 dark:text-emerald-400" />
+                Explore by terminal
+              </span>
+              <span className="text-[12px] font-mono text-muted-foreground">
+                Type "help" to start
+              </span>
+            </div>
+            <CyberTerminal />
           </div>
         </div>
       </div>

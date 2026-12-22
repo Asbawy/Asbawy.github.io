@@ -44,7 +44,8 @@ const PRESETS: CommandPreset[] = [
         color: "text-cyan-400 border-cyan-500/40 bg-cyan-500/10",
         tag: "CLI Binary",
         description: "The primary NetExec binary executing the asynchronous task loop.",
-        details: "Loads local SQLite cache from ~/.nxc, manages socket thread pools, and handles module dispatching.",
+        details:
+          "Loads local SQLite cache from ~/.nxc, manages socket thread pools, and handles module dispatching.",
         examples: ["nxc --version", "nxc --help", "nxc db"],
       },
       {
@@ -54,7 +55,8 @@ const PRESETS: CommandPreset[] = [
         color: "text-emerald-400 border-emerald-500/40 bg-emerald-500/10",
         tag: "Protocol Engine",
         description: "Target network protocol module (TCP 445 / 139).",
-        details: "Directs communication through Impacket's SMB stack, supporting SMBv1, SMBv2, and SMBv3.",
+        details:
+          "Directs communication through Impacket's SMB stack, supporting SMBv1, SMBv2, and SMBv3.",
         examples: ["smb", "ldap", "winrm", "mssql", "rdp", "wmi", "ssh"],
       },
       {
@@ -64,7 +66,8 @@ const PRESETS: CommandPreset[] = [
         color: "text-blue-400 border-blue-500/40 bg-blue-500/10",
         tag: "Scope / Target",
         description: "Target address range, individual host, or target list.",
-        details: "Supports CIDR blocks (/24), IP ranges (10.10.10.1-50), hostnames, and multi-line targets.txt files.",
+        details:
+          "Supports CIDR blocks (/24), IP ranges (10.10.10.1-50), hostnames, and multi-line targets.txt files.",
         examples: ["10.10.10.100", "dc01.corp.local", "10.10.10.0/24", "targets.txt"],
       },
       {
@@ -74,8 +77,13 @@ const PRESETS: CommandPreset[] = [
         color: "text-purple-400 border-purple-500/40 bg-purple-500/10",
         tag: "Identity & Credentials",
         description: "User authentication via NTLM Pass-the-Hash (PtH).",
-        details: "Accepts 32-character NT hashes, LM:NT pairs, plaintext passwords (-p), or Kerberos ticket caches (-k).",
-        examples: ["-u 'Admin' -p 'Pass123'", "-u 'Admin' -H '8846...'", "-u 'jdoe' -k --use-kcache"],
+        details:
+          "Accepts 32-character NT hashes, LM:NT pairs, plaintext passwords (-p), or Kerberos ticket caches (-k).",
+        examples: [
+          "-u 'Admin' -p 'Pass123'",
+          "-u 'Admin' -H '8846...'",
+          "-u 'jdoe' -k --use-kcache",
+        ],
       },
       {
         id: "action",
@@ -84,7 +92,8 @@ const PRESETS: CommandPreset[] = [
         color: "text-amber-400 border-amber-500/40 bg-amber-500/10",
         tag: "Assessment Action",
         description: "Enumerates all SMB shares and validates READ/WRITE permissions.",
-        details: "Checks accessibility of administrative shares (C$, ADMIN$, IPC$) and public file repositories.",
+        details:
+          "Checks accessibility of administrative shares (C$, ADMIN$, IPC$) and public file repositories.",
         examples: ["--shares", "--sam", "--lsa", "--ntds", "--pass-pol", "--sessions"],
       },
       {
@@ -94,7 +103,8 @@ const PRESETS: CommandPreset[] = [
         color: "text-rose-400 border-rose-500/40 bg-rose-500/10",
         tag: "Extended Module",
         description: "Executes the high-speed spider_plus community module.",
-        details: "Generates a structured JSON file index of all readable files while ignoring designated directory noise.",
+        details:
+          "Generates a structured JSON file index of all readable files while ignoring designated directory noise.",
         examples: ["-M spider_plus", "-M nanodump", "-M lsassy", "-M slinky", "-M adcs"],
       },
     ],
@@ -111,7 +121,8 @@ const PRESETS: CommandPreset[] = [
         color: "text-cyan-400 border-cyan-500/40 bg-cyan-500/10",
         tag: "CLI Binary",
         description: "The primary NetExec binary executing the asynchronous task loop.",
-        details: "Coordinates the LDAP query pipeline without invoking external PowerShell binaries.",
+        details:
+          "Coordinates the LDAP query pipeline without invoking external PowerShell binaries.",
         examples: ["nxc --version", "nxc db"],
       },
       {
@@ -121,7 +132,8 @@ const PRESETS: CommandPreset[] = [
         color: "text-emerald-400 border-emerald-500/40 bg-emerald-500/10",
         tag: "Protocol Engine",
         description: "Active Directory LDAP directory service (TCP 389 / 636).",
-        details: "Connects to LDAP/LDAPS to inspect Active Directory schemas, objects, ACLs, and trust paths.",
+        details:
+          "Connects to LDAP/LDAPS to inspect Active Directory schemas, objects, ACLs, and trust paths.",
         examples: ["ldap", "smb", "winrm"],
       },
       {
@@ -141,7 +153,8 @@ const PRESETS: CommandPreset[] = [
         color: "text-purple-400 border-purple-500/40 bg-purple-500/10",
         tag: "Identity & Credentials",
         description: "Standard domain user credentials.",
-        details: "Any valid domain user account possesses baseline query rights across Active Directory objects.",
+        details:
+          "Any valid domain user account possesses baseline query rights across Active Directory objects.",
         examples: ["-u 'jdoe' -p 'Welcome2026!'", "-u 'jdoe' -k --use-kcache"],
       },
       {
@@ -151,7 +164,8 @@ const PRESETS: CommandPreset[] = [
         color: "text-amber-400 border-amber-500/40 bg-amber-500/10",
         tag: "Assessment Action",
         description: "Triggers native BloodHound CE graph data collection.",
-        details: "Collects users, groups, sessions, trusts, and ACLs directly into BloodHound-compatible JSON archives.",
+        details:
+          "Collects users, groups, sessions, trusts, and ACLs directly into BloodHound-compatible JSON archives.",
         examples: ["--bloodhound", "--kerberoasting", "--asreproast", "--find-delegation"],
       },
       {
@@ -188,7 +202,8 @@ const PRESETS: CommandPreset[] = [
         color: "text-emerald-400 border-emerald-500/40 bg-emerald-500/10",
         tag: "Protocol Engine",
         description: "Windows Remote Management interface (TCP 5985 / 5986).",
-        details: "Executes administrative commands without touching SMB port 445 or creating Windows services.",
+        details:
+          "Executes administrative commands without touching SMB port 445 or creating Windows services.",
         examples: ["winrm", "wmi", "smb"],
       },
       {
@@ -242,7 +257,8 @@ export const NetExecCommandAnatomy = () => {
 
   const activePreset = PRESETS.find((p) => p.id === activePresetId) || PRESETS[0];
   const fullCommandString = activePreset.tokens.map((t) => t.label).join(" ");
-  const activeToken = activePreset.tokens.find((t) => t.id === selectedTokenId) || activePreset.tokens[0];
+  const activeToken =
+    activePreset.tokens.find((t) => t.id === selectedTokenId) || activePreset.tokens[0];
 
   const handleCopy = () => {
     navigator.clipboard.writeText(fullCommandString);
@@ -261,7 +277,7 @@ export const NetExecCommandAnatomy = () => {
         <div>
           <div className="flex items-center gap-2 mb-1.5">
             <span className="flex h-2 w-2 rounded-full bg-emerald-400 animate-pulse" />
-            <span className="text-[11px] font-mono font-bold tracking-wider text-emerald-400 uppercase">
+            <span className="text-[12px] font-mono font-bold tracking-wider text-emerald-400 uppercase">
               Interactive Syntax Dissector
             </span>
           </div>
@@ -269,7 +285,8 @@ export const NetExecCommandAnatomy = () => {
             NetExec Command Architecture & Token Anatomy
           </h3>
           <p className="text-xs text-slate-400 m-0 mt-1">
-            Click any token in the command stream below to inspect its operational mechanism, syntax rules, and alternatives.
+            Click any token in the command stream below to inspect its operational mechanism, syntax
+            rules, and alternatives.
           </p>
         </div>
 
@@ -297,7 +314,7 @@ export const NetExecCommandAnatomy = () => {
       {/* Interactive Tokenized Terminal View */}
       <div className="my-6">
         <div className="rounded-xl border border-white/15 bg-black/70 p-4 shadow-inner relative group">
-          <div className="flex items-center justify-between mb-3 border-b border-white/10 pb-2 text-[11px] font-mono text-slate-400">
+          <div className="flex items-center justify-between mb-3 border-b border-white/10 pb-2 text-[12px] font-mono text-slate-400">
             <div className="flex items-center gap-2">
               <Terminal className="h-3.5 w-3.5 text-cyan-400" />
               <span className="text-slate-300 font-semibold">{activePreset.title}</span>
@@ -307,7 +324,11 @@ export const NetExecCommandAnatomy = () => {
               className="flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-white/10 hover:bg-white/20 text-slate-200 text-xs font-mono transition-all cursor-pointer"
               title="Copy complete command"
             >
-              {copied ? <Check className="h-3.5 w-3.5 text-emerald-400" /> : <Copy className="h-3.5 w-3.5" />}
+              {copied ? (
+                <Check className="h-3.5 w-3.5 text-emerald-400" />
+              ) : (
+                <Copy className="h-3.5 w-3.5" />
+              )}
               <span>{copied ? "Copied!" : "Copy Command"}</span>
             </button>
           </div>
@@ -335,7 +356,7 @@ export const NetExecCommandAnatomy = () => {
           </div>
 
           {/* Under-token indicator labels */}
-          <div className="hidden lg:grid grid-cols-6 gap-2 mt-4 pt-3 border-t border-white/10 text-[10px] font-mono text-center">
+          <div className="hidden lg:grid grid-cols-6 gap-2 mt-4 pt-3 border-t border-white/10 text-[12px] font-mono text-center">
             {activePreset.tokens.map((token) => (
               <div
                 key={token.id}
@@ -346,7 +367,9 @@ export const NetExecCommandAnatomy = () => {
                     : "text-slate-500 hover:text-slate-300"
                 }`}
               >
-                <div className="uppercase tracking-wider text-[9px] opacity-75">{token.category}</div>
+                <div className="uppercase tracking-wider text-[12px] opacity-75">
+                  {token.category}
+                </div>
                 <div className="truncate text-slate-300 mt-0.5">{token.tag}</div>
               </div>
             ))}
@@ -364,7 +387,7 @@ export const NetExecCommandAnatomy = () => {
             <div>
               <div className="flex items-center gap-2">
                 <h4 className="text-base font-bold text-white m-0">{activeToken.tag}</h4>
-                <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-white/5 border border-white/10 text-cyan-300 uppercase">
+                <span className="text-[12px] font-mono px-2 py-0.5 rounded-full bg-white/5 border border-white/10 text-cyan-300 uppercase">
                   {activeToken.category}
                 </span>
               </div>
@@ -380,21 +403,21 @@ export const NetExecCommandAnatomy = () => {
         {/* Technical Details & Mechanics */}
         <div className="mt-4 grid grid-cols-1 md:grid-cols-2 gap-4">
           <div className="rounded-lg bg-white/[0.02] border border-white/5 p-3.5">
-            <div className="text-[11px] font-mono font-semibold text-slate-400 mb-1 flex items-center gap-1.5">
+            <div className="text-[12px] font-mono font-semibold text-slate-400 mb-1 flex items-center gap-1.5">
               <Zap className="h-3.5 w-3.5 text-amber-400" /> Operational Mechanics
             </div>
             <p className="text-xs text-slate-300 m-0 leading-relaxed">{activeToken.details}</p>
           </div>
 
           <div className="rounded-lg bg-white/[0.02] border border-white/5 p-3.5">
-            <div className="text-[11px] font-mono font-semibold text-slate-400 mb-1.5 flex items-center gap-1.5">
+            <div className="text-[12px] font-mono font-semibold text-slate-400 mb-1.5 flex items-center gap-1.5">
               <Sparkles className="h-3.5 w-3.5 text-emerald-400" /> Alternative Formats & Syntax
             </div>
             <div className="flex flex-wrap gap-1.5">
               {activeToken.examples.map((ex) => (
                 <span
                   key={ex}
-                  className="px-2 py-1 rounded bg-black/50 border border-white/10 text-emerald-300 font-mono text-[11px]"
+                  className="px-2 py-1 rounded bg-black/50 border border-white/10 text-emerald-300 font-mono text-[12px]"
                 >
                   {ex}
                 </span>

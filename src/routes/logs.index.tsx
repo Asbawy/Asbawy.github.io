@@ -3,12 +3,14 @@ import { memo, startTransition, useMemo, useState, useEffect } from "react";
 import { CyberLayout } from "@/components/cyber/Layout";
 import { postsMeta, type PostMeta } from "@/data/posts";
 import { Search, Calendar, Clock, ArrowRight, X, FileTerminal, Sparkles, Cpu } from "lucide-react";
+import { pageHead } from "@/lib/seo";
 import { RssSubscribe } from "@/components/cyber/RssSubscribe";
 import { HeistCardPreview } from "@/components/cyber/binance-heist/HeistCardPreview";
 
 type LogsSearch = {
   q?: string;
   tag?: string;
+  cat?: string;
 };
 
 export const Route = createFileRoute("/logs/")({
@@ -16,22 +18,21 @@ export const Route = createFileRoute("/logs/")({
     return {
       q: typeof search.q === "string" ? search.q : undefined,
       tag: typeof search.tag === "string" ? search.tag : undefined,
+      cat: typeof search.cat === "string" ? search.cat : undefined,
     };
   },
-  head: () => ({
-    meta: [
-      { title: "Logs - Security Research & Dev Logs" },
-      {
-        name: "description",
-        content:
-          "Dev logs, security research, vulnerability disclosures, and tech ramblings by Asbawy.",
-      },
-    ],
-  }),
+  head: () =>
+    pageHead({
+      title: "Logs - Security Research & Dev Logs",
+      description:
+        "Security research and dev logs by Asbawy: vulnerability deep dives, exploit development, wireless and 5G attacks, malware tricks and threat intelligence.",
+      path: "/logs",
+    }),
   component: LogsPage,
 });
 
-const categories = ["All", "Web", "AI Security", "Automation", "Scripting", "Network"] as const;
+// Built from the posts, so a filter can never be empty or missing.
+const categories = ["All", ...new Set(postsMeta.map((p) => p.category))];
 
 const LogPostCard = memo(function LogPostCard({ p }: { p: PostMeta }) {
   const isBinanceHeist = p.slug === "october-2026-binance-heist";
@@ -52,10 +53,10 @@ const LogPostCard = memo(function LogPostCard({ p }: { p: PostMeta }) {
     <Link
       to="/logs/$slug"
       params={{ slug: p.slug }}
-      className={`group relative flex flex-col md:flex-row md:items-stretch justify-between rounded-xl bg-card border overflow-hidden hover:-translate-y-0.5 transition-all duration-300 ${
+      className={`group relative flex flex-col justify-between rounded-xl bg-card border overflow-hidden hover:-translate-y-0.5 transition-all duration-300 ${
         isBinanceHeist
-          ? "border-amber-500/45 dark:border-amber-500/40 hover:border-amber-500/80 dark:hover:border-amber-400/70 shadow-[0_8px_30px_rgba(245,158,11,0.10)] dark:shadow-[0_10px_40px_rgba(244,63,94,0.12)]"
-          : "border-border hover:shadow-[0_8px_30px_rgba(0,0,0,0.15)] dark:hover:shadow-[0_8px_30px_rgba(0,0,0,0.4)]"
+          ? "xl:flex-row xl:items-stretch border-amber-500/45 dark:border-amber-500/40 hover:border-amber-500/80 dark:hover:border-amber-400/70 shadow-[0_8px_30px_rgba(245,158,11,0.10)] dark:shadow-[0_10px_40px_rgba(244,63,94,0.12)]"
+          : "md:flex-row md:items-stretch border-border hover:shadow-[0_8px_30px_rgba(0,0,0,0.15)] dark:hover:shadow-[0_8px_30px_rgba(0,0,0,0.4)]"
       }`}
     >
       {/* Top accent bar for flagship report */}
@@ -90,7 +91,7 @@ const LogPostCard = memo(function LogPostCard({ p }: { p: PostMeta }) {
             </span>
             {p.severity && (
               <span
-                className={`inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full border text-[10px] font-bold uppercase tracking-wider ${sevStyle}`}
+                className={`inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full border text-[12px] font-bold uppercase tracking-wider ${sevStyle}`}
               >
                 {p.severity.toLowerCase() === "critical" && (
                   <span className="w-1.5 h-1.5 rounded-full bg-rose-500 dark:bg-rose-400 animate-pulse" />
@@ -99,8 +100,8 @@ const LogPostCard = memo(function LogPostCard({ p }: { p: PostMeta }) {
               </span>
             )}
             {isBinanceHeist && (
-              <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-amber-500/15 text-amber-800 dark:text-amber-300 border border-amber-500/40 dark:border-amber-500/35 text-[10px] font-mono font-bold uppercase tracking-wider">
-                <Sparkles className="w-3 h-3 text-amber-600 dark:text-amber-400" />
+              <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-amber-500/15 text-amber-800 dark:text-amber-300 border border-amber-500/40 dark:border-amber-500/35 text-[12px] font-mono font-bold uppercase tracking-wider">
+                <Sparkles className="w-3 h-3 text-amber-700 dark:text-amber-400" />
                 Flagship Threat Intel
               </span>
             )}
@@ -142,9 +143,9 @@ const LogPostCard = memo(function LogPostCard({ p }: { p: PostMeta }) {
               ].map((mod) => (
                 <span
                   key={mod}
-                  className="inline-flex items-center gap-1 text-[10px] font-mono font-semibold text-cyan-900 dark:text-cyan-200/90 bg-cyan-500/15 dark:bg-cyan-500/10 border border-cyan-500/35 dark:border-cyan-500/25 px-2 py-0.5 rounded"
+                  className="inline-flex items-center gap-1 text-[12px] font-mono font-semibold text-cyan-900 dark:text-cyan-200/90 bg-cyan-500/15 dark:bg-cyan-500/10 border border-cyan-500/35 dark:border-cyan-500/25 px-2 py-0.5 rounded"
                 >
-                  <Cpu className="w-2.5 h-2.5 text-cyan-600 dark:text-cyan-400" />
+                  <Cpu className="w-2.5 h-2.5 text-cyan-700 dark:text-cyan-400" />
                   {mod}
                 </span>
               ))}
@@ -157,7 +158,7 @@ const LogPostCard = memo(function LogPostCard({ p }: { p: PostMeta }) {
           {p.tags.map((t) => (
             <span
               key={t}
-              className="text-[10px] text-muted-foreground bg-muted/60 border border-border/60 px-2 py-0.5 rounded-md font-medium"
+              className="text-[12px] text-muted-foreground bg-muted/60 border border-border/60 px-2 py-0.5 rounded-md font-medium"
             >
               #{t}
             </span>
@@ -181,13 +182,25 @@ const LogPostCard = memo(function LogPostCard({ p }: { p: PostMeta }) {
 function LogsPage() {
   const navigate = useNavigate();
   const search = Route.useSearch();
-  const [cat, setCat] = useState<(typeof categories)[number]>("All");
+  const [cat, setActiveCat] = useState("All");
+  const setCat = (next: string) =>
+    navigate({
+      from: Route.fullPath,
+      search: (old: LogsSearch) => ({ ...old, cat: next === "All" ? undefined : next }),
+      replace: true,
+    });
   const [q, setQ] = useState("");
 
   useEffect(() => {
     const initialQ = search.tag || search.q || "";
     setQ(initialQ);
   }, [search.tag, search.q]);
+
+  // After load, not during it: the page is prerendered without a filter.
+  useEffect(() => {
+    const wanted = search.cat?.toLowerCase();
+    setActiveCat(categories.find((c) => c.toLowerCase() === wanted) ?? "All");
+  }, [search.cat]);
 
   const handleSearchChange = (val: string) => {
     setQ(val);
@@ -208,9 +221,11 @@ function LogsPage() {
       if (search.tag) {
         okQ = p.tags.some((t) => t.toLowerCase() === search.tag!.toLowerCase());
       } else if (q) {
-        okQ =
-          p.title.toLowerCase().includes(q.toLowerCase()) ||
-          p.tags.some((t) => t.toLowerCase().includes(q.toLowerCase()));
+        const text = [p.title, p.category, p.excerpt, ...p.tags].join(" ").toLowerCase();
+        okQ = q
+          .toLowerCase()
+          .split(/\s+/)
+          .every((word) => text.includes(word));
       }
       return okCat && okQ;
     });
@@ -219,10 +234,9 @@ function LogsPage() {
   const clearFilters = () => {
     setQ("");
     startTransition(() => {
-      setCat("All");
       navigate({
         from: Route.fullPath,
-        search: () => ({ q: undefined, tag: undefined }),
+        search: () => ({ q: undefined, tag: undefined, cat: undefined }),
         replace: true,
       });
     });
@@ -240,7 +254,7 @@ function LogsPage() {
               <div className="flex items-center justify-center w-10 h-10 rounded-lg bg-cyan-500/10 border border-cyan-500/30">
                 <FileTerminal className="w-5 h-5 text-cyan-400" />
               </div>
-              <h1 className="text-4xl md:text-5xl font-extrabold tracking-tight bg-gradient-to-r from-foreground via-foreground to-cyan-400 bg-clip-text text-transparent">
+              <h1 className="text-4xl md:text-5xl font-extrabold tracking-tight bg-gradient-to-r from-foreground via-foreground to-cyan-600 dark:to-cyan-400 bg-clip-text text-transparent pb-1">
                 Logs
               </h1>
             </div>
@@ -251,14 +265,19 @@ function LogsPage() {
 
           {/* Unified Filter Bar */}
           <div className="flex flex-col gap-4 rounded-xl bg-card/50 border border-border/50 p-4">
-            <div className="flex flex-col md:flex-row md:items-center justify-between gap-3">
+            <div className="flex flex-col xl:flex-row xl:items-center justify-between gap-3">
               {/* Category Pill Tabs */}
-              <div className="flex items-center gap-1 bg-muted/40 rounded-full p-1 border border-border/60">
+              <div
+                role="group"
+                aria-label="Filter by category"
+                className="flex flex-wrap items-center gap-1 bg-muted/40 rounded-2xl p-1 border border-border/60"
+              >
                 {categories.map((c) => {
                   const isActive = cat === c;
                   return (
                     <button
                       key={c}
+                      aria-pressed={isActive}
                       onClick={() => {
                         startTransition(() => {
                           setCat(c);
@@ -278,17 +297,19 @@ function LogsPage() {
 
               {/* Search Input */}
               <div className="flex items-center gap-2">
-                <div className="relative md:w-64">
+                <div className="relative flex-1 xl:w-64 xl:flex-none">
                   <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground pointer-events-none" />
                   <input
                     type="text"
                     value={q}
                     onChange={(e) => handleSearchChange(e.target.value)}
                     placeholder="Search logs..."
+                    aria-label="Search logs"
                     className="w-full bg-muted/60 border border-border/60 text-foreground placeholder:text-muted-foreground rounded-full pl-10 pr-9 py-1.5 text-sm focus:outline-none focus:border-cyan-400 focus:shadow-[0_0_12px_rgba(34,211,238,0.15)] transition-all"
                   />
                   {q && (
                     <button
+                      aria-label="Clear search"
                       onClick={() => handleSearchChange("")}
                       className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground cursor-pointer"
                     >

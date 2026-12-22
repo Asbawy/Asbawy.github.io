@@ -11,8 +11,8 @@ tags:
   - "Bug Bounty"
 severity: "Low"
 excerpt: "A direct, no-fluff guide to auditing PHP codebases. Learn to spot critical vulnerabilities, map attack surfaces, and weaponize findings with functional exploits."
-readTime: "20 min"
 url: "https://asbawy.com/logs/php-code-review"
+description: "Learn to audit PHP source code: map the attack surface, spot injection, file inclusion and unsafe deserialization, then prove each finding with an exploit."
 ---
 
 import { AlertTriangle, ShieldAlert, Terminal, Zap } from "lucide-react";
@@ -115,11 +115,11 @@ graph LR
     <ShieldAlert size={18} />
     Critical Warning
   </div>
-  <p className="m-0 text-sm text-foreground/80">
+  <div className="text-sm">
     Sanitizers fail <strong>all the time</strong>. Developers often use flawed regex, create
     blacklists that miss edge cases, or assume stripping HTML tags stops all attacks.{" "}
     <strong>Never trust sanitization alone.</strong>
-  </p>
+  </div>
 </div>
 
 ---

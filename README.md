@@ -4,10 +4,10 @@
 
 **Offensive Security Research • Exploit Development • Active Directory • CTF Writeups • Red Team Cheatsheets**
 
-[![TanStack Start](https://img.shields.io/badge/TanStack%20Start-SSR%20%2B%20CSR-059669?style=for-the-badge&logo=react&logoColor=white)](https://tanstack.com/start)
+[![TanStack Start](https://img.shields.io/badge/TanStack%20Start-Static%20site-059669?style=for-the-badge&logo=react&logoColor=white)](https://tanstack.com/start)
 [![React 19](https://img.shields.io/badge/React-19.0-61DAFB?style=for-the-badge&logo=react&logoColor=black)](https://react.dev)
 [![Vite](https://img.shields.io/badge/Vite-7.0-646CFF?style=for-the-badge&logo=vite&logoColor=white)](https://vitejs.dev)
-[![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-3.4-38BDF8?style=for-the-badge&logo=tailwind-css&logoColor=white)](https://tailwindcss.com)
+[![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-4-38BDF8?style=for-the-badge&logo=tailwind-css&logoColor=white)](https://tailwindcss.com)
 
 ---
 
@@ -74,7 +74,7 @@ In-depth technical deep-dives into vulnerability research, exploit development, 
 
 | Post / Article Title                                                                                          | Category    | Description                                                                                                                                                              |
 | :------------------------------------------------------------------------------------------------------------ | :---------- | :----------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **[The Twenty-Minute Billionaire: Inside the $6.36 Billion Binance Heist](/logs/october-2026-binance-heist)** | `Web`       | Threat intelligence reconstruction of the Oct 29, 2026 Binance breach: DevOps container pivot, 50-nonce EIP-7702 hijack, TraderTraitor attribution, and $3B freeze race. |
+| **[The Twenty-Minute Billionaire: Inside the $6.36 Billion Binance Heist](/logs/october-2026-binance-heist)** | `Threat Intel` | Threat intelligence reconstruction of the Oct 29, 2026 Binance breach: signing-service abuse, 50-nonce EIP-7702 hijack, TraderTraitor attribution, and the freeze race. |
 | **[NGINX Rift (CVE-2026-42945): The 18-Year-Old RCE Hiding in Plain Sight](/logs/cve-2026-42945-nginx-rift)** | `Web`       | Critical heap buffer overflow in `ngx_http_rewrite_module` (CVSS 9.2) - unauthenticated RCE via a single crafted request.                                                  |
 | **[CertiGhost (CVE-2026-54121): AD CS Low-Priv to DC Impersonation](/logs/certighost-cve-2026-54121)**        | `Windows`   | AD CS chase fallback flaw enabling low-privileged Domain Users to forge Domain Controller certificates and escalate to DCSync.                                           |
 | **[BadSuccessor: dMSA Privilege Escalation in Windows Server 2025](/logs/badsuccessor)**                      | `Windows`   | Technical breakdown of dMSA migration mechanics in Windows Server 2025 and vectors for full domain compromise.                                                           |
@@ -152,7 +152,7 @@ Standalone, fully automated exploit and solver scripts for lab machines and chal
 
 High-signal, actionable references structured for rapid deployment during engagements.
 
-- **[Active Directory Comprehensive Cheatsheet](/cheatsheet/Active%20Directory/Active_Directory_Cheatsheet)**
+- **[Active Directory Comprehensive Cheatsheet](/cheatsheet/active-directory)**
   - Full attack lifecycle: External/internal recon, password spraying, network poisoning, BloodHound/Pharaohound mapping, Kerberoasting, AS-REP Roasting, NTLM Relaying, AD CS (Certified Pre-Owned), DCSync, GPO exploitation, and domain persistence.
 - **[Linux Privilege Escalation - Enumeration](/cheatsheet/linux/privesc-enumeration)**
   - Copy-paste-ready enumeration commands covering SUID/SGID binaries, cron jobs, writable system paths, kernel exploits, capabilities, and NFS root squashing.
@@ -162,6 +162,8 @@ High-signal, actionable references structured for rapid deployment during engage
   - Upgrading basic reverse shells to fully interactive TTYs using Penelope, `python/pty`, `socat`, `stty raw -echo`, and SSH tunneling.
 - **[MSFvenom Payload Cheat Sheet](/cheatsheet/Tools/MSFvenom)**
   - Payload generation across Windows, Linux, macOS, Web, and Mobile - staged vs. stageless selection, encoding, encryption, bad-character handling, template injection, and handlers.
+- **[NetExec Cheat Sheet](/cheatsheet/Tools/NetExec)**
+  - Commands for SMB, LDAP, WinRM, MSSQL, RDP and SSH: safe password spraying, credential dumping, BloodHound collection, and what defenders see.
 - **[File Transfer Techniques](/cheatsheet/Tools/file-transfer-techniques)**
   - Living-off-the-land techniques for moving tools and exfiltrating loot across Linux & Windows using HTTP/S, SMB, FTP, SCP, Netcat, PowerShell, `certutil`, and `bitsadmin`.
 
@@ -193,12 +195,10 @@ cd Asbawy.github.io
 
 ### 2. Install Dependencies
 
-We recommend using [Bun](https://bun.sh/) for ultra-fast dependency installation and script execution:
+This project uses [Bun](https://bun.sh/). The exact package versions are in `bun.lock`.
 
 ```bash
 bun install
-# or with npm / pnpm
-npm install
 ```
 
 ### 3. Run Development Server
@@ -209,11 +209,25 @@ bun run dev
 
 Open your browser and navigate to `http://localhost:3000`. Hot Module Replacement (HMR) is enabled for instant feedback.
 
-### 4. Build for Production
-
-To test the production build and pre-render static HTML routes:
+### 4. Build and Check
 
 ```bash
-bun run build
-bun run serve
+bun run build     # sitemap, RSS feed, share images, then every page as HTML
+bun run check     # looks for dead links, missing images, bad page heads and real flags
+bun run preview   # opens the finished site on your computer
 ```
+
+GitHub runs the same checks before each deploy. If one fails, the live site stays as it is.
+
+### 5. Add an Article
+
+1. Create an `.mdx` file in `src/data/posts`, `src/data/writeups` or `src/data/cheatsheets`.
+2. Fill in the top block. Copy it from another article in the same folder. `description` needs 120 to 155 characters. Set `updated` when you change an old article. Reading time is counted for you.
+3. Save images as `.webp` in `public/images/<article-name>/`, at most 200 KB each.
+4. For lab writeups, check that the lab is retired and use `<SpoilerFlag label="User flag" />` instead of the real flag.
+
+---
+
+## License
+
+The code and scripts are free to use under the [MIT License](./LICENSE). The articles and images are © Mohammed Elkasabi. You may quote them with a link to the source.

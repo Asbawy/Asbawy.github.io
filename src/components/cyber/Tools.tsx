@@ -44,7 +44,7 @@ export function JwtDecoder() {
 
   return (
     <Panel title="jwt decoder / token analyzer">
-      <label className="block font-mono text-[10px] uppercase tracking-[0.18em] text-muted-foreground mb-2">
+      <label className="block font-mono text-[12px] uppercase tracking-[0.18em] text-muted-foreground mb-2">
         input // paste token
       </label>
       <textarea
@@ -62,7 +62,7 @@ export function JwtDecoder() {
 
       {alg && (
         <div
-          className={`mt-4 rounded-md border px-3 py-2 font-mono text-[11px] ${
+          className={`mt-4 rounded-md border px-3 py-2 font-mono text-[12px] ${
             alg === "none"
               ? "border-destructive/50 bg-destructive/10 text-destructive"
               : "border-accent-primary/40 bg-accent-primary/5 text-accent-primary"
@@ -94,11 +94,11 @@ function Slot({
         : "text-muted-foreground";
   return (
     <div className="rounded-md border border-panel-border bg-background/60">
-      <div className="border-b border-panel-border px-3 py-1.5 text-[10px] uppercase tracking-[0.18em] text-muted-foreground">
+      <div className="border-b border-panel-border px-3 py-1.5 text-[12px] uppercase tracking-[0.18em] text-muted-foreground">
         {label}
       </div>
       <pre
-        className={`max-h-48 overflow-auto p-3 text-[11px] break-all whitespace-pre-wrap ${color}`}
+        className={`max-h-48 overflow-auto p-3 text-[12px] break-all whitespace-pre-wrap ${color}`}
       >
         {content ?? "// invalid"}
       </pre>
@@ -166,7 +166,7 @@ export function PayloadEncoder() {
 
   return (
     <Panel title="payload encoder/decoder">
-      <label className="block font-mono text-[10px] uppercase tracking-[0.18em] text-muted-foreground mb-2">
+      <label className="block font-mono text-[12px] uppercase tracking-[0.18em] text-muted-foreground mb-2">
         input // text or payload
       </label>
       <textarea
@@ -184,7 +184,7 @@ export function PayloadEncoder() {
       </div>
 
       {decoded.length > 0 && (
-        <div className="mt-4 rounded-md border border-accent-primary/30 bg-accent-primary/5 p-3 font-mono text-[11px]">
+        <div className="mt-4 rounded-md border border-accent-primary/30 bg-accent-primary/5 p-3 font-mono text-[12px]">
           <div className="text-accent-primary mb-1">// auto-detected decodings</div>
           {decoded.map((d) => (
             <div key={d.label} className="text-foreground/80 break-all">

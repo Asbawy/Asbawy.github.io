@@ -17,11 +17,11 @@ tags:
   - "Linux"
   - "Python"
 excerpt: "A comprehensive writeup for the Medium TryHackMe machine Temple, detailing recursive directory discovery to uncover a hidden registration endpoint, character-filtered Jinja2 SSTI bypassed via hex-escaped attributes and cycler globals to land RCE as bill, and escalating to root by weaponizing an auto-reloading, world-writable Logstash pipeline."
-readTime: "18 min"
 retired: true
 rating: 4.8
 hasAutoScript: true
 url: "https://asbawy.com/writeups/thm-temple"
+description: "TryHackMe Temple, step by step: find a hidden sign-up page, get past a Jinja2 template filter to run code, then use a writable Logstash pipeline for root."
 ---
 
 import { Callout } from "@/components/Callout";
@@ -448,7 +448,7 @@ drwxrwxr-x 3 bill bill 4096 Jul 27  2021 webapp
 asbawy@kali:~$ python3 temple_rce.py "cat /home/bill/flag1.txt"
 ```
 
-<SpoilerFlag label="User Flag (flag1.txt)" flag="7362bee1e78243f4811f26565137d5e20cbd9af0" />
+<SpoilerFlag label="User Flag (flag1.txt)" />
 
 ---
 
@@ -614,7 +614,7 @@ Reading `flag2.txt`:
 root@temple:/root# cat flag2.txt
 ```
 
-<SpoilerFlag label="Root Flag (flag2.txt)" flag="f620630155081293669dbb7949f975fa9386f1cd" />
+<SpoilerFlag label="Root Flag (flag2.txt)" />
 
 Checking `/root/script.sh` confirms how Logstash was initiated:
 
@@ -633,8 +633,8 @@ To demonstrate how the entire attack chain can be automated end-to-end - from di
 <TerminalReplay
   title="temple_autosolve.py"
   flags={[
-    { label: "User Flag", flag: "7362bee1e78243f4811f26565137d5e20cbd9af0" },
-    { label: "Root Flag", flag: "f620630155081293669dbb7949f975fa9386f1cd" }
+    { label: "User Flag", flag: "[hidden]" },
+    { label: "Root Flag", flag: "[hidden]" }
   ]}
   flagSummary={[
     "Filtered Jinja2 SSTI bypassed using \\x5f dunder escaping and cycler.__init__.__globals__['os'].popen().",
@@ -668,7 +668,7 @@ To demonstrate how the entire attack chain can be automated end-to-end - from di
         { text: "[*] Dispatching sanitized payload to spawn 'id'...", color: "blue" },
         { text: "[✓] Executed successfully: uid=1000(bill) gid=1000(bill)", color: "green" },
         { text: "[*] Reading /home/bill/flag1.txt...", color: "blue" },
-        { text: "[✓] User Flag Captured: 7362bee1e78243f4811f26565137d5e20cbd9af0", color: "white" }
+        { text: "[✓] User Flag Captured: [hidden]", color: "white" }
       ],
       delayAfter: 700,
     },
@@ -690,7 +690,7 @@ To demonstrate how the entire attack chain can be automated end-to-end - from di
         { text: "[✓] Incoming connection received on 10.14.93.55:4444 from 10.114.137.179!", color: "green" },
         { text: "[✓] Privilege level: uid=0(root) gid=0(root)", color: "green" },
         { text: "[*] Extracting /root/flag2.txt...", color: "blue" },
-        { text: "[✓] Root Flag Captured: f620630155081293669dbb7949f975fa9386f1cd", color: "white" }
+        { text: "[✓] Root Flag Captured: [hidden]", color: "white" }
       ],
       delayAfter: 500,
     }

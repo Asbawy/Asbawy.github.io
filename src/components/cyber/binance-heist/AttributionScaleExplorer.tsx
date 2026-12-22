@@ -5,10 +5,10 @@ import { HISTORICAL_HEISTS } from "./data";
 const CLUES = [
   {
     id: "staging",
-    title: "1. Tornado Cash & 36h Rehearsal",
+    title: "1. Tornado Cash & Same-Day Test",
     badge: "Pre-Attack Hygiene",
     detail:
-      "Funding caller 0x7C86...5CA0 through Tornado Cash and dry-running unverified sweeper code 36 hours ahead matched prior 2025-2026 North Korean contract deployments tracked by TRM Labs.",
+      "Funding caller 0x7C86...5CA0 through Tornado Cash about 36 hours ahead, then deploying the sweeper contract on the day of the attack, matched prior 2025-2026 North Korean contract deployments tracked by TRM Labs.",
   },
   {
     id: "automation",
@@ -40,7 +40,7 @@ export function AttributionScaleExplorer() {
           <div className="text-xs font-bold uppercase tracking-widest text-foreground">
             TraderTraitor Attribution & Historical Scale
           </div>
-          <div className="text-[11px] text-muted-foreground font-sans">
+          <div className="text-[12px] text-muted-foreground font-sans">
             Inspect the forensic clues or compare October 2026 against history's biggest crypto
             thefts
           </div>
@@ -49,7 +49,7 @@ export function AttributionScaleExplorer() {
         <div
           role="group"
           aria-label="Attribution view selector"
-          className="inline-flex rounded-lg border border-border bg-background/70 p-0.5 font-mono text-[11px]"
+          className="inline-flex rounded-lg border border-border bg-background/70 p-0.5 font-mono text-[12px]"
         >
           <button
             type="button"
@@ -97,7 +97,7 @@ export function AttributionScaleExplorer() {
                       : "border-border/60 bg-background/40 text-foreground/80 hover:bg-muted/40"
                   }`}
                 >
-                  <div className="text-[10px] uppercase text-muted-foreground">{c.badge}</div>
+                  <div className="text-[12px] uppercase text-muted-foreground">{c.badge}</div>
                   <div className="mt-1 text-xs font-bold">{c.title}</div>
                 </button>
               );
@@ -105,7 +105,7 @@ export function AttributionScaleExplorer() {
           </div>
 
           <div className="rounded-lg border border-cyan-500/25 bg-cyan-500/[0.05] p-4 flex items-start gap-2.5">
-            <CheckCircle2 className="h-4 w-4 text-cyan-600 dark:text-cyan-400 shrink-0 mt-0.5" />
+            <CheckCircle2 className="h-4 w-4 text-cyan-700 dark:text-cyan-400 shrink-0 mt-0.5" />
             <p className="text-sm font-sans text-foreground/90 leading-relaxed m-0">
               {CLUES[activeClue].detail}
             </p>
@@ -133,11 +133,11 @@ export function AttributionScaleExplorer() {
                     <span className="text-muted-foreground">({item.date})</span>
                   </div>
                   <div className="flex items-center gap-2">
-                    <span className="text-[10px] text-muted-foreground">{item.actor}</span>
+                    <span className="text-[12px] text-muted-foreground">{item.actor}</span>
                     <span
                       className={
                         isTop
-                          ? "text-red-600 dark:text-red-400 font-extrabold"
+                          ? "text-red-700 dark:text-red-400 font-extrabold"
                           : "text-amber-700 dark:text-amber-300 font-bold"
                       }
                     >

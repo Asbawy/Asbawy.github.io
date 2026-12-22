@@ -1,10 +1,11 @@
 import { memo, startTransition } from "react";
+import type { useNavigate } from "@tanstack/react-router";
 import { SideNav, TopBar } from "./SideNav";
 import { CommandPalette } from "./CommandPalette";
 import { postsMeta } from "@/data/posts";
 import { cheatsheetFiles } from "@/data/cheatsheets";
 
-export function handleTagClick(tag: string, navigate: any) {
+export function handleTagClick(tag: string, navigate: ReturnType<typeof useNavigate>) {
   const normalizedTag = tag.toLowerCase().trim();
   const hasPosts = postsMeta.some((p) =>
     p.tags.some((t) => t.toLowerCase().trim() === normalizedTag),
@@ -30,8 +31,8 @@ export function CyberLayout({ children }: { children: React.ReactNode }) {
       <SideNav />
       <div className="flex-1 min-w-0 flex flex-col">
         <TopBar />
-        <main className="flex-1">{children}</main>
-        <footer className="border-t border-glass-border px-6 py-4 font-mono text-[11px] text-muted-foreground">
+        <main className="min-w-0 flex-1">{children}</main>
+        <footer className="border-t border-glass-border px-6 py-4 font-mono text-[12px] text-muted-foreground">
           <span>© 2026 Asbawy</span>
         </footer>
       </div>
@@ -54,9 +55,9 @@ export const Panel = memo(function Panel({
   return (
     <section className={`rounded-lg glass-panel overflow-hidden ${className}`}>
       {title && (
-        <header className="flex items-center justify-between border-b border-glass-border bg-foreground/[0.02] px-4 py-2 font-mono text-[11px] uppercase tracking-[0.18em] text-muted-foreground">
+        <header className="flex items-center justify-between border-b border-glass-border bg-foreground/[0.02] px-4 py-2 font-mono text-[12px] uppercase tracking-[0.18em] text-muted-foreground">
           <span className="flex items-center gap-2">
-            <span className="text-foreground/30">-</span>
+            <span className="text-muted-foreground">-</span>
             {title}
           </span>
           {right}
@@ -169,7 +170,8 @@ export const Tag = memo(function Tag({
   const tagColor = getTagColor(tagText);
 
   const style = {
-    color: tagColor,
+    // Mixed with the text colour, so it stays readable on both themes.
+    color: `color-mix(in oklab, ${tagColor} 50%, var(--text-primary))`,
     backgroundColor: `color-mix(in oklab, ${tagColor} calc(var(--tag-bg-opacity) * 100%), transparent)`,
     borderColor: `color-mix(in oklab, ${tagColor} calc(var(--tag-border-opacity) * 100%), transparent)`,
     borderWidth: "1px",

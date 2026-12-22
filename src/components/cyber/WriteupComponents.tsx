@@ -64,62 +64,15 @@ export function PlatformIcon({
 
 /* ── Spoiler Flag Component ──────────────────────────── */
 
-export function SpoilerFlag({ flag, label = "Flag" }: { flag: string; label?: string }) {
-  const [revealed, setRevealed] = useState(false);
-  const [copied, setCopied] = useState(false);
-
-  const handleCopy = (e: React.MouseEvent) => {
-    e.stopPropagation();
-    navigator.clipboard.writeText(flag);
-    setCopied(true);
-    setTimeout(() => setCopied(false), 2000);
-  };
-
+/** Marks the point where the reader should have the flag. The value itself is never published. */
+export function SpoilerFlag({ label = "Flag" }: { label?: string }) {
   return (
-    <div className="my-3 rounded-lg border border-border bg-card/80 p-3 font-sans backdrop-blur-sm shadow-sm">
-      <div className="flex items-center justify-between gap-3 text-xs mb-1.5">
-        <div className="flex items-center gap-2 text-muted-foreground">
-          <Key className="h-3.5 w-3.5 text-accent-primary" />
-          <span className="font-semibold uppercase tracking-wider text-[11px] text-foreground">
-            {label}
-          </span>
-        </div>
-        <div className="flex items-center gap-1.5">
-          <button
-            onClick={() => setRevealed(!revealed)}
-            className="flex items-center gap-1 rounded border border-border bg-muted/60 px-2 py-0.5 text-[10px] text-muted-foreground hover:text-foreground hover:bg-muted transition-colors cursor-pointer"
-            title={revealed ? "Hide flag" : "Reveal flag"}
-          >
-            {revealed ? <EyeOff className="h-3 w-3" /> : <Eye className="h-3 w-3" />}
-            <span>{revealed ? "Hide" : "Reveal"}</span>
-          </button>
-          <button
-            onClick={handleCopy}
-            className="flex items-center gap-1 rounded border border-border bg-muted/60 px-2 py-0.5 text-[10px] text-muted-foreground hover:text-foreground hover:bg-muted transition-colors cursor-pointer"
-            title="Copy flag"
-          >
-            {copied ? <Check className="h-3 w-3 text-green-500" /> : <Copy className="h-3 w-3" />}
-            <span>{copied ? "Copied!" : "Copy"}</span>
-          </button>
-        </div>
-      </div>
-      <div
-        onClick={() => !revealed && setRevealed(true)}
-        className={`relative select-none rounded bg-muted/80 px-2.5 py-1.5 text-xs font-sans transition-all duration-300 ${
-          revealed
-            ? "text-accent-primary font-bold select-text"
-            : "cursor-pointer blur-sm hover:blur-[2px] text-muted-foreground"
-        }`}
-      >
-        <span className={revealed ? "" : "opacity-30"}>
-          {revealed ? flag : flag.replace(/./g, "•")}
-        </span>
-        {!revealed && (
-          <span className="absolute inset-0 flex items-center justify-center font-sans text-[10px] text-foreground/80 tracking-wider uppercase bg-background/60 backdrop-blur-[2px] rounded">
-            [ Click to reveal flag ]
-          </span>
-        )}
-      </div>
+    <div className="my-6 flex max-w-[75ch] items-center gap-3 rounded-lg border border-accent-primary/30 bg-accent-primary/[0.06] px-4 py-3 font-sans">
+      <Key className="h-4 w-4 shrink-0 text-accent-primary" />
+      <p className="text-sm leading-snug text-muted-foreground">
+        <span className="font-semibold text-foreground">{label}</span> found. The value is hidden on
+        purpose: run the steps and get your own.
+      </p>
     </div>
   );
 }
@@ -218,7 +171,7 @@ export function KillChain({ steps }: { steps: KillChainStep[] }) {
           </span>
         </div>
         <div className="flex items-center gap-3">
-          <span className="text-[9px] text-muted-foreground uppercase tracking-widest font-medium">
+          <span className="text-[12px] text-muted-foreground uppercase tracking-widest font-medium">
             {steps.length} Phases
           </span>
           {/* Decorative scanline dots */}
@@ -256,16 +209,16 @@ export function KillChain({ steps }: { steps: KillChainStep[] }) {
                 {/* Card header */}
                 <div className="flex flex-wrap items-center justify-between gap-2 px-4 py-3 border-b border-border/40 bg-muted/20">
                   <div className="flex items-center gap-2.5 min-w-0">
-                    <span className="text-[10px] font-sans text-muted-foreground/50 shrink-0">
+                    <span className="text-[12px] font-sans text-muted-foreground shrink-0">
                       {String(idx + 1).padStart(2, "0")}
                     </span>
-                    <ChevronRight className="h-3.5 w-3.5 text-muted-foreground/30 shrink-0" />
+                    <ChevronRight className="h-3.5 w-3.5 text-muted-foreground shrink-0" />
                     <span className="text-sm font-semibold text-foreground truncate">
                       {s.title}
                     </span>
                   </div>
                   <span
-                    className={`shrink-0 inline-flex items-center rounded border px-2 py-1 text-[10px] font-bold uppercase tracking-widest ${cfg.badge}`}
+                    className={`shrink-0 inline-flex items-center rounded border px-2 py-1 text-[12px] font-bold uppercase tracking-widest ${cfg.badge}`}
                   >
                     {s.phase}
                   </span>
@@ -283,7 +236,7 @@ export function KillChain({ steps }: { steps: KillChainStep[] }) {
                       {s.technique && (
                         <span className="flex items-center gap-1.5">
                           <ArrowRight className="h-3 w-3 opacity-40" />
-                          <span className="opacity-50 uppercase tracking-wider text-[10px] font-bold">
+                          <span className="uppercase tracking-wider text-[12px] font-bold">
                             Tech:
                           </span>
                           <span className={`font-semibold ${cfg.textColor}`}>{s.technique}</span>
@@ -292,13 +245,13 @@ export function KillChain({ steps }: { steps: KillChainStep[] }) {
                       {s.tools && s.tools.length > 0 && (
                         <div className="flex items-center gap-1.5 flex-wrap">
                           <Terminal className="h-3 w-3 opacity-40" />
-                          <span className="opacity-50 uppercase tracking-wider text-[10px] font-bold">
+                          <span className="uppercase tracking-wider text-[12px] font-bold">
                             Tools:
                           </span>
                           {s.tools.map((t) => (
                             <span
                               key={t}
-                              className="rounded border border-border/50 bg-muted/50 px-2 py-0.5 text-[10px] font-medium text-foreground/80"
+                              className="rounded border border-border/50 bg-muted/50 px-2 py-0.5 text-[12px] font-medium text-foreground/80"
                             >
                               {t}
                             </span>
@@ -340,7 +293,7 @@ export function SkillMatrix({ skills }: { skills: SkillItem[] }) {
             <div key={i} className="space-y-1">
               <div className="flex items-center justify-between text-xs">
                 <span className="text-foreground/90 font-medium">{s.name}</span>
-                <span className="text-muted-foreground text-[11px]">{s.level}/10</span>
+                <span className="text-muted-foreground text-[12px]">{s.level}/10</span>
               </div>
               <div className="h-1.5 w-full rounded-full bg-muted overflow-hidden">
                 <div
@@ -391,7 +344,7 @@ export function AutoScriptBadge({ size = "sm" }: { size?: "sm" | "md" }) {
         font-mono font-bold uppercase tracking-wider cursor-default select-none shrink-0
         shadow-[0_0_14px_rgba(34,211,238,0.25)] hover:shadow-[0_0_20px_rgba(34,211,238,0.4)]
         transition-all duration-300 group/autosolve
-        ${isMd ? "px-3 py-1 text-[11px]" : "px-2.5 py-0.5 text-[10px]"}
+        ${isMd ? "px-3 py-1 text-[12px]" : "px-2.5 py-0.5 text-[12px]"}
       `}
       title="This writeup includes a standalone automated exploit / solver script"
     >
@@ -418,5 +371,3 @@ export function AutoScriptBadge({ size = "sm" }: { size?: "sm" | "md" }) {
     </span>
   );
 }
-
-

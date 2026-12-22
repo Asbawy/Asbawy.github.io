@@ -18,10 +18,11 @@ tags:
   - "7z"
   - "Reverse Engineering"
 excerpt: "An Insane Linux box that chains an Uptime Kuma status page leak of internal subdomains into a WikiJS article exposing an n8n workflow's HMAC secret and injectable SQL, an error-based SQLi dump of a command log revealing a restic backup repository, a password-cracked 7z archive yielding a container SSH key, a sudo-restic abuse to steal the host user's SSH key, and a time-seeded password generator reverse-engineered down to the exact millisecond to become root."
-readTime: "22 min"
 rating: 4.9
 hasAutoScript: false
 url: "https://asbawy.com/writeups/htb-whiterabbit"
+description: "Hack The Box WhiteRabbit, step by step: a leaked n8n secret allows SQL injection, restic backups leak SSH keys, and a time-based password gives root."
+retired: true
 ---
 
 import { Callout } from "@/components/Callout";
@@ -245,7 +246,7 @@ morpheus@whiterabbit:~$ id
 uid=1000(morpheus) gid=1000(morpheus) groups=1000(morpheus)
 ```
 
-<SpoilerFlag flag="1c5f391d0284766b283484655b312fd3" label="user.txt" />
+<SpoilerFlag label="user.txt" />
 
 ## Privilege Escalation - a password generator that tells time
 
@@ -346,7 +347,7 @@ neo@whiterabbit:~$ sudo -S id
 uid=0(root) gid=0(root) groups=0(root)
 ```
 
-<SpoilerFlag flag="32825b1cf272912dd76a98812ae549fe" label="root.txt" />
+<SpoilerFlag label="root.txt" />
 
 ## Verification & Proof of Work
 

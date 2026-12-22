@@ -12,9 +12,9 @@ tags:
   - "OTP-Bypass"
   - "RCE"
 excerpt: "Chaining a leaked email in an open log, a 4-digit recovery-code brute force, and an HS256 JWT forgery to reach command execution on a custom port-1337 web app."
-readTime: "12 min"
 rating: 3.5
 url: "https://asbawy.com/writeups/thm-hammer"
+description: "TryHackMe Hammer, step by step: an email in an open log, a brute-forced 4-digit reset code and a forged JWT lead to running commands on the server."
 ---
 
 import { Callout } from "@/components/Callout";
@@ -116,7 +116,7 @@ The `hmr_logs/` directory has auto-indexing enabled, and the `error.logs` file i
 [authz_core:error] ... user tester@hammer.thm: authentication failure for "/restricted-area"
 ```
 
-![Error logs leaking the username](https://i.imgur.com/drUZC32.png)
+![Error logs leaking the username](/images/thm-hammer/drUZC32.webp)
 
 We now have a **valid username**: `tester@hammer.thm`. The next step is to abuse the password reset functionality.
 
@@ -131,7 +131,7 @@ Accessing `reset_password.php` with the leaked email returns a secondary form as
 1. **Per-session rate limit** - visible in the `Rate-Limit-Pending` response header.
 2. **Client-side timer** - the `s` value is merely a number that the browser counts down; the server trusts whatever value we send.
 
-![Password reset flow countdown](https://i.imgur.com/hKTTP3u.png)
+![Password reset flow countdown](/images/thm-hammer/hKTTP3u.webp)
 
 ### Bypassing Rate Limiting and Timers
 
@@ -171,7 +171,7 @@ for code in range(10000):
 
 The script successfully stops at **`1034`**. With the correct code accepted, we are redirected to the _Set New Password_ form.
 
-![Set New Password form](https://i.imgur.com/mihHwlf.png)
+![Set New Password form](/images/thm-hammer/mihHwlf.webp)
 
 ### Login & User Flag
 
@@ -184,9 +184,9 @@ curl -s -i -d "email=tester@hammer.thm" -d "password=H@mmerPwn3d!" \
 
 The dashboard greets us with **`Welcome, Thor!`** and presents the user flag:
 
-![Dashboard showing the user flag](https://i.imgur.com/JuR3aPL.png)
+![Dashboard showing the user flag](/images/thm-hammer/JuR3aPL.webp)
 
-<SpoilerFlag label="User Flag" flag="THM{AuthBypass3D}" />
+<SpoilerFlag label="User Flag" />
 
 ---
 
@@ -196,7 +196,7 @@ The dashboard greets us with **`Welcome, Thor!`** and presents the user flag:
 
 Decoding the `token` cookie from the dashboard reveals the following structure:
 
-![Decoded JWT in caido](https://i.imgur.com/EPJXftU.png)
+![Decoded JWT in caido](/images/thm-hammer/EPJXftU.webp)
 
 **Header:**
 
@@ -231,11 +231,11 @@ Two key observations:
 
 The dashboard provides a command execution interface. Attempting to run standard commands like `pwd` results in a "Command not allowed" error.
 
-![Command not allowed error](https://i.imgur.com/CVDPlA7.png)
+![Command not allowed error](/images/thm-hammer/CVDPlA7.webp)
 
 However, testing other basic commands reveals that `ls` executes successfully:
 
-![ls command output](https://i.imgur.com/Zj0JJAj.png)
+![ls command output](/images/thm-hammer/Zj0JJAj.webp)
 
 ```json
 {
@@ -262,7 +262,7 @@ With the secret in hand, we can forge a new token. We will update the payload to
 
 You can use a proxy like Caido or Burp Suite, online tools like [jwt.io](https://jwt.io/), or a custom Python script to generate the forged JWT.
 
-![Forging the JWT with the admin role](https://i.imgur.com/Ag4f5Qo.png)
+![Forging the JWT with the admin role](/images/thm-hammer/Ag4f5Qo.webp)
 
 ### Triggering RCE via `execute_command.php`
 
@@ -288,11 +288,11 @@ curl -s 'http://10.113.158.252:1337/execute_command.php' \
 **Manual Execution:** You can easily send the forged `Authorization: Bearer <ADMIN_JWT>` request to `execute_command.php` using a tool like Caido or Burp Suite Repeater. Include the JSON body `{"command":"cat /home/ubuntu/flag.txt"}` to retrieve the flag.
 </Callout>
 
-![Executing the command in Caido](https://i.imgur.com/ssEEGG7.png)
+![Executing the command in Caido](/images/thm-hammer/ssEEGG7.webp)
 
 **Root Flag:**
 
-<SpoilerFlag label="Root Flag" flag="THM{<root-flag-captured-manually-via-RCE>}" />
+<SpoilerFlag label="Root Flag" />
 
 ---
 

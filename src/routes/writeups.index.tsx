@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { memo, startTransition, useMemo, useState } from "react";
+import { memo, startTransition, useEffect, useMemo, useState } from "react";
 import {
   Swords,
   Flag,
@@ -14,18 +14,20 @@ import {
 } from "lucide-react";
 import { CyberLayout } from "@/components/cyber/Layout";
 import { writeupsMeta, getPlatformStats, type WriteupMeta } from "@/data/writeups";
+import { pageHead } from "@/lib/seo";
 import { AutoScriptBadge } from "@/components/cyber/WriteupComponents";
 
 export const Route = createFileRoute("/writeups/")({
-  head: () => ({
-    meta: [
-      { title: "Writeups - Asbawy" },
-      {
-        name: "description",
-        content: "CTF writeups, HackTheBox walkthroughs, TryHackMe challenges, and more by Asbawy.",
-      },
-    ],
+  validateSearch: (search: Record<string, unknown>): { platform?: string } => ({
+    platform: typeof search.platform === "string" ? search.platform : undefined,
   }),
+  head: () =>
+    pageHead({
+      title: "CTF Writeups - Asbawy",
+      description:
+        "Step-by-step Hack The Box and TryHackMe writeups by Asbawy: Active Directory, web attacks, reversing and cryptography, with the commands and the reasons.",
+      path: "/writeups",
+    }),
   component: WriteupsIndex,
 });
 
@@ -40,28 +42,28 @@ const platformConfig: Record<
   }
 > = {
   HackTheBox: {
-    color: "text-[#9FEF00]",
+    color: "text-lime-800 dark:text-[#9FEF00]",
     icon: Swords,
     border: "border-[#9FEF00]/30",
     bg: "bg-[#9FEF00]/10",
     glow: "shadow-[0_0_20px_rgba(159,239,0,0.12)]",
   },
   TryHackMe: {
-    color: "text-[#FF3E3E]",
+    color: "text-red-700 dark:text-[#FF6B6B]",
     icon: Flag,
     border: "border-[#FF3E3E]/30",
     bg: "bg-[#FF3E3E]/10",
     glow: "shadow-[0_0_20px_rgba(255,62,62,0.12)]",
   },
   VulnHub: {
-    color: "text-[#4FC3F7]",
+    color: "text-sky-700 dark:text-[#4FC3F7]",
     icon: Server,
     border: "border-[#4FC3F7]/30",
     bg: "bg-[#4FC3F7]/10",
     glow: "shadow-[0_0_20px_rgba(79,195,247,0.12)]",
   },
   CTF: {
-    color: "text-[#FFD43B]",
+    color: "text-yellow-700 dark:text-[#FFD43B]",
     icon: Flag,
     border: "border-[#FFD43B]/30",
     bg: "bg-[#FFD43B]/10",
@@ -79,13 +81,13 @@ const platformConfig: Record<
 function difficultyBg(d: string) {
   switch (d) {
     case "Very Easy":
-      return "bg-cyan-500/15 text-cyan-600 dark:text-cyan-300 border border-cyan-500/40 shadow-[0_0_10px_rgba(6,182,212,0.2)] font-semibold";
+      return "bg-cyan-500/15 text-cyan-700 dark:text-cyan-300 border border-cyan-500/40 shadow-[0_0_10px_rgba(6,182,212,0.2)] font-semibold";
     case "Easy":
-      return "bg-emerald-500/15 text-emerald-600 dark:text-emerald-300 border border-emerald-500/40 shadow-[0_0_10px_rgba(16,185,129,0.2)] font-semibold";
+      return "bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border border-emerald-500/40 shadow-[0_0_10px_rgba(16,185,129,0.2)] font-semibold";
     case "Medium":
-      return "bg-amber-500/15 text-amber-600 dark:text-amber-300 border border-amber-500/40 shadow-[0_0_10px_rgba(245,158,11,0.2)] font-semibold";
+      return "bg-amber-500/15 text-amber-700 dark:text-amber-300 border border-amber-500/40 shadow-[0_0_10px_rgba(245,158,11,0.2)] font-semibold";
     case "Hard":
-      return "bg-rose-500/15 text-rose-600 dark:text-rose-300 border border-rose-500/40 shadow-[0_0_10px_rgba(244,63,94,0.2)] font-semibold";
+      return "bg-rose-500/15 text-rose-700 dark:text-rose-300 border border-rose-500/40 shadow-[0_0_10px_rgba(244,63,94,0.2)] font-semibold";
     case "Insane":
       return "bg-purple-500/20 text-purple-600 dark:text-purple-300 border border-purple-500/50 shadow-[0_0_12px_rgba(168,85,247,0.35)] font-semibold";
     default:
@@ -128,17 +130,17 @@ const WriteupCard = memo(function WriteupCard({ w }: { w: WriteupMeta }) {
 
       <div className="relative z-10 p-6 space-y-4">
         {/* Top Row: Badges */}
-        <div className="flex items-center justify-between gap-2">
+        <div className="flex flex-wrap items-center justify-between gap-2">
           <div className="flex items-center gap-2 flex-wrap">
             <span
-              className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider ${cfg.bg} ${cfg.color} ${cfg.border} border`}
+              className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[12px] font-bold uppercase tracking-wider ${cfg.bg} ${cfg.color} ${cfg.border} border`}
             >
               <cfg.icon className="w-3 h-3" />
               {w.platform}
             </span>
 
             <span
-              className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] ${difficultyBg(w.difficulty)}`}
+              className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-[12px] ${difficultyBg(w.difficulty)}`}
             >
               {w.difficulty}
             </span>
@@ -178,7 +180,7 @@ const WriteupCard = memo(function WriteupCard({ w }: { w: WriteupMeta }) {
           {w.tags.slice(0, 3).map((t) => (
             <span
               key={t}
-              className="text-[10px] text-muted-foreground bg-muted/60 border border-border/60 px-2 py-0.5 rounded-md font-medium"
+              className="text-[12px] text-muted-foreground bg-muted/60 border border-border/60 px-2 py-0.5 rounded-md font-medium"
             >
               #{t}
             </span>
@@ -200,6 +202,10 @@ function WriteupsIndex() {
   const [categoryFilter, setCategoryFilter] = useState<string | null>(null);
   const [platformFilter, setPlatformFilter] = useState<string | null>(null);
   const [difficultyFilter, setDifficultyFilter] = useState<string | null>(null);
+  const { platform } = Route.useSearch();
+  useEffect(() => {
+    if (platform && platform in platformConfig) setPlatformFilter(platform);
+  }, [platform]);
   const [searchQuery, setSearchQuery] = useState("");
   const [deferredQuery, setDeferredQuery] = useState("");
 
@@ -270,7 +276,7 @@ function WriteupsIndex() {
               <div className="flex items-center justify-center w-10 h-10 rounded-lg bg-emerald-500/10 border border-emerald-500/30">
                 <Swords className="w-5 h-5 text-emerald-400" />
               </div>
-              <h1 className="text-4xl md:text-5xl font-extrabold tracking-tight bg-gradient-to-r from-foreground via-foreground to-emerald-400 bg-clip-text text-transparent">
+              <h1 className="text-4xl md:text-5xl font-extrabold tracking-tight bg-gradient-to-r from-foreground via-foreground to-emerald-400 bg-clip-text text-transparent pb-1">
                 Writeups
               </h1>
             </div>
@@ -297,7 +303,7 @@ function WriteupsIndex() {
               <div className="absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-emerald-500/80 to-emerald-500/20" />
               <div className="relative z-10">
                 <div className="text-3xl font-extrabold tabular-nums">{stats.total}</div>
-                <div className="text-[10px] text-muted-foreground uppercase tracking-widest font-semibold mt-1">
+                <div className="text-[12px] text-muted-foreground uppercase tracking-widest font-semibold mt-1">
                   All Writeups
                 </div>
               </div>
@@ -335,7 +341,7 @@ function WriteupsIndex() {
                   />
                   <div className="relative z-10">
                     <div className="text-3xl font-extrabold tabular-nums">{count}</div>
-                    <div className="text-[10px] text-muted-foreground uppercase tracking-widest font-semibold mt-1">
+                    <div className="text-[12px] text-muted-foreground uppercase tracking-widest font-semibold mt-1">
                       {platform}
                     </div>
                   </div>
@@ -350,7 +356,7 @@ function WriteupsIndex() {
           {/* Unified Filter Bar */}
           <div className="flex flex-col gap-4 rounded-xl bg-card/50 border border-border/50 p-4">
             {/* Top Row: Type Tabs + Search */}
-            <div className="flex flex-col md:flex-row md:items-center justify-between gap-3">
+            <div className="flex flex-col xl:flex-row xl:items-center justify-between gap-3">
               {/* Type Pill Tabs */}
               <div className="flex items-center gap-1 bg-muted/40 rounded-full p-1 border border-border/60">
                 <button
@@ -399,7 +405,7 @@ function WriteupsIndex() {
 
               {/* Search Input & Reset */}
               <div className="flex items-center gap-2">
-                <div className="relative md:w-64">
+                <div className="relative flex-1 xl:w-64">
                   <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground pointer-events-none" />
                   <input
                     type="text"
@@ -443,7 +449,7 @@ function WriteupsIndex() {
 
             {/* Bottom Row: Difficulty Pills */}
             <div className="flex flex-wrap items-center gap-2 border-t border-border/40 pt-3">
-              <span className="text-[10px] text-muted-foreground font-semibold uppercase tracking-widest mr-1">
+              <span className="text-[12px] text-muted-foreground font-semibold uppercase tracking-widest mr-1">
                 Difficulty
               </span>
               {["Very Easy", "Easy", "Medium", "Hard", "Insane"].map((d) => {
@@ -471,7 +477,7 @@ function WriteupsIndex() {
             {/* Category / Attack Vector Chips */}
             {availableCategories.length > 0 && (
               <div className="flex flex-wrap items-center gap-2 border-t border-border/40 pt-3">
-                <span className="text-[10px] text-muted-foreground font-semibold uppercase tracking-widest mr-1">
+                <span className="text-[12px] text-muted-foreground font-semibold uppercase tracking-widest mr-1">
                   Vector / Category
                 </span>
                 {availableCategories.map((c) => {
@@ -500,7 +506,7 @@ function WriteupsIndex() {
 
           {/* Cards Grid */}
           {filteredWriteups.length > 0 ? (
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+            <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-5">
               {filteredWriteups.map((w) => (
                 <WriteupCard key={w.slug} w={w} />
               ))}

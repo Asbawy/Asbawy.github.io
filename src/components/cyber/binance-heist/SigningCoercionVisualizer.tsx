@@ -23,7 +23,7 @@ export function SigningCoercionVisualizer() {
           <div className="text-xs font-bold uppercase tracking-widest text-foreground">
             How $6.36B Moved With Zero Stolen Private Keys
           </div>
-          <div className="text-[11px] text-muted-foreground font-sans">
+          <div className="text-[12px] text-muted-foreground font-sans">
             Switch between a normal day and October 29 to see what the attackers actually hijacked
           </div>
         </div>
@@ -31,7 +31,7 @@ export function SigningCoercionVisualizer() {
         <div
           role="group"
           aria-label="Pipeline mode toggle"
-          className="inline-flex rounded-lg border border-border bg-background/70 p-0.5 font-mono text-[11px]"
+          className="inline-flex rounded-lg border border-border bg-background/70 p-0.5 font-mono text-[12px]"
         >
           <button
             type="button"
@@ -39,7 +39,7 @@ export function SigningCoercionVisualizer() {
             onClick={() => setMode("normal")}
             className={`px-3 py-1.5 rounded-md font-bold transition-all cursor-pointer ${
               !isHijacked
-                ? "bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border border-emerald-500/35"
+                ? "bg-emerald-500/15 text-emerald-700 dark:text-emerald-400 border border-emerald-500/35"
                 : "text-muted-foreground hover:text-foreground border border-transparent"
             }`}
           >
@@ -51,7 +51,7 @@ export function SigningCoercionVisualizer() {
             onClick={() => setMode("hijacked")}
             className={`px-3 py-1.5 rounded-md font-bold transition-all cursor-pointer ${
               isHijacked
-                ? "bg-red-500/15 text-red-600 dark:text-red-400 border border-red-500/40"
+                ? "bg-red-500/15 text-red-700 dark:text-red-400 border border-red-500/40"
                 : "text-muted-foreground hover:text-foreground border border-transparent"
             }`}
           >
@@ -73,8 +73,8 @@ export function SigningCoercionVisualizer() {
             <div
               className={`flex items-center gap-1.5 font-bold ${
                 isHijacked
-                  ? "text-red-600 dark:text-red-400"
-                  : "text-emerald-600 dark:text-emerald-400"
+                  ? "text-red-700 dark:text-red-400"
+                  : "text-emerald-700 dark:text-emerald-400"
               }`}
             >
               {isHijacked ? (
@@ -82,11 +82,11 @@ export function SigningCoercionVisualizer() {
               ) : (
                 <UserCheck className="h-4 w-4 shrink-0" />
               )}
-              <span>{isHijacked ? "Infected DevOps Laptop" : "Real Customer Request"}</span>
+              <span>{isHijacked ? "Infected Engineer Computers" : "Real Customer Request"}</span>
             </div>
             <p className="mt-2 text-xs font-sans text-foreground/85 leading-relaxed m-0">
               {isHijacked
-                ? "Malware steals developer cloud tokens and pivots inside Binance's internal network."
+                ? "Malware on three engineers' computers gives the attackers a token for Binance's internal network."
                 : "A verified user passes 2FA and requests a routine $500 withdrawal."}
             </p>
           </div>
@@ -95,13 +95,13 @@ export function SigningCoercionVisualizer() {
             <ArrowRight
               className={`h-4 w-4 ${
                 isHijacked
-                  ? "text-red-600 dark:text-red-400 animate-pulse"
-                  : "text-emerald-600 dark:text-emerald-400"
+                  ? "text-red-700 dark:text-red-400 animate-pulse"
+                  : "text-emerald-700 dark:text-emerald-400"
               }`}
             />
           </div>
 
-          {/* Stage 2: Withdrawal Container */}
+          {/* Stage 2: the service that asks for signatures */}
           <div
             className={`rounded-lg border p-3.5 transition-all ${
               isHijacked ? "border-amber-500/50 bg-amber-500/10" : "border-border bg-background/60"
@@ -113,11 +113,11 @@ export function SigningCoercionVisualizer() {
               }`}
             >
               <Container className="h-4 w-4 shrink-0" />
-              <span>Withdrawal Container</span>
+              <span>{isHijacked ? "Attackers' Own Container" : "Withdrawal Service"}</span>
             </div>
             <p className="mt-2 text-xs font-sans text-foreground/85 leading-relaxed m-0">
               {isHijacked
-                ? "POISONED: Attackers inject their own wallet addresses and 50 EIP-7702 slips into the trusted queue."
+                ? "The attackers deploy their own container inside the network. It sends payouts to their wallets and 50 EIP-7702 slips to the signer."
                 : "Formats the unsigned payout slip and forwards it over an authenticated internal API."}
             </p>
           </div>
@@ -126,8 +126,8 @@ export function SigningCoercionVisualizer() {
             <ArrowRight
               className={`h-4 w-4 ${
                 isHijacked
-                  ? "text-amber-600 dark:text-amber-400 animate-pulse"
-                  : "text-emerald-600 dark:text-emerald-400"
+                  ? "text-amber-700 dark:text-amber-400 animate-pulse"
+                  : "text-emerald-700 dark:text-emerald-400"
               }`}
             />
           </div>
@@ -136,12 +136,12 @@ export function SigningCoercionVisualizer() {
           <div className="rounded-lg border border-cyan-500/35 bg-cyan-500/[0.06] p-3.5">
             <div className="flex items-center gap-1.5 font-bold text-cyan-700 dark:text-cyan-300">
               <Lock className="h-4 w-4 shrink-0" />
-              <span>Hardware Signer (HSM)</span>
+              <span>Signing Service</span>
             </div>
             <p className="mt-2 text-xs font-sans text-foreground/85 leading-relaxed m-0">
               {isHijacked
-                ? "Private keys never leave the box, yet the box trusts the container and stamps valid signatures!"
-                : "Private keys stay locked inside hardware while stamping a valid signature on the slip."}
+                ? "No key is known to have leaked. The service trusts the request and stamps valid signatures."
+                : "Private keys stay inside the signing service, which stamps a valid signature on the slip."}
             </p>
           </div>
         </div>
@@ -155,22 +155,22 @@ export function SigningCoercionVisualizer() {
           }`}
         >
           {isHijacked ? (
-            <AlertTriangle className="h-4 w-4 text-red-600 dark:text-red-400 shrink-0 mt-0.5" />
+            <AlertTriangle className="h-4 w-4 text-red-700 dark:text-red-400 shrink-0 mt-0.5" />
           ) : (
-            <ShieldCheck className="h-4 w-4 text-emerald-600 dark:text-emerald-400 shrink-0 mt-0.5" />
+            <ShieldCheck className="h-4 w-4 text-emerald-700 dark:text-emerald-400 shrink-0 mt-0.5" />
           )}
           <span>
             {isHijacked ? (
               <>
                 <strong>The Pneumatic-Tube Trick:</strong> Attackers never cracked the titanium
-                vault. They hijacked the clerk sending slips down the tube, so Binance's own signing
-                machine approved $6.36 billion in payouts across 10 blockchains.
+                vault. They got their own clerk to send slips down the tube, so Binance's own
+                signing machine approved $6.36 billion in payouts across 10 blockchains.
               </>
             ) : (
               <>
-                <strong>Why Hardware Signers Exist:</strong> Because exchanges pay out thousands of
-                customers every minute, the hardware signer trusts requests arriving from the
-                internal withdrawal container.
+                <strong>Why Signing Services Exist:</strong> Because exchanges pay out thousands of
+                customers every minute, the signing service trusts requests that arrive from inside
+                the network.
               </>
             )}
           </span>
