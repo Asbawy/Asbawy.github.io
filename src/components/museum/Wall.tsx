@@ -42,7 +42,7 @@ export function SceneWall({
     return (
       <div {...look} className={`wall wall-post ${wordsOn(paint)}`}>
         <div className="wall-front">
-          <div className="room pt-28 md:pt-24">{children}</div>
+          <div className="room pt-28 max-md:pb-[114vw] md:pt-24">{children}</div>
         </div>
         <div className="room py-7">{label}</div>
       </div>
@@ -50,7 +50,7 @@ export function SceneWall({
   }
   return (
     <div {...look} className={`wall wall-scene ${wordsOn(paint)}`}>
-      <div className="room relative pb-10 pt-28 md:pb-14">{children}</div>
+      <div className="room relative pb-[100vw] pt-28 sm:pb-10 md:pb-14">{children}</div>
     </div>
   );
 }
