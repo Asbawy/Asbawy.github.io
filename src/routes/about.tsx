@@ -89,7 +89,7 @@ function AboutPage() {
             . I studied electronics and communications engineering at Mansoura University.
           </p>
           <a href="mailto:contact@asbawy.com" className="pill pill-solid mt-8">
-            Hire me or ask a question
+            Contact me
           </a>
         </section>
 

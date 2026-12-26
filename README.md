@@ -225,7 +225,7 @@ Then open `http://localhost:5173`. The page updates by itself when you save a fi
 bun run lint      # code style and common mistakes
 bun run types     # TypeScript
 bun run build     # sitemap, RSS feed, share images, then every page as HTML
-bun run check     # dead links, missing pictures, crashed parts, bad page heads and real flags
+bun run check     # dead links, missing pictures, crashed parts and bad page heads
 bun run preview   # opens the finished site on your computer
 ```
 
@@ -264,7 +264,7 @@ GitHub runs the same checks before each deploy of the `main` branch. If one fail
    | `label`                 | Research only: the lines on the white wall label                                     |
 
 3. Save images as `.webp` in `public/images/<article-name>/`, at most 200 KB each.
-4. For a lab writeup, check that the lab is retired and use `<SpoilerFlag label="User flag" />` instead of the real flag.
+4. For a lab writeup, check that the lab is retired and put each flag in `<SpoilerFlag label="User flag" flag="..." />`. It stays closed until the reader opens it.
 5. Run `bun run build` and `bun run check`.
 
 Reading time, the sitemap, the RSS feed and the share image are made for you.

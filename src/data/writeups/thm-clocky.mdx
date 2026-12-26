@@ -142,7 +142,7 @@ Disallow: /*.zip$
 Disallow: /*.bak$
 ```
 
-<SpoilerFlag label="Flag 1" />
+<SpoilerFlag label="Flag 1" flag="THM{14b45bb9eefdb584b79063eca6a31b7a}" />
 
 <Callout type="warning">
   The `robots.txt` explicitly disallows indexing of `.sql`, `.zip`, and `.bak` files - a strong
@@ -178,7 +178,7 @@ Archive: index.zip
  extracting: flag2.txt
 ```
 
-<SpoilerFlag label="Flag 2" />
+<SpoilerFlag label="Flag 2" flag="THM{1d3d62de34a3692518d03ec474159eaf}" />
 
 ---
 
@@ -287,7 +287,7 @@ http://10.114.156.245:8080/password_reset?token=4bc3340cad35f7094e5d428ef1138c26
 
 Set a new password, then log in at `/administrator` with the credentials `administrator:<new_password>`.
 
-<SpoilerFlag label="Flag 3" />
+<SpoilerFlag label="Flag 3" flag="THM{ee68e42f755f6ebbcd89439432d7b462}" />
 
 ![Administrator dashboard showing Flag 3](/images/thm-clocky/geBunES.webp)
 
@@ -338,7 +338,7 @@ From the source code analysis, we know a `database.sql` file exists on the serve
 
 ![database.sql exfiltrated via SSRF containing Flag 4](/images/thm-clocky/idWqqr4.webp)
 
-<SpoilerFlag label="Flag 4" />
+<SpoilerFlag label="Flag 4" flag="THM{350020dc1a53e50e1e92bac2c35dd0a2}" />
 
 The database dump also reveals a plaintext password: `Th1s_1s_4_v3ry_s3cur3_p4ssw0rd`.
 
@@ -360,7 +360,7 @@ app  flag5.txt  snap
 clarice@clocky:~$ cat flag5.txt
 ```
 
-<SpoilerFlag label="Flag 5" />
+<SpoilerFlag label="Flag 5" flag="THM{e57dfa35e62d518cfd215dd7729d0877}" />
 
 ---
 
@@ -454,7 +454,7 @@ Password: armadillo
 root@clocky:~# cat /root/flag6.txt
 ```
 
-<SpoilerFlag label="Flag 6 (Root)" />
+<SpoilerFlag label="Flag 6 (Root)" flag="THM{6ad86ac1463ea8afbe0edd6cdd708f36}" />
 
 ---
 
