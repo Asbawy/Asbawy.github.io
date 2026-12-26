@@ -298,7 +298,7 @@ print(__import__('subprocess').getoutput('id; cat /root/flag1.txt'))
   out of the container still needs a second account on the host.
 </Callout>
 
-<SpoilerFlag label="Flag 1 - Docker Container Root (/root/flag1.txt)" />
+<SpoilerFlag label="Flag 1 - Docker Container Root (/root/flag1.txt)" flag="THM{7e0b5cf043975e3c104a458a8d4f6f2f}" />
 
 ---
 
@@ -342,7 +342,7 @@ uid=1000(connor) gid=1000(connor) groups=1000(connor)
 cat ~/flag2.txt
 ```
 
-<SpoilerFlag label="Flag 2 - Host User (/home/connor/flag2.txt)" />
+<SpoilerFlag label="Flag 2 - Host User (/home/connor/flag2.txt)" flag="THM{69a36d6f9da10d23ca0dbfdf6e691ec5}" />
 
 ---
 
@@ -384,7 +384,7 @@ cd /tmp && printf 'id; cat /root/flag3.txt\n' | timeout 90 python3 thm_pg_baron.
 uid=0(root) gid=0(root) groups=0(root),1000(connor)
 ```
 
-<SpoilerFlag label="Flag 3 - Host Root (/root/flag3.txt)" />
+<SpoilerFlag label="Flag 3 - Host Root (/root/flag3.txt)" flag="THM{be3adc69c25ad14eb79da4eb57925ad1}" />
 
 ---
 
@@ -406,9 +406,9 @@ This whole chain was scripted end to end - client-side decode, sandbox probe, fi
 <TerminalReplay
   title="thm_pythonplayground_solve.py"
   flags={[
-    { label: "Flag 1 (Container Root)", flag: "THM{...}" },
-    { label: "Flag 2 (Host User)", flag: "THM{...}" },
-    { label: "Flag 3 (Host Root)", flag: "THM{...}" },
+    { label: "Flag 1 (Container Root)", flag: "THM{7e0b5cf043975e3c104a458a8d4f6f2f}" },
+    { label: "Flag 2 (Host User)", flag: "THM{69a36d6f9da10d23ca0dbfdf6e691ec5}" },
+    { label: "Flag 3 (Host Root)", flag: "THM{be3adc69c25ad14eb79da4eb57925ad1}" },
   ]}
   flagSummary={[
     "The sandbox filter is a set of substring checks - __import__ never matches 'import '.",
@@ -458,7 +458,7 @@ This whole chain was scripted end to end - client-side decode, sandbox probe, fi
       command: "connor/spaghetti1245 against host SSH (paramiko)",
       output: [
         { text: "[+] uid=1000(connor) gid=1000(connor) groups=1000(connor)", color: "green" },
-        { text: "[+] flag2 read: THM{...}", color: "green" },
+        { text: "[+] flag2 read: THM{69a36d6f9da10d23ca0dbfdf6e691ec5}", color: "green" },
       ],
       delayAfter: 600,
     },
@@ -468,7 +468,7 @@ This whole chain was scripted end to end - client-side decode, sandbox probe, fi
       output: [
         { text: "[+] exploit shipped -> /tmp/thm_pg_baron.py", color: "blue" },
         { text: "uid=0(root) gid=0(root) groups=0(root),1000(connor)", color: "green" },
-        { text: "THM{...}", color: "magenta" },
+        { text: "THM{be3adc69c25ad14eb79da4eb57925ad1}", color: "magenta" },
       ],
       delayAfter: 500,
     },

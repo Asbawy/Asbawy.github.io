@@ -250,7 +250,7 @@ jones@nexus:~$ cat /home/jones/user.txt
 f4ab38...03079dc74
 ```
 
-<SpoilerFlag label="user.txt" />
+<SpoilerFlag label="user.txt" flag="f4ab384ca8f95f2ddf5782703079dc74" />
 
 ## Privilege Escalation - Root Timer + Git Tree-Object Traversal
 
@@ -434,7 +434,7 @@ Two independent confirmations that the timer (not something else) wrote the file
 3e8d8e...b72a6aed4
 ```
 
-<SpoilerFlag label="root.txt" />
+<SpoilerFlag label="root.txt" flag="3e8d8eaf2929889e806930bb72a6aed4" />
 
 ## Autosolve
 
@@ -443,8 +443,8 @@ The entire chain - history leak, CRM login, webshell upload, RCE, `.env` harvest
 <TerminalReplay
   title="htb_nexus_solve.py"
   flags={[
-    { label: "user.txt", flag: "[hidden]" },
-    { label: "root.txt", flag: "[hidden]" },
+    { label: "user.txt", flag: "f4ab384ca8f95f2ddf5782703079dc74" },
+    { label: "root.txt", flag: "3e8d8eaf2929889e806930bb72a6aed4" },
   ]}
   flagSummary={[
     "Recovered Krayin CRM DB password from Gitea git commit history.",
@@ -485,7 +485,7 @@ The entire chain - history leak, CRM login, webshell upload, RCE, `.env` harvest
       label: "Step 4/5 - SSH as jones & user flag",
       output: [
         { text: "[4/5] SSH as jones", color: "blue" },
-        { text: "  user.txt  [hidden]", color: "magenta" },
+        { text: "  user.txt  f4ab384ca8f95f2ddf5782703079dc74", color: "magenta" },
       ],
       delayAfter: 800,
     },
@@ -497,7 +497,7 @@ The entire chain - history leak, CRM login, webshell upload, RCE, `.env` harvest
         { text: "  tree      README.md", color: "magenta" },
         { text: "  tree      ../../../../../../etc/sudoers.d/pwn", color: "magenta" },
         { text: "  sudoers   jones ALL=(ALL) NOPASSWD: ALL written by root timer", color: "green" },
-        { text: "  root.txt  [hidden]", color: "magenta" },
+        { text: "  root.txt  3e8d8eaf2929889e806930bb72a6aed4", color: "magenta" },
       ],
       delayAfter: 0,
     },

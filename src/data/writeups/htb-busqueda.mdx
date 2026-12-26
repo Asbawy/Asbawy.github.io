@@ -185,7 +185,7 @@ svc@busqueda:~$ cat /home/svc/user.txt
 ```
 ### User flag
 
-<SpoilerFlag label="user.txt" />
+<SpoilerFlag label="user.txt" flag="0a5428f746ba32fd7b3b98244c64751d" />
 
 ## Privilege Escalation - Relative-Path Hijack
 
@@ -272,7 +272,7 @@ Two independent confirmations of the root shell:
 
 ### Root flag
 
-<SpoilerFlag label="root.txt" />
+<SpoilerFlag label="root.txt" flag="056cb7d1974e1c6ac67f76c485bd64e2" />
 
 ## Autosolve
 
@@ -281,8 +281,8 @@ The whole chain is scriptable end-to-end: the RCE gives us the credentials, the 
 <TerminalReplay
   title="htb_busqueda_solve.py"
   flags={[
-    { label: "user.txt", flag: "[hidden]" },
-    { label: "root.txt", flag: "[hidden]" },
+    { label: "user.txt", flag: "0a5428f746ba32fd7b3b98244c64751d" },
+    { label: "root.txt", flag: "056cb7d1974e1c6ac67f76c485bd64e2" },
   ]}
   flagSummary={[
     "Harvested Gitea credentials from .git/config via Searchor 2.4.0 eval() injection.",
@@ -314,7 +314,7 @@ The whole chain is scriptable end-to-end: the RCE gives us the credentials, the 
       output: [
         { text: "[3/6] SSH as svc (reused password)", color: "blue" },
         { text: "    uid=1000(svc) gid=1000(svc) groups=1000(svc)", color: "green" },
-        { text: "    user.txt: [hidden]", color: "magenta" },
+        { text: "    user.txt: 0a5428f746ba32fd7b3b98244c64751d", color: "magenta" },
       ],
       delayAfter: 600,
     },
@@ -339,7 +339,7 @@ The whole chain is scriptable end-to-end: the RCE gives us the credentials, the 
       label: "Step 6/6 - Read root flag from setuid shell",
       output: [
         { text: "[6/6] Execute setuid shell, read root flag", color: "blue" },
-        { text: "    root.txt: [hidden]", color: "magenta" },
+        { text: "    root.txt: 056cb7d1974e1c6ac67f76c485bd64e2", color: "magenta" },
       ],
       delayAfter: 0,
     },

@@ -187,7 +187,7 @@ aws dynamodb scan \
 
 ## Flag
 
-<SpoilerFlag label="Flag" />
+<SpoilerFlag label="Flag" flag="THM{fr33_app_fr33_d4t4!}" />
 
 ---
 
@@ -197,7 +197,7 @@ This entire exploit chain - from fetching the frontend source to capturing the f
 
 <TerminalReplay
   title="complimentary_exploit.sh"
-  flag="THM{...}"
+  flag="THM{fr33_app_fr33_d4t4!}"
   flagSummary={[
     "The unauthenticated Cognito role was overprivileged.",
     "It allowed dynamodb:Scan on the entire table - not just GetItem.",
