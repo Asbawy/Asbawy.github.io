@@ -1,5 +1,4 @@
 import { createFileRoute, Outlet } from "@tanstack/react-router";
-import { CyberLayout } from "@/components/cyber/Layout";
 
 export type CheatsheetSearch = {
   q?: string;
@@ -17,15 +16,5 @@ export const Route = createFileRoute("/cheatsheet")({
       view: search.view === "table" ? "table" : undefined,
     };
   },
-  component: CheatsheetLayout,
+  component: Outlet,
 });
-
-function CheatsheetLayout() {
-  return (
-    <CyberLayout>
-      <div className="min-h-full bg-background text-foreground">
-        <Outlet />
-      </div>
-    </CyberLayout>
-  );
-}
