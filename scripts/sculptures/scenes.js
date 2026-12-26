@@ -36,6 +36,40 @@ const CARDS = {
   dots: "teal",
   hacker: "red",
 };
+/** Writeups and cheatsheets. Their lists show no pictures, so there is no square one. */
+const LABS = {
+  toggle: "teal",
+  lens: "blue",
+  curve: "red",
+  forest: "pink",
+  chain: "teal",
+  headless: "green",
+  pot: "ochre",
+  jail: "pink",
+  bomb: "red",
+  nexus: "green",
+  bucket: "teal",
+  pumpkin: "blue",
+  rabbit: "red",
+  clock: "ochre",
+  gift: "pink",
+  crate: "green",
+  bandit: "ochre",
+  magnet: "teal",
+  hammer: "red",
+  dolls: "blue",
+  ledger: "pink",
+  suitcase: "ochre",
+  python: "green",
+  temple: "blue",
+  venom: "ochre",
+  keyring: "green",
+  plane: "blue",
+  tree: "pink",
+  prompt: "red",
+  checklist: "teal",
+  stairs: "ochre",
+};
 const WALLS = {
   bug: "ochre",
   flag: "teal",
@@ -47,9 +81,10 @@ const WALLS = {
 };
 
 export const scenes = {};
-for (const [name, paint] of Object.entries(CARDS)) {
+for (const [name, paint] of Object.entries({ ...CARDS, ...LABS })) {
   const stand = { what: name, x: 0, top: name === "waves" ? 0.3 : 0 };
-  scenes[name] = { size: [760, 940], centre: [380, 432], scale: 228, paint, stands: [stand] };
+  if (name in CARDS)
+    scenes[name] = { size: [760, 940], centre: [380, 432], scale: 228, paint, stands: [stand] };
   if (name === "hacker") continue;
   scenes[`${name}wide`] = {
     size: [1800, 860],
