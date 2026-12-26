@@ -49,3 +49,6 @@ POSTS.md
 
 # Made again on every build
 public/og
+
+# Prompt and pictures for making new article walls with an AI (local only)
+/ai-images/
