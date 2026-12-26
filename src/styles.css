@@ -564,10 +564,11 @@
   .title-post {
     font-family: var(--font-display);
     font-weight: 300;
-    font-size: clamp(3rem, 1.4rem + 6.6vw, 6.5rem);
+    font-size: clamp(2.1rem, 0.5rem + 8.4vw, 6.5rem);
     line-height: 1;
     letter-spacing: -0.03em;
     text-wrap: balance;
+    overflow-wrap: break-word;
   }
   .title-section {
     font-family: var(--font-display);
