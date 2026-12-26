@@ -19,7 +19,7 @@ export function NextReads({ path }: { path: string }) {
           <ArrowRight className="mt-1 h-5 w-5 shrink-0 text-accent-primary transition-transform group-hover:translate-x-1" />
         </span>
         <span className="mt-2 line-clamp-2 text-sm leading-relaxed text-muted-foreground">
-          {next.excerpt}
+          {next.summary}
         </span>
       </Link>
 

@@ -790,6 +790,25 @@
   }
 }
 
+/* The five pedestals on the home page. The box keeps the shape of the picture, so the
+   words stay on their pedestals at any width. */
+.hero {
+  aspect-ratio: 780 / 1700;
+  background: #8e2b29 url("/images/museum/herophone-day.jpg") bottom / cover no-repeat;
+}
+.dark .hero {
+  background-image: url("/images/museum/herophone-night.jpg");
+}
+@media (width >= 48rem) {
+  .hero {
+    aspect-ratio: 1800 / 1120;
+    background-image: url("/images/museum/hero-day.jpg");
+  }
+  .dark .hero {
+    background-image: url("/images/museum/hero-night.jpg");
+  }
+}
+
 ::selection {
   background: var(--ochre);
   color: #1b1718;
