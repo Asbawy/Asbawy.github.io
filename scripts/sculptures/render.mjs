@@ -1,10 +1,18 @@
 // Renders the museum pictures with the graphics card, in a hidden Chrome window.
 //   node scripts/sculptures/render.mjs [--draft] [--check] [--out folder] [name ...]
+// A wide day picture is also cropped into scripts/share-walls, for the share images.
 // --check only tests that no sculpture sticks out of its box.
 // A name is a scene from scenes.js, with or without "-day" or "-night". Needs Chrome and ffmpeg.
-import { spawn } from "node:child_process";
+import { execFileSync, spawn } from "node:child_process";
 import { createServer } from "node:http";
-import { createWriteStream, mkdirSync, mkdtempSync, readFileSync, rmSync } from "node:fs";
+import {
+  createWriteStream,
+  existsSync,
+  mkdirSync,
+  mkdtempSync,
+  readFileSync,
+  rmSync,
+} from "node:fs";
 import { tmpdir } from "node:os";
 import { extname, join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -19,7 +27,8 @@ const take = (flag, value) => {
 };
 const draft = Boolean(take("--draft"));
 const check = Boolean(take("--check"));
-const out = take("--out", true) ?? join(root, "public/images/museum");
+const outArg = take("--out", true);
+const out = outArg ?? join(root, "public/images/museum");
 const clean = !take("--raw");
 const zoomArg = take("--zoom", true);
 const samplesArg = take("--samples", true);
@@ -184,6 +193,20 @@ for (const job of jobs) {
   } else console.log(r.result.value);
 }
 await Promise.all(encoders);
+// Only the real pictures. A draft or a test folder leaves the share images alone.
+if (!draft && !outArg)
+  for (const { name, light } of jobs) {
+    const scene = name.match(/^(.+)wide$/)?.[1];
+    const picture = join(out, `${name}-day.avif`);
+    if (!scene || scene === "empty" || light !== "day" || !existsSync(picture)) continue;
+    const crop =
+      "crop=ih*1200/630:ih:iw-ih*1200/630:0,scale=1200:630:flags=lanczos,format=yuvj444p";
+    execFileSync("ffmpeg", [
+      ...["-v", "error", "-y", "-i", picture, "-vf", crop],
+      ...["-q:v", "1", "-frames:v", "1", "-update", "1"],
+      join(root, "scripts/share-walls", `${scene}.jpg`),
+    ]);
+  }
 chrome.kill();
 server.close();
 setTimeout(() => {
