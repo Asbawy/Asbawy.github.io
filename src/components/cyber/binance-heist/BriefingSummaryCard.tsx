@@ -1,5 +1,4 @@
 import React from "react";
-import { Activity, Lock, Unlock, ShieldCheck } from "lucide-react";
 
 const TOP_FACTS = [
   { label: "Attack Window", value: "Oct 29, 4:05 PM - 7:56 PM ET", sub: "20-min primary blitz" },
@@ -28,40 +27,39 @@ export function BriefingSummaryCard() {
   return (
     <section
       aria-label="One-Page Incident Briefing Summary"
-      className="my-8 max-w-[82ch] rounded-xl border border-border bg-card overflow-hidden shadow-xl"
+      className="my-10 border-t-[3px] border-foreground pt-5 [&>*:not(:first-child)]:bg-card"
     >
-      <div className="flex flex-wrap items-center justify-between gap-2 px-5 py-3.5 border-b border-border bg-red-500/10 font-mono">
+      <div className="mb-5 flex flex-wrap items-end justify-between gap-x-6 gap-y-4">
         <div className="flex items-center gap-2">
-          <Activity className="h-4 w-4 text-red-700 dark:text-red-400" />
-          <span className="text-xs font-bold uppercase tracking-widest text-foreground">
+          <span className="font-display text-[1.375rem] leading-snug">
             One-Page Executive Briefing: October 2026 Binance Heist
           </span>
         </div>
-        <span className="rounded border border-red-500/40 bg-red-500/15 px-2 py-0.5 text-[12px] font-bold uppercase text-red-700 dark:text-red-300">
+        <span className="border border-red-500/40 bg-red-500/15 px-2 py-0.5 text-[0.9375rem] font-bold text-red-700">
           Severity: Critical
         </span>
       </div>
 
       <div className="p-5 space-y-5">
         {/* 4 Key Headline Tiles */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5 font-mono">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5">
           {TOP_FACTS.map((f) => (
-            <div key={f.label} className="rounded-lg border border-border/70 bg-background/60 p-3">
-              <div className="text-[12px] uppercase text-muted-foreground">{f.label}</div>
-              <div className="mt-1 text-xs font-bold text-foreground">{f.value}</div>
-              <div className="mt-0.5 text-[12px] font-sans text-muted-foreground">{f.sub}</div>
+            <div key={f.label} className="border border-border/70 bg-background/60 p-3">
+              <div className="text-[0.9375rem] text-muted-foreground">{f.label}</div>
+              <div className="mt-1 text-[0.9375rem] font-bold text-foreground">{f.value}</div>
+              <div className="mt-0.5 text-[0.9375rem] font-sans text-muted-foreground">{f.sub}</div>
             </div>
           ))}
         </div>
 
         {/* Visual Split: Chain Share + Final Ledger Status */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-          <div className="rounded-lg border border-border/70 bg-background/40 p-4 space-y-2.5 font-mono">
-            <div className="text-[12px] font-bold uppercase tracking-wider text-muted-foreground">
+          <div className="border border-border/70 bg-background/40 p-4 space-y-2.5">
+            <div className="text-[0.9375rem] font-bold text-muted-foreground">
               Haul by Network ($6.36B Gross)
             </div>
             {MINI_BARS.map((b) => (
-              <div key={b.name} className="space-y-1 text-xs">
+              <div key={b.name} className="space-y-1 text-[0.9375rem]">
                 <div className="flex justify-between">
                   <span className="text-foreground/90">{b.name}</span>
                   <span className="font-bold text-foreground">
@@ -78,32 +76,24 @@ export function BriefingSummaryCard() {
             ))}
           </div>
 
-          <div className="rounded-lg border border-border/70 bg-background/40 p-4 flex flex-col justify-between gap-2.5 font-mono text-xs">
-            <div className="text-[12px] font-bold uppercase tracking-wider text-muted-foreground">
+          <div className="border border-border/70 bg-background/40 p-4 flex flex-col justify-between gap-2.5 text-[0.9375rem]">
+            <div className="text-[0.9375rem] font-bold text-muted-foreground">
               Where the Money Stands (December 2026)
             </div>
 
-            <div className="rounded border border-cyan-500/30 bg-cyan-500/[0.07] p-2.5 flex items-center justify-between">
-              <span className="flex items-center gap-1.5 text-cyan-700 dark:text-cyan-300">
-                <Lock className="h-3.5 w-3.5" /> Frozen On-Chain
-              </span>
-              <span className="font-bold text-cyan-700 dark:text-cyan-300">~$2.85B</span>
+            <div className="border border-cyan-500/30 bg-cyan-500/[0.07] p-2.5 flex items-center justify-between">
+              <span className="flex items-center gap-1.5 text-cyan-700">Frozen On-Chain</span>
+              <span className="font-bold text-cyan-700">~$2.85B</span>
             </div>
 
-            <div className="rounded border border-amber-500/30 bg-amber-500/[0.07] p-2.5 flex items-center justify-between">
-              <span className="flex items-center gap-1.5 text-amber-700 dark:text-amber-300">
-                <Unlock className="h-3.5 w-3.5" /> Not Frozen
-              </span>
-              <span className="font-bold text-amber-700 dark:text-amber-300">~$3.5B</span>
+            <div className="border border-amber-500/30 bg-amber-500/[0.07] p-2.5 flex items-center justify-between">
+              <span className="flex items-center gap-1.5 text-amber-700">Not Frozen</span>
+              <span className="font-bold text-amber-700">~$3.5B</span>
             </div>
 
-            <div className="rounded border border-emerald-500/30 bg-emerald-500/[0.07] p-2.5 flex items-center justify-between">
-              <span className="flex items-center gap-1.5 text-emerald-700 dark:text-emerald-300">
-                <ShieldCheck className="h-3.5 w-3.5" /> Binance Users
-              </span>
-              <span className="font-bold text-emerald-700 dark:text-emerald-300">
-                Withdrawals fully open (Nov 26)
-              </span>
+            <div className="border border-emerald-500/30 bg-emerald-500/[0.07] p-2.5 flex items-center justify-between">
+              <span className="flex items-center gap-1.5 text-emerald-700">Binance Users</span>
+              <span className="font-bold text-emerald-700">Withdrawals fully open (Nov 26)</span>
             </div>
           </div>
         </div>
