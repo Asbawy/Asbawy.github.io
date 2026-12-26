@@ -23,7 +23,7 @@ import { TableOfContents } from "@/components/cyber/TableOfContents";
 import { NextReads } from "@/components/cyber/NextReads";
 import { MobileToc } from "@/components/cyber/MobileToc";
 import { articleJsonLd, pageHead } from "@/lib/seo";
-import { Tag, tagVariantFor, handleTagClick } from "@/components/cyber/Layout";
+import { CyberLayout, Tag, tagVariantFor, handleTagClick } from "@/components/cyber/Layout";
 import { ReadingProgress } from "@/components/cyber/ReadingProgress";
 
 export const Route = createFileRoute("/cheatsheet/$")({
@@ -62,7 +62,11 @@ export const Route = createFileRoute("/cheatsheet/$")({
       }),
     });
   },
-  component: CheatsheetViewer,
+  component: () => (
+    <CyberLayout>
+      <CheatsheetViewer />
+    </CyberLayout>
+  ),
   notFoundComponent: () => (
     <div className="h-full flex flex-col items-center justify-center text-muted-foreground font-sans opacity-50 p-8">
       <FileText className="h-12 w-12 mb-4" />
