@@ -75,6 +75,18 @@ function checkParagraphs({ path, html }: Page) {
   if (found) fail(path, `has a <${found[1]}> inside a <p>`);
 }
 
+/** React leaves this mark where a part of the page crashed during the build. */
+function checkCrashes({ path, html }: Page) {
+  if (html.includes("<!--$!-->")) fail(path, "has a part that crashed during the build");
+}
+
+/** The painted walls are backgrounds, so the image check below does not see them. */
+function checkWalls({ path, html }: Page) {
+  for (const src of new Set(all(html, /url\((\/images\/museum\/[^)]+)\)/g))) {
+    if (!existsSync(join(DIST, src))) fail(path, `missing wall picture ${src}`);
+  }
+}
+
 function checkLinks({ path, html }: Page) {
   for (const href of new Set(all(html, /<a\s[^>]*?href="([^"]*)"/g))) {
     const url = new URL(href, SITE + path);
@@ -99,6 +111,8 @@ function checkLinks({ path, html }: Page) {
 for (const page of pages.values()) {
   checkHead(page);
   checkParagraphs(page);
+  checkCrashes(page);
+  checkWalls(page);
   checkLinks(page);
 }
 

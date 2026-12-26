@@ -20,6 +20,22 @@ rating: 4.9
 hasAutoScript: true
 url: "https://asbawy.com/writeups/htb-hexecution"
 description: "Hack The Box Hexecution, step by step: reverse a kitchen-themed virtual machine, understand its two-stage shuffle and write a Python solver for the key."
+summary: "Reversing a made-up virtual machine that thinks it is a cook."
+art: "pot"
+paint: "ochre"
+steps:
+  - name: "Look"
+    text: "Two files: a program called cook and a recipe written in made-up instructions."
+    tools: "strings"
+  - name: "Reverse"
+    text: "The program is a small virtual machine. Work out what each instruction does."
+    tools: "Ghidra"
+  - name: "Translate"
+    text: "Turn the recipe into normal code and see how it checks the flag."
+    tools: "Python"
+  - name: "Get the flag"
+    text: "The check only moves 32 letters around, so put them back in order."
+    tools: "Python"
 ---
 
 import { Callout } from "@/components/Callout";

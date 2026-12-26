@@ -1,12 +1,13 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
-import { CyberLayout } from "@/components/cyber/Layout";
-import { GithubTools } from "@/components/cyber/GithubTools";
-import { RevShellGen } from "@/components/cyber/tools/RevShellGen";
-import { HashIdentifier } from "@/components/cyber/tools/HashIdentifier";
-import { SubnetCalculator } from "@/components/cyber/tools/SubnetCalculator";
-import { CyberCodec } from "@/components/cyber/tools/CyberCodec";
-import { Wrench, Zap, Hash, Network, Code2, Github } from "lucide-react";
+import { Chips } from "@/components/museum/Chips";
+import { SiteLayout } from "@/components/museum/SiteLayout";
+import { SceneWall } from "@/components/museum/Wall";
+import { Encoder } from "@/components/museum/tools/Encoder";
+import { GithubTools } from "@/components/museum/tools/GithubTools";
+import { HashIdentifier } from "@/components/museum/tools/HashIdentifier";
+import { ReverseShells } from "@/components/museum/tools/ReverseShells";
+import { Subnets } from "@/components/museum/tools/Subnets";
 import { pageHead } from "@/lib/seo";
 
 export const Route = createFileRoute("/tools")({
@@ -20,71 +21,34 @@ export const Route = createFileRoute("/tools")({
   component: ToolsPage,
 });
 
-const tabs = [
-  { id: "revshell", label: "Reverse Shells", icon: Zap, color: "emerald" },
-  { id: "hashid", label: "Hash Identifier", icon: Hash, color: "cyan" },
-  { id: "subnet", label: "Subnet & CIDR", icon: Network, color: "emerald" },
-  { id: "codec", label: "Cyber Codec & JWT", icon: Code2, color: "fuchsia" },
-  { id: "github", label: "GitHub Tools", icon: Github, color: "amber" },
-] as const;
+const TOOLS = [
+  { value: "shells", label: "Reverse shells", Tool: ReverseShells },
+  { value: "hashes", label: "Hash identifier", Tool: HashIdentifier },
+  { value: "subnets", label: "Subnets", Tool: Subnets },
+  { value: "encode", label: "Encode and JWT", Tool: Encoder },
+  { value: "github", label: "My GitHub tools", Tool: GithubTools },
+];
 
 function ToolsPage() {
-  const [tab, setTab] = useState<(typeof tabs)[number]["id"]>("revshell");
+  const [chosen, setChosen] = useState(TOOLS[0].value);
 
   return (
-    <CyberLayout>
-      <div className="w-full min-h-full bg-background text-foreground py-12 px-6 md:px-12 lg:px-16 font-sans">
-        <div className="mx-auto max-w-6xl space-y-8">
-          {/* Header */}
-          <div className="space-y-3">
-            <div className="flex items-center gap-3">
-              <div className="flex items-center justify-center w-10 h-10 rounded-lg bg-emerald-500/10 border border-emerald-500/30">
-                <Wrench className="w-5 h-5 text-emerald-400" />
-              </div>
-              <h1 className="text-4xl md:text-5xl font-extrabold tracking-tight bg-gradient-to-r from-foreground via-foreground to-emerald-400 bg-clip-text text-transparent pb-1">
-                Offensive Tools
-              </h1>
-            </div>
-            <p className="text-sm md:text-base text-muted-foreground max-w-2xl leading-relaxed">
-              Client-side offensive security and pentester utilities. 100% private, zero network
-              telemetry - everything computes directly in your browser memory.
-            </p>
+    <SiteLayout tone="dark">
+      <SceneWall paint="green" scene="laptop">
+        <h1 className="title-page">Tools</h1>
+        <p className="mt-4 max-w-[29rem] text-lg leading-snug">
+          Small helpers for a test. They run in your browser and send nothing anywhere.
+        </p>
+      </SceneWall>
+      <div className="room pt-10 md:pt-12">
+        <Chips label="Tool" options={TOOLS} value={chosen} onChange={setChosen} />
+        {/* Hidden, not removed, so what you typed is still there when you come back. */}
+        {TOOLS.map(({ value, Tool }) => (
+          <div key={value} hidden={value !== chosen} className="mt-12">
+            <Tool />
           </div>
-
-          {/* Tab Navigation Bar */}
-          <div className="rounded-xl bg-card/60 border border-border p-2">
-            <div className="flex flex-wrap items-center gap-1.5 bg-muted/40 rounded-lg p-1 border border-border/60">
-              {tabs.map((t) => {
-                const isActive = tab === t.id;
-                const Icon = t.icon;
-                return (
-                  <button
-                    key={t.id}
-                    onClick={() => setTab(t.id)}
-                    className={`flex items-center gap-2 px-4 py-2 rounded-md text-xs font-semibold transition-all cursor-pointer ${
-                      isActive
-                        ? "bg-emerald-500/20 text-emerald-400 border border-emerald-500/40 shadow-[0_0_15px_rgba(52,211,153,0.15)] font-bold"
-                        : "text-muted-foreground hover:text-foreground hover:bg-muted/50 border border-transparent"
-                    }`}
-                  >
-                    <Icon className="w-4 h-4" />
-                    <span>{t.label}</span>
-                  </button>
-                );
-              })}
-            </div>
-          </div>
-
-          {/* Active Tool View */}
-          <div className="pt-2">
-            {tab === "revshell" && <RevShellGen />}
-            {tab === "hashid" && <HashIdentifier />}
-            {tab === "subnet" && <SubnetCalculator />}
-            {tab === "codec" && <CyberCodec />}
-            {tab === "github" && <GithubTools />}
-          </div>
-        </div>
+        ))}
       </div>
-    </CyberLayout>
+    </SiteLayout>
   );
 }

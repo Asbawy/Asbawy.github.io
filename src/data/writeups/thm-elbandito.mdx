@@ -16,6 +16,22 @@ excerpt: "A comprehensive writeup for the TryHackMe El Bandito machine, covering
 rating: 4
 url: "https://asbawy.com/writeups/thm-elbandito"
 description: "TryHackMe El Bandito, step by step: WebSocket smuggling opens hidden Spring Boot pages, then HTTP request smuggling steals a cookie from a chat app."
+summary: "Smuggling requests twice: once over WebSocket, once to steal a cookie."
+art: "bandit"
+paint: "ochre"
+steps:
+  - name: "Scan"
+    text: "Two web servers: one on port 80 and a Spring Boot app on port 8080."
+    tools: "RustScan, Nmap"
+  - name: "Dig"
+    text: "The app has a WebSocket and a page that checks if a site is online."
+    tools: "Burp Suite, Gobuster"
+  - name: "First flag"
+    text: "Fake a WebSocket upgrade to get past the proxy and read the internal pages."
+    tools: "Python, Burp Suite"
+  - name: "Second flag"
+    text: "Smuggle a request into the chat and catch another user's cookie."
+    tools: "Burp Suite, Python"
 ---
 
 import { Callout } from "@/components/Callout";

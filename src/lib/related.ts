@@ -1,5 +1,4 @@
 import { getLibraryItem, library, type LibraryItem } from "@/data/library";
-import { learningPaths } from "@/data/paths";
 
 const norm = (s: string) => s.toLowerCase().replace(/[\s_]+/g, "-");
 
@@ -10,44 +9,23 @@ function score(a: LibraryItem, b: LibraryItem): number {
 }
 
 export type NextReads = {
-  next: LibraryItem;
-  /** Set when `next` is the following step of a learning path. */
-  pathTitle?: string;
-  pathId?: string;
-  related: LibraryItem[];
+  /** Articles from the same section, the closest one first. */
+  next: LibraryItem[];
+  /** The closest article from each other section, if it has anything in common. */
+  elsewhere: LibraryItem[];
 };
 
-/** One clear next article, then three related ones from different sections where possible. */
 export function getNextReads(path: string): NextReads {
   const current = getLibraryItem(path);
   const ranked = library
     .filter((item) => item.path !== path)
     .map((item) => ({ item, score: score(current, item) }))
-    .sort((a, b) => b.score - a.score || b.item.date.localeCompare(a.item.date))
-    .map((r) => r.item);
+    .sort((a, b) => b.score - a.score || b.item.date.localeCompare(a.item.date));
 
-  let next = ranked[0];
-  let pathTitle: string | undefined;
-  let pathId: string | undefined;
-  for (const p of learningPaths) {
-    const i = p.steps.findIndex((s) => s.path === path);
-    if (i >= 0 && i < p.steps.length - 1) {
-      next = getLibraryItem(p.steps[i + 1].path);
-      pathTitle = p.title;
-      pathId = p.id;
-      break;
-    }
-  }
-
-  const rest = ranked.filter((item) => item !== next);
-  const related: LibraryItem[] = [];
-  for (const kind of ["Log", "Writeup", "Cheatsheet"] as const) {
-    const best = rest.find((item) => item.kind === kind);
-    if (best && score(current, best) > 0) related.push(best);
-  }
-  for (const item of rest) {
-    if (related.length >= 3) break;
-    if (!related.includes(item)) related.push(item);
-  }
-  return { next, pathTitle, pathId, related };
+  return {
+    next: ranked.filter(({ item }) => item.kind === current.kind).map(({ item }) => item),
+    elsewhere: (["Research", "Writeup", "Cheatsheet"] as const)
+      .filter((kind) => kind !== current.kind)
+      .flatMap((kind) => ranked.find((r) => r.item.kind === kind && r.score > 0)?.item ?? []),
+  };
 }

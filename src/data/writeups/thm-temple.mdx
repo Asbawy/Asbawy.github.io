@@ -22,6 +22,22 @@ rating: 4.8
 hasAutoScript: true
 url: "https://asbawy.com/writeups/thm-temple"
 description: "TryHackMe Temple, step by step: find a hidden sign-up page, get past a Jinja2 template filter to run code, then use a writable Logstash pipeline for root."
+summary: "A hidden sign-up page, a template injection behind a character filter, and Logstash for root."
+art: "temple"
+paint: "blue"
+steps:
+  - name: "Scan"
+    text: "A Python web server on port 61337, next to the usual SSH, FTP and Telnet."
+    tools: "Nmap"
+  - name: "Dig"
+    text: "Keep fuzzing inside the 403 pages until a sign-up form appears."
+    tools: "Gobuster, SecLists"
+  - name: "Get in"
+    text: "The username goes into a Jinja2 template. Hex escapes get past the filter."
+    tools: "Python, Burp Suite"
+  - name: "Get root"
+    text: "Logstash runs as root and reloads a config file that anyone can edit."
+    tools: "Bash, Netcat"
 ---
 
 import { Callout } from "@/components/Callout";

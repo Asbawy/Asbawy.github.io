@@ -1,29 +1,36 @@
 import { postsMeta } from "./posts";
-import { writeupsMeta } from "./writeups";
+import { writeupName, writeupsMeta, writeupTopic } from "./writeups";
 import { cheatsheetFiles } from "./cheatsheets";
+import { siteName } from "./article";
+import type { Paint } from "@/components/museum/Wall";
 
 /** Every article on the site in one shape, whatever section it lives in. */
 export type LibraryItem = {
   /** Address on the site, for example "/logs/badsuccessor". */
   path: string;
-  kind: "Log" | "Writeup" | "Cheatsheet";
+  kind: "Research" | "Writeup" | "Cheatsheet";
   title: string;
-  excerpt: string;
+  /** One to four words. */
+  shortTitle: string;
+  summary: string;
+  /** Sculpture picture, for research posts. */
+  art?: string;
+  paint?: Paint;
   category: string;
   tags: string[];
   readTime: string;
   date: string;
 };
 
-const shortTitle = (title: string) =>
-  title.replace(/ - (HackTheBox|TryHackMe)( Machine| Challenge)? Writeup$/, "");
-
 export const library: LibraryItem[] = [
   ...postsMeta.map((p) => ({
     path: `/logs/${p.slug}`,
-    kind: "Log" as const,
-    title: p.title,
-    excerpt: p.excerpt,
+    kind: "Research" as const,
+    title: p.cardTitle ?? p.title,
+    shortTitle: p.shortTitle ?? p.title,
+    summary: p.summary ?? p.excerpt,
+    art: p.art,
+    paint: p.paint,
     category: p.category,
     tags: p.tags,
     readTime: p.readTime,
@@ -32,9 +39,10 @@ export const library: LibraryItem[] = [
   ...writeupsMeta.map((w) => ({
     path: `/writeups/${w.slug}`,
     kind: "Writeup" as const,
-    title: `${shortTitle(w.title)} (${w.platform})`,
-    excerpt: w.excerpt,
-    category: w.category ?? w.type,
+    title: `${writeupName(w)} (${siteName(w.platform)})`,
+    shortTitle: writeupName(w),
+    summary: w.summary ?? w.excerpt,
+    category: writeupTopic(w),
     tags: [...w.tags, ...(w.os ? [w.os] : [])],
     readTime: w.readTime,
     date: w.date,
@@ -43,7 +51,9 @@ export const library: LibraryItem[] = [
     path: `/cheatsheet/${c.path}`,
     kind: "Cheatsheet" as const,
     title: c.meta.title ?? c.path,
-    excerpt: c.meta.excerpt ?? "",
+    shortTitle: c.meta.shortTitle ?? c.meta.title ?? c.path,
+    summary: c.meta.summary ?? c.meta.excerpt ?? "",
+    paint: c.meta.paint,
     category: c.meta.category ?? "General",
     tags: c.meta.tags ?? [],
     readTime: c.meta.readTime ?? "",

@@ -23,6 +23,22 @@ retired: true
 rating: 4.8
 url: "https://asbawy.com/writeups/thm-ledger"
 description: "TryHackMe Ledger, step by step: passwords in LDAP descriptions, a weak certificate template (ESC1) and RBCD delegation abuse lead to domain admin."
+summary: "Passwords left in LDAP descriptions. When the certificate attack fails, delegation does the job."
+art: "ledger"
+paint: "pink"
+steps:
+  - name: "Scan"
+    text: "A Windows Server 2019 domain controller that answers LDAP without a login."
+    tools: "Nmap, ldapsearch"
+  - name: "Dig"
+    text: "A user description still holds the password from that person's first day."
+    tools: "NetExec, grep"
+  - name: "Get in"
+    text: "The certificate attack works, but the domain controller refuses the login."
+    tools: "pharaohound, Certipy"
+  - name: "Take the domain"
+    text: "Guests can edit the domain controller's account, so delegation gives an Administrator ticket."
+    tools: "Impacket"
 ---
 
 import { Callout } from "@/components/Callout";

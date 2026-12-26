@@ -1,7 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowUpRight, BookOpen, Github, Linkedin, Mail } from "lucide-react";
-import { CyberLayout } from "@/components/cyber/Layout";
-import { EyeOfRa } from "@/components/cyber/EyeOfRa";
+import { SiteLayout } from "@/components/museum/SiteLayout";
+import { SceneWall } from "@/components/museum/Wall";
 import { getLibraryItem } from "@/data/library";
 import { pageHead } from "@/lib/seo";
 
@@ -10,20 +9,13 @@ export const Route = createFileRoute("/about")({
     pageHead({
       title: "About - Asbawy",
       description:
-        "Mohammed Elkasabi (Asbawy) is a red team consultant, penetration tester and bug bounty hunter from Egypt. See the proof behind the skills, and get in touch.",
+        "Mohammed Elkasabi (Asbawy) is a cybersecurity engineer and penetration tester in Dubai. See the proof behind the skills, and get in touch.",
       path: "/about",
     }),
   component: AboutPage,
 });
 
 const HTB_PROFILE = "https://profile.hackthebox.com/profile/019dc6a8-c662-7226-a4e9-fe02c60c2ccd";
-
-const NUMBERS: { value: string; label: string; href?: string }[] = [
-  { value: "250+", label: "vulnerabilities found" },
-  { value: "50+", label: "organizations that said thanks" },
-  { value: "77", label: "Hack The Box global rank", href: HTB_PROFILE },
-  { value: "5 years", label: "of experience" },
-];
 
 /** Skills are shown by work the reader can open and check. */
 const PROOF: { skill: string; articles: string[]; tool?: { name: string; href: string } }[] = [
@@ -69,138 +61,91 @@ const CERTIFICATES = [
   { name: "CyberOps Associate", issuer: "Cisco" },
 ];
 
-const PROFILES = [
-  { icon: Github, label: "GitHub", href: "https://github.com/Asbawy" },
-  { icon: Linkedin, label: "LinkedIn", href: "https://www.linkedin.com/in/asbawy/" },
-  { icon: BookOpen, label: "Medium", href: "https://asbawy.medium.com" },
-];
-
-const heading = "text-2xl font-bold tracking-tight";
-
 function AboutPage() {
   return (
-    <CyberLayout>
-      <div className="min-h-full w-full bg-background px-6 py-12 font-sans text-foreground md:px-12 lg:px-16">
-        <div className="mx-auto max-w-5xl space-y-14">
-          <header className="flex flex-col gap-7 md:flex-row md:items-center md:gap-10">
-            <div className="h-28 w-28 shrink-0 rounded-full bg-white p-4 md:h-36 md:w-36">
-              <EyeOfRa className="h-full w-full object-contain text-zinc-950" />
-            </div>
-            <div>
-              <h1 className="text-4xl font-extrabold tracking-tight md:text-5xl">
-                Mohammed Elkasabi
-              </h1>
-              <p className="mt-2 text-lg text-muted-foreground">
-                Known as Asbawy. Red team consultant and bug bounty hunter in Egypt.
-              </p>
-              <p className="mt-4 max-w-2xl leading-relaxed">
-                I test web, mobile, network and Active Directory systems the way an attacker would,
-                then explain what I found so it can be fixed. I hold a B.Eng in Electronics and
-                Communications from Mansoura University.
-              </p>
-              <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-4">
-                <a
-                  href="mailto:contact@asbawy.com"
-                  className="inline-flex items-center gap-2 rounded-lg bg-accent-primary px-5 py-3 text-sm font-semibold text-background transition-opacity hover:opacity-90"
-                >
-                  <Mail className="h-4 w-4" />
-                  Hire me or ask a question
-                </a>
-                {PROFILES.map(({ icon: Icon, label, href }) => (
-                  <a
-                    key={label}
-                    href={href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 text-sm font-semibold hover:text-accent-primary"
-                  >
-                    <Icon className="h-4 w-4" />
-                    {label}
-                  </a>
-                ))}
-              </div>
-            </div>
-          </header>
+    <SiteLayout tone="dark">
+      <SceneWall paint="red" scene="hacker">
+        <h1 className="title-page">
+          Mohammed <br />
+          Elkasabi
+        </h1>
+        <p className="mt-4 max-w-[27rem] text-lg leading-snug">
+          People know me as Asbawy. I’m a cybersecurity engineer and penetration tester in Dubai.
+        </p>
+      </SceneWall>
 
-          <dl className="grid grid-cols-2 gap-x-6 gap-y-8 border-y border-border py-8 md:grid-cols-4">
-            {NUMBERS.map(({ value, label, href }) => (
-              <div key={label} className="flex flex-col-reverse justify-end">
-                <dt className="mt-1 text-sm text-muted-foreground">
-                  {href ? (
-                    <a
-                      href={href}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="underline underline-offset-4 hover:text-accent-primary"
-                    >
-                      {label}
-                    </a>
-                  ) : (
-                    label
+      <div className="room">
+        <section className="pt-14 md:pt-20">
+          <p className="max-w-[27em] font-display text-[1.625rem] font-light leading-[1.3] tracking-tight md:text-[2.125rem]">
+            I test web, mobile, network and Active Directory systems the way an attacker would. Then
+            I explain what I found so it can be fixed. In five years that adds up to more than 250
+            vulnerabilities, and over 50 organizations have thanked me for it.
+          </p>
+          <p className="mt-7 max-w-[32rem]">
+            I’m ranked{" "}
+            <a href={HTB_PROFILE} target="_blank" rel="noopener noreferrer" className="link">
+              77th in the world on Hack The Box
+            </a>
+            . I studied electronics and communications engineering at Mansoura University.
+          </p>
+          <a href="mailto:contact@asbawy.com" className="pill pill-solid mt-8">
+            Hire me or ask a question
+          </a>
+        </section>
+
+        <section className="mt-20 md:mt-24">
+          <h2 className="title-section">What I work on</h2>
+          <div className="mt-6 grid gap-x-10 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
+            {PROOF.map(({ skill, articles, tool }) => (
+              <div key={skill}>
+                <h3 className="font-display text-xl leading-snug">{skill}</h3>
+                <ul className="mt-3 space-y-2.5">
+                  {articles.map((path) => (
+                    <li key={path}>
+                      <Link to={path} className="link">
+                        {getLibraryItem(path).shortTitle}
+                      </Link>
+                    </li>
+                  ))}
+                  {tool && (
+                    <li>
+                      <a
+                        href={tool.href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="link"
+                      >
+                        {tool.name}
+                      </a>{" "}
+                      <span className="text-[0.9375rem] text-soft">my open-source tool</span>
+                    </li>
                   )}
-                </dt>
-                <dd className="text-3xl font-extrabold tracking-tight md:text-4xl">{value}</dd>
+                </ul>
               </div>
             ))}
-          </dl>
+          </div>
+        </section>
 
+        <div className="mt-20 grid gap-x-24 gap-y-16 md:mt-24 lg:grid-cols-[3fr_2fr]">
           <section>
-            <h2 className={heading}>What I do, with proof</h2>
-            <div className="mt-5 divide-y divide-border border-y border-border">
-              {PROOF.map(({ skill, articles, tool }) => (
-                <div key={skill} className="grid gap-3 py-5 md:grid-cols-[14rem_1fr] md:gap-8">
-                  <h3 className="font-bold">{skill}</h3>
-                  <ul className="space-y-2">
-                    {articles.map((path) => (
-                      <li key={path}>
-                        <Link
-                          to={path}
-                          className="underline decoration-border underline-offset-4 hover:text-accent-primary"
-                        >
-                          {getLibraryItem(path).title}
-                        </Link>
-                      </li>
-                    ))}
-                    {tool && (
-                      <li>
-                        <a
-                          href={tool.href}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="inline-flex items-center gap-1 font-semibold hover:text-accent-primary"
-                        >
-                          {tool.name}, my open-source tool
-                          <ArrowUpRight className="h-4 w-4" />
-                        </a>
-                      </li>
-                    )}
-                  </ul>
-                </div>
-              ))}
-            </div>
-          </section>
-
-          <section>
-            <h2 className={heading}>Organizations I reported bugs to</h2>
-            <p className="mt-4 text-lg font-semibold leading-loose">
-              {ORGANIZATIONS.join(" · ")}
-              <span className="font-normal text-muted-foreground"> and more than 40 others</span>
+            <h2 className="title-section max-w-[14em]">Companies I’ve reported bugs to</h2>
+            <p className="mt-6 max-w-[20em] font-display text-[1.625rem] font-light leading-[1.3] tracking-tight md:text-[2.125rem]">
+              {ORGANIZATIONS.join(", ")} and more than 40 others.
             </p>
           </section>
-
           <section>
-            <h2 className={heading}>Training and certificates</h2>
-            <ul className="mt-4 grid gap-x-10 gap-y-3 sm:grid-cols-2">
+            <h2 className="title-section">Training</h2>
+            <dl className="mt-6 border-t border-line">
               {CERTIFICATES.map(({ name, issuer }) => (
-                <li key={name} className="flex justify-between gap-4 border-b border-border pb-3">
-                  <span className="font-semibold">{name}</span>
-                  <span className="text-muted-foreground">{issuer}</span>
-                </li>
+                <div key={name} className="border-b border-line py-4">
+                  <dt className="font-semibold">{name}</dt>
+                  <dd className="text-soft">{issuer}</dd>
+                </div>
               ))}
-            </ul>
+            </dl>
           </section>
         </div>
       </div>
-    </CyberLayout>
+    </SiteLayout>
   );
 }

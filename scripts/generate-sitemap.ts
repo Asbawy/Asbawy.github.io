@@ -1,6 +1,5 @@
 import { writeFileSync } from "node:fs";
 import { listContent } from "../build/content-meta.ts";
-import { learningPaths } from "../src/data/paths.ts";
 
 const BASE_URL = "https://asbawy.com";
 
@@ -18,8 +17,6 @@ const entries: { path: string; lastmod?: string }[] = [
   { path: "/logs", lastmod: newest("logs") },
   { path: "/writeups", lastmod: newest("writeups") },
   { path: "/cheatsheet", lastmod: newest("cheatsheet") },
-  { path: "/paths" },
-  ...learningPaths.map((p) => ({ path: `/paths/${p.id}` })),
   { path: "/tools" },
   { path: "/stats", lastmod: newest() },
   { path: "/about" },

@@ -21,6 +21,22 @@ rating: 4.8
 hasAutoScript: true
 url: "https://asbawy.com/writeups/thm-pythonplayground"
 description: "TryHackMe Python Playground, step by step: a hidden admin login, a Python sandbox escape into a container, and Baron Samedit for root on the host."
+summary: "A backdoor in the page's own JavaScript, a Python sandbox escape, then an old sudo bug for root."
+art: "python"
+paint: "green"
+steps:
+  - name: "Scan"
+    text: "SSH and a Node.js app on port 80. The login and sign-up pages do nothing."
+    tools: "Nmap"
+  - name: "Dig"
+    text: "A hidden admin page checks its password in the page's own JavaScript."
+    tools: "Gobuster, Python"
+  - name: "Get in"
+    text: "The secret page runs Python. One import slips past the word filter."
+    tools: "curl, Python"
+  - name: "Get root"
+    text: "The same password works over SSH, then an old sudo bug gives root."
+    tools: "SSH, Python"
 ---
 
 import { Callout } from "@/components/Callout";

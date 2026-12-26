@@ -1,84 +1,24 @@
-import React, { useState } from "react";
-import {
-  Radio,
-  Server,
-  Cloud,
-  Shield,
-  Lock,
-  Cpu,
-  Wifi,
-  Key,
-  AlertTriangle,
-  ArrowRight,
-  ArrowDown,
-  ArrowLeft,
-  ChevronRight,
-  Skull,
-  Eye,
-  Zap,
-  Target,
-  Terminal,
-  Network,
-  ShieldAlert,
-  Container,
-  Database,
-  Smartphone,
-  HardDrive,
-} from "lucide-react";
+import { type ReactNode, useId, useState } from "react";
+import { Choices, type Message, MessageFlow, Widget } from "./Widget";
 
-/* ═══════════════════════════════════════════════════════
-   1. 5G ATTACK SURFACE MAP - Interactive layered diagram
-   ═══════════════════════════════════════════════════════ */
-
-interface AttackLayer {
-  id: string;
-  label: string;
-  icon: React.ReactNode;
-  color: string;
-  borderColor: string;
-  bgColor: string;
-  attacks: string[];
-  interfaces: string[];
-}
-
-const LAYERS: AttackLayer[] = [
+const LAYERS: { label: string; attacks: string[]; interfaces: string[] }[] = [
   {
-    id: "ue",
     label: "UE / SIM",
-    icon: <Smartphone className="h-4 w-4" />,
-    color: "text-violet-400",
-    borderColor: "border-violet-500/40",
-    bgColor: "bg-violet-500/8",
     attacks: ["SIM Clone", "SUCI De-anonymization", "Baseband Exploit", "Downgrade Attack"],
     interfaces: ["NR Uu"],
   },
   {
-    id: "ran",
     label: "RAN (gNodeB / DU / CU)",
-    icon: <Radio className="h-4 w-4" />,
-    color: "text-cyan-400",
-    borderColor: "border-cyan-500/40",
-    bgColor: "bg-cyan-500/8",
     attacks: ["Rogue gNodeB", "IMSI Capture", "BBU Firmware Extraction", "MML Injection"],
     interfaces: ["F1-C/F1-U", "eCPRI", "N2/N3"],
   },
   {
-    id: "transport",
     label: "Transport",
-    icon: <Network className="h-4 w-4" />,
-    color: "text-amber-400",
-    borderColor: "border-amber-500/40",
-    bgColor: "bg-amber-500/8",
     attacks: ["IPsec PSK Extraction", "GTP-U Probe", "SCTP INIT Flood", "eCPRI Replay"],
     interfaces: ["IPsec", "SCTP", "GTP-U"],
   },
   {
-    id: "core",
     label: "5G Core (SBA)",
-    icon: <Server className="h-4 w-4" />,
-    color: "text-red-400",
-    borderColor: "border-red-500/40",
-    bgColor: "bg-red-500/8",
     attacks: [
       "SSRF via SBI Headers",
       "NRF Poisoning",
@@ -89,22 +29,12 @@ const LAYERS: AttackLayer[] = [
     interfaces: ["HTTP/2 REST", "N32/SEPP"],
   },
   {
-    id: "crypto",
     label: "Crypto / HSM",
-    icon: <Lock className="h-4 w-4" />,
-    color: "text-emerald-400",
-    borderColor: "border-emerald-500/40",
-    bgColor: "bg-emerald-500/8",
     attacks: ["5G-AKA RAND Bias", "SUCI NULL Scheme", "HSM Session Exhaustion", "PKCS#11 Timing"],
     interfaces: ["PKCS#11", "ECIES"],
   },
   {
-    id: "k8s",
     label: "Kubernetes / CNF",
-    icon: <Container className="h-4 w-4" />,
-    color: "text-blue-400",
-    borderColor: "border-blue-500/40",
-    bgColor: "bg-blue-500/8",
     attacks: [
       "LFI → SA Token",
       "Cluster-admin Escalation",
@@ -114,1158 +44,434 @@ const LAYERS: AttackLayer[] = [
     interfaces: ["CNI", "Helm", "etcd"],
   },
   {
-    id: "iaas",
     label: "IaaS / Cloud",
-    icon: <Cloud className="h-4 w-4" />,
-    color: "text-orange-400",
-    borderColor: "border-orange-500/40",
-    bgColor: "bg-orange-500/8",
     attacks: ["Keystone Token Forgery", "Glance Image Poisoning", "QEMU Escape", "Supply Chain"],
     interfaces: ["OpenStack API", "Nova", "Neutron"],
   },
 ];
 
 export function AttackSurfaceMap() {
-  const [activeLayer, setActiveLayer] = useState<string | null>(null);
-
   return (
-    <div className="my-10 rounded-xl border border-border bg-card/80 overflow-hidden shadow-2xl font-mono">
-      {/* Header */}
-      <div className="flex items-center justify-between px-5 py-3 border-b border-border bg-muted/30">
-        <div className="flex items-center gap-2.5">
-          <div className="flex h-7 w-7 items-center justify-center rounded-md bg-red-500/20 border border-red-500/40">
-            <Target className="h-4 w-4 text-red-400" />
-          </div>
-          <span className="text-xs font-bold uppercase tracking-[0.2em] text-foreground">
-            5G Attack Surface - End-to-End Kill Chain
-          </span>
-        </div>
-        <div className="flex items-center gap-2">
-          <span className="w-2 h-2 rounded-full bg-red-500 animate-pulse" />
-          <span className="text-[12px] text-red-400 uppercase tracking-widest font-semibold">
-            Live Threat Map
-          </span>
-        </div>
+    <Widget
+      title="Where 5G can be attacked"
+      note="From the phone down to the cloud. Open a layer to see the attacks."
+    >
+      <div className="border-t border-line">
+        {LAYERS.map(({ label, attacks, interfaces }, i) => (
+          <details key={label} className="group border-b border-line">
+            <summary className="grid cursor-pointer list-none grid-cols-[2.25rem_minmax(0,1fr)_auto] items-baseline py-3 [&::-webkit-details-marker]:hidden">
+              <span className="font-display text-xl leading-snug">{i + 1}</span>
+              <span className="leading-normal">
+                <span className="font-semibold">{label}</span>
+                <span className="block text-[0.9375rem] text-soft">{interfaces.join(", ")}</span>
+              </span>
+              <span className="link">
+                <span className="group-open:hidden">{attacks.length} attacks</span>
+                <span className="hidden group-open:inline">Close</span>
+              </span>
+            </summary>
+            <ul className="list-disc space-y-1 pb-4 pl-14 marker:text-soft">
+              {attacks.map((attack) => (
+                <li key={attack}>{attack}</li>
+              ))}
+            </ul>
+          </details>
+        ))}
       </div>
-
-      {/* Layers */}
-      <div className="p-4 space-y-2">
-        {LAYERS.map((layer, idx) => {
-          const isActive = activeLayer === layer.id;
-          return (
-            <div key={layer.id}>
-              <button
-                onClick={() => setActiveLayer(isActive ? null : layer.id)}
-                className={`w-full text-left rounded-lg border transition-all duration-300 cursor-pointer ${
-                  isActive
-                    ? `${layer.borderColor} ${layer.bgColor} shadow-lg`
-                    : "border-border/50 bg-background/40 hover:border-border hover:bg-muted/20"
-                }`}
-              >
-                <div className="flex items-center justify-between px-4 py-3">
-                  <div className="flex items-center gap-3">
-                    <span className={`text-[12px] font-bold text-muted-foreground w-4`}>
-                      {String(idx + 1).padStart(2, "0")}
-                    </span>
-                    <span className={layer.color}>{layer.icon}</span>
-                    <span className="text-sm font-semibold text-foreground">{layer.label}</span>
-                    <div className="hidden sm:flex items-center gap-1.5 ml-2">
-                      {layer.interfaces.map((iface) => (
-                        <span
-                          key={iface}
-                          className="rounded border border-border/50 bg-muted/40 px-1.5 py-0.5 text-[12px] text-muted-foreground font-medium"
-                        >
-                          {iface}
-                        </span>
-                      ))}
-                    </div>
-                  </div>
-                  <div className="flex items-center gap-2">
-                    <span className="text-[12px] text-muted-foreground">
-                      {layer.attacks.length} vectors
-                    </span>
-                    <ChevronRight
-                      className={`h-4 w-4 text-muted-foreground transition-transform duration-200 ${isActive ? "rotate-90" : ""}`}
-                    />
-                  </div>
-                </div>
-              </button>
-
-              {/* Expanded attacks */}
-              {isActive && (
-                <div className="mt-1 ml-8 mr-2 mb-2 grid grid-cols-1 sm:grid-cols-2 gap-1.5 animate-in slide-in-from-top-2 duration-200">
-                  {layer.attacks.map((attack) => (
-                    <div
-                      key={attack}
-                      className={`flex items-center gap-2 rounded-md border ${layer.borderColor} ${layer.bgColor} px-3 py-2 text-xs`}
-                    >
-                      <AlertTriangle className={`h-3 w-3 ${layer.color} shrink-0`} />
-                      <span className="text-foreground/90">{attack}</span>
-                    </div>
-                  ))}
-                </div>
-              )}
-
-              {/* Connector arrow */}
-              {idx < LAYERS.length - 1 && (
-                <div className="flex justify-center py-0.5">
-                  <div className="flex flex-col items-center">
-                    <div className="w-px h-2 bg-muted-foreground/20" />
-                    <ChevronRight className="h-3 w-3 text-muted-foreground rotate-90" />
-                  </div>
-                </div>
-              )}
-            </div>
-          );
-        })}
-      </div>
-    </div>
+    </Widget>
   );
 }
 
-/* ═══════════════════════════════════════════════════════
-   2. THREAT ACTOR CARDS
-   ═══════════════════════════════════════════════════════ */
-
-interface ThreatActor {
-  name: string;
-  origin: string;
-  targets: string;
-  ttps: string;
-  color: string;
-  borderColor: string;
-  bgColor: string;
-}
-
-const THREAT_ACTORS: ThreatActor[] = [
+const THREAT_ACTORS = [
   {
     name: "Salt Typhoon",
     origin: "PRC-linked APT",
     targets: "U.S. broadband providers, lawful intercept infrastructure",
     ttps: "SBI exploitation, LI system compromise, credential theft from CNF service accounts",
-    color: "text-red-400",
-    borderColor: "border-red-500/30",
-    bgColor: "bg-red-500/5",
   },
   {
     name: "APT41",
     origin: "China (dual espionage/financial)",
     targets: "Global telecoms, SMS interception for dissident tracking",
     ttps: "SS7/Diameter interworking abuse, SMS lure delivery, supply chain compromise",
-    color: "text-amber-400",
-    borderColor: "border-amber-500/30",
-    bgColor: "bg-amber-500/5",
   },
   {
     name: "APT43",
     origin: "DPRK-linked",
     targets: "Korean & Southeast Asian carriers",
     ttps: "N32/SEPP roaming exploitation, subscriber metadata harvesting, SMS interception",
-    color: "text-violet-400",
-    borderColor: "border-violet-500/30",
-    bgColor: "bg-violet-500/5",
   },
 ];
 
 export function ThreatActorCards() {
   return (
-    <div className="my-10 rounded-xl border border-border bg-card/80 overflow-hidden shadow-2xl font-mono">
-      <div className="flex items-center justify-between px-5 py-3 border-b border-border bg-muted/30">
-        <div className="flex items-center gap-2.5">
-          <div className="flex h-7 w-7 items-center justify-center rounded-md bg-red-500/20 border border-red-500/40">
-            <Skull className="h-4 w-4 text-red-400" />
-          </div>
-          <span className="text-xs font-bold uppercase tracking-[0.2em] text-foreground">
-            Active Threat Actors Targeting 5G
-          </span>
-        </div>
-        <span className="rounded-full border border-red-500/30 bg-red-500/10 px-3 py-1 text-[12px] text-red-400 uppercase tracking-widest font-semibold flex items-center gap-1.5">
-          <span className="w-1.5 h-1.5 rounded-full bg-red-500 animate-pulse" />
-          Active
-        </span>
-      </div>
-
-      <div className="p-4 grid grid-cols-1 md:grid-cols-3 gap-3">
-        {THREAT_ACTORS.map((actor) => (
-          <div
-            key={actor.name}
-            className={`rounded-lg border ${actor.borderColor} ${actor.bgColor} p-4 transition-all duration-200 hover:shadow-md`}
-          >
-            <div className="flex items-center gap-2 mb-3">
-              <Eye className={`h-4 w-4 ${actor.color}`} />
-              <span className={`text-sm font-bold ${actor.color}`}>{actor.name}</span>
-            </div>
-            <div className="space-y-2 text-[12px]">
-              <div>
-                <span className="text-muted-foreground uppercase tracking-wider font-semibold">
-                  Origin:{" "}
-                </span>
-                <span className="text-foreground/80">{actor.origin}</span>
-              </div>
-              <div>
-                <span className="text-muted-foreground uppercase tracking-wider font-semibold">
-                  Targets:{" "}
-                </span>
-                <span className="text-foreground/80">{actor.targets}</span>
-              </div>
-              <div>
-                <span className="text-muted-foreground uppercase tracking-wider font-semibold">
-                  TTPs:{" "}
-                </span>
-                <span className="text-foreground/80">{actor.ttps}</span>
-              </div>
-            </div>
+    <Widget title="Groups that attack telecoms">
+      <div className="grid gap-x-8 gap-y-6 border-t border-line pt-5 sm:grid-cols-3">
+        {THREAT_ACTORS.map(({ name, origin, targets, ttps }) => (
+          <div key={name}>
+            <p className="font-display text-xl">{name}</p>
+            <dl className="mt-2 space-y-2 text-[0.9375rem] leading-normal">
+              {[
+                ["From", origin],
+                ["Targets", targets],
+                ["Methods", ttps],
+              ].map(([label, value]) => (
+                <div key={label}>
+                  <dt className="font-semibold text-soft">{label}</dt>
+                  <dd>{value}</dd>
+                </div>
+              ))}
+            </dl>
           </div>
         ))}
       </div>
-    </div>
+    </Widget>
   );
 }
 
-/* ═══════════════════════════════════════════════════════
-   3. ROGUE gNODEB ATTACK FLOW
-   ═══════════════════════════════════════════════════════ */
-
-interface FlowStep {
-  num: number;
-  from: string;
-  fromIcon: React.ReactNode;
-  fromColor: string;
-  to: string;
-  toIcon: React.ReactNode;
-  toColor: string;
-  action: string;
-  critical?: boolean;
-  dir?: "right" | "left";
-}
-
-const ROGUE_GNB_STEPS: FlowStep[] = [
+const ROGUE_GNB_STEPS: Message[] = [
   {
-    num: 1,
     from: "Attacker SDR",
-    fromIcon: <Radio className="h-3.5 w-3.5" />,
-    fromColor: "red",
     to: "Target UE",
-    toIcon: <Smartphone className="h-3.5 w-3.5" />,
-    toColor: "blue",
-    action: "Broadcast rogue SSB (stronger RSRP)",
-    dir: "right",
+    text: "Broadcast rogue SSB (stronger RSRP)",
   },
   {
-    num: 2,
     from: "Target UE",
-    fromIcon: <Smartphone className="h-3.5 w-3.5" />,
-    fromColor: "blue",
     to: "Rogue gNodeB",
-    toIcon: <Radio className="h-3.5 w-3.5" />,
-    toColor: "red",
-    action: "Attach with SUCI (NULL scheme → plaintext SUPI)",
-    dir: "right",
+    text: "Attach with SUCI (NULL scheme → plaintext SUPI)",
   },
   {
-    num: 3,
     from: "Rogue gNodeB",
-    fromIcon: <Radio className="h-3.5 w-3.5" />,
-    fromColor: "red",
     to: "Target UE",
-    toIcon: <Smartphone className="h-3.5 w-3.5" />,
-    toColor: "blue",
-    action: "Force NEA0 (null cipher) in Security Mode Command",
+    text: "Force NEA0 (null cipher) in Security Mode Command",
     critical: true,
-    dir: "right",
   },
   {
-    num: 4,
     from: "Target UE",
-    fromIcon: <Smartphone className="h-3.5 w-3.5" />,
-    fromColor: "blue",
     to: "Rogue Core",
-    toIcon: <Server className="h-3.5 w-3.5" />,
-    toColor: "red",
-    action: "Complete 5G-AKA - all NAS in cleartext",
-    dir: "right",
+    text: "Complete 5G-AKA - all NAS in cleartext",
   },
   {
-    num: 5,
     from: "Rogue Core",
-    fromIcon: <Server className="h-3.5 w-3.5" />,
-    fromColor: "red",
     to: "Attacker",
-    toIcon: <Terminal className="h-3.5 w-3.5" />,
-    toColor: "red",
-    action: "Log RAND/AUTN/XRES*/K_SEAF vectors",
-    dir: "right",
+    text: "Log RAND/AUTN/XRES*/K_SEAF vectors",
   },
 ];
 
-function FlowStepRow({ step }: { step: FlowStep }) {
-  const getColor = (c: string) => {
-    switch (c) {
-      case "red":
-        return "border-red-500/40 bg-red-500/10 text-red-400";
-      case "blue":
-        return "border-blue-500/40 bg-blue-500/10 text-blue-400";
-      case "amber":
-        return "border-amber-500/40 bg-amber-500/10 text-amber-400";
-      default:
-        return "border-border bg-muted/60 text-foreground/90";
-    }
-  };
-
-  const isCritical = step.critical;
-  const isLeft = step.dir === "left";
-
-  return (
-    <div
-      className={`relative flex items-center justify-between gap-1.5 md:gap-3 w-full py-1.5 px-1 rounded-lg transition-all ${isCritical ? "bg-red-950/20 border border-red-500/30" : ""}`}
-    >
-      {/* From Node Card */}
-      <div
-        className={`flex items-center gap-1.5 shrink-0 px-2 md:px-3 py-2 rounded-lg border text-[12px] md:text-xs font-semibold uppercase tracking-wider w-[105px] md:w-[145px] justify-center text-center shadow-sm ${getColor(step.fromColor)}`}
-      >
-        {step.fromIcon}
-        <span className="truncate font-mono">{step.from}</span>
-      </div>
-
-      {/* Central Arrow & Action Track */}
-      <div className="relative flex-grow flex items-center justify-center min-w-[120px] md:min-w-[200px] h-10 px-1">
-        {/* Glowing Arrow Line */}
-        <div
-          className={`absolute w-full h-[2px] rounded-full ${
-            isCritical
-              ? "bg-gradient-to-r from-red-500/30 via-red-500 to-red-500/30 shadow-[0_0_8px_rgba(239,68,68,0.6)] animate-pulse"
-              : "bg-gradient-to-r from-cyan-500/20 via-cyan-500/50 to-cyan-500/20"
-          }`}
-        />
-
-        {/* Directional Arrow Icon */}
-        {isLeft ? (
-          <ArrowLeft
-            className={`absolute left-0 z-10 shrink-0 ${
-              isCritical ? "text-red-400 animate-pulse" : "text-cyan-400"
-            }`}
-            size={16}
-          />
-        ) : (
-          <ArrowRight
-            className={`absolute right-0 z-10 shrink-0 ${
-              isCritical ? "text-red-400 animate-pulse" : "text-cyan-400"
-            }`}
-            size={16}
-          />
-        )}
-
-        {/* Center Action Badge */}
-        <div
-          className={`relative z-20 flex items-center gap-1.5 px-2.5 py-1 rounded-full border text-[12px] md:text-[12px] font-mono font-medium tracking-wide shadow-md max-w-[95%] truncate ${
-            isCritical
-              ? "border-red-500/60 bg-red-950/90 text-red-300 shadow-[0_0_12px_rgba(239,68,68,0.25)]"
-              : "border-cyan-500/30 bg-card/95 text-cyan-300 backdrop-blur-sm"
-          }`}
-        >
-          <span
-            className={`flex items-center justify-center w-4 h-4 rounded-full text-[12px] font-bold shrink-0 ${
-              isCritical
-                ? "bg-red-500/30 text-red-200 border border-red-400/50"
-                : "bg-cyan-500/20 text-cyan-300 border border-cyan-500/40"
-            }`}
-          >
-            {step.num}
-          </span>
-          <span className="truncate">{step.action}</span>
-        </div>
-      </div>
-
-      {/* To Node Card */}
-      <div
-        className={`flex items-center gap-1.5 shrink-0 px-2 md:px-3 py-2 rounded-lg border text-[12px] md:text-xs font-semibold uppercase tracking-wider w-[105px] md:w-[145px] justify-center text-center shadow-sm ${getColor(step.toColor)}`}
-      >
-        {step.toIcon}
-        <span className="truncate font-mono">{step.to}</span>
-      </div>
-    </div>
-  );
-}
-
 export function RogueGnbFlow() {
   return (
-    <div className="my-10 rounded-xl border border-border bg-card/80 overflow-hidden shadow-2xl font-mono">
-      <div className="flex items-center justify-between px-5 py-3 border-b border-border bg-muted/30">
-        <div className="flex items-center gap-2.5">
-          <div className="flex h-7 w-7 items-center justify-center rounded-md bg-red-500/20 border border-red-500/40">
-            <Radio className="h-4 w-4 text-red-400" />
-          </div>
-          <span className="text-xs font-bold uppercase tracking-[0.2em] text-foreground">
-            Rogue gNodeB Attack Flow
-          </span>
-        </div>
-        <span className="rounded-full border border-red-500/30 bg-red-500/10 px-3 py-1 text-[12px] text-red-400 uppercase tracking-widest font-semibold">
-          5 Steps
-        </span>
-      </div>
-      <div className="p-4 space-y-4">
-        {ROGUE_GNB_STEPS.map((step) => (
-          <FlowStepRow key={step.num} step={step} />
-        ))}
-        <div className="mt-4 flex items-center justify-center gap-2 rounded-lg border border-red-500/30 bg-red-500/10 p-3">
-          <Key className="h-4 w-4 text-red-400" />
-          <span className="text-[12px] font-bold uppercase tracking-wider text-red-400">
-            Result: SUPI Exposed + Authentication Vectors Captured + Cleartext NAS Traffic
-          </span>
-        </div>
-      </div>
-    </div>
+    <Widget title="The fake base station attack">
+      <MessageFlow
+        messages={ROGUE_GNB_STEPS}
+        result="the SUPI is exposed, authentication vectors are captured and NAS traffic is in cleartext."
+      />
+    </Widget>
   );
 }
 
-/* ═══════════════════════════════════════════════════════
-   4. GHOST SMF ATTACK SEQUENCE
-   ═══════════════════════════════════════════════════════ */
-
-const GHOST_SMF_STEPS: FlowStep[] = [
+const GHOST_SMF_STEPS: Message[] = [
   {
-    num: 1,
     from: "Attacker",
-    fromIcon: <Terminal className="h-3.5 w-3.5" />,
-    fromColor: "red",
     to: "NEF",
-    toIcon: <Server className="h-3.5 w-3.5" />,
-    toColor: "amber",
-    action: "SSRF via Nnef_EventExposure notifUri",
+    text: "SSRF via Nnef_EventExposure notifUri",
   },
   {
-    num: 2,
     from: "NEF (SSRF)",
-    fromIcon: <Server className="h-3.5 w-3.5" />,
-    fromColor: "amber",
     to: "NRF",
-    toIcon: <Database className="h-3.5 w-3.5" />,
-    toColor: "amber",
-    action: "Reach internal NRF via SSRF",
+    text: "Reach internal NRF via SSRF",
   },
   {
-    num: 3,
     from: "Attacker",
-    fromIcon: <Terminal className="h-3.5 w-3.5" />,
-    fromColor: "red",
     to: "NRF",
-    toIcon: <Database className="h-3.5 w-3.5" />,
-    toColor: "amber",
-    action: "Register rogue SMF via Nnrf_NFRegister",
+    text: "Register rogue SMF via Nnrf_NFRegister",
     critical: true,
   },
   {
-    num: 4,
     from: "AMF",
-    fromIcon: <Server className="h-3.5 w-3.5" />,
-    fromColor: "blue",
     to: "Rogue SMF",
-    toIcon: <Terminal className="h-3.5 w-3.5" />,
-    toColor: "red",
-    action: "Sends PDU sessions to rogue SMF",
+    text: "Sends PDU sessions to rogue SMF",
   },
   {
-    num: 5,
     from: "Rogue SMF",
-    fromIcon: <Terminal className="h-3.5 w-3.5" />,
-    fromColor: "red",
     to: "Real SMF",
-    toIcon: <Server className="h-3.5 w-3.5" />,
-    toColor: "blue",
-    action: "Forward traffic (full MITM - zero degradation)",
+    text: "Forward traffic (full MITM - zero degradation)",
   },
 ];
 
 export function GhostSmfFlow() {
   return (
-    <div className="my-10 rounded-xl border border-border bg-card/80 overflow-hidden shadow-2xl font-mono">
-      <div className="flex items-center justify-between px-5 py-3 border-b border-border bg-muted/30">
-        <div className="flex items-center gap-2.5">
-          <div className="flex h-7 w-7 items-center justify-center rounded-md bg-amber-500/20 border border-amber-500/40">
-            <ShieldAlert className="h-4 w-4 text-amber-400" />
-          </div>
-          <span className="text-xs font-bold uppercase tracking-[0.2em] text-foreground">
-            Ghost SMF - NRF Poisoning Kill Chain
-          </span>
-        </div>
-        <span className="rounded-full border border-amber-500/30 bg-amber-500/10 px-3 py-1 text-[12px] text-amber-400 uppercase tracking-widest font-semibold">
-          MITM
-        </span>
-      </div>
-      <div className="p-4 space-y-4">
-        {GHOST_SMF_STEPS.map((step) => (
-          <FlowStepRow key={step.num} step={step} />
-        ))}
-        <div className="mt-4 flex items-center justify-center gap-2 rounded-lg border border-amber-500/30 bg-amber-500/10 p-3">
-          <Eye className="h-4 w-4 text-amber-400" />
-          <span className="text-[12px] font-bold uppercase tracking-wider text-amber-400">
-            Result: Full PDU Session Interception - SUPI, TEID, QFI, SMS, Location
-          </span>
-        </div>
-      </div>
-    </div>
+    <Widget title="Ghost SMF: poisoning the NRF">
+      <MessageFlow
+        messages={GHOST_SMF_STEPS}
+        result="full PDU session interception: SUPI, TEID, QFI, SMS and location."
+      />
+    </Widget>
   );
 }
 
-/* ═══════════════════════════════════════════════════════
-   5. BASEBAND-TO-CLOUD KILL CHAIN TIMELINE
-   ═══════════════════════════════════════════════════════ */
-
-interface KillChainDay {
-  day: string;
-  title: string;
-  detail: string;
-  icon: React.ReactNode;
-  color: string;
-  borderColor: string;
-  bgColor: string;
-}
-
-const KILL_CHAIN_DAYS: KillChainDay[] = [
+const KILL_CHAIN_DAYS = [
   {
     day: "Day 0",
     title: "Physical Access",
     detail: "UART dump → U-Boot → SPI flash image from cell-site BBU cabinet",
-    icon: <HardDrive className="h-3.5 w-3.5" />,
-    color: "text-slate-300",
-    borderColor: "border-slate-400/40",
-    bgColor: "bg-slate-500/8",
   },
   {
     day: "Day 1",
     title: "Firmware RE",
     detail: "Extract /etc/ipsec.secrets → IPsec PSK for transport network",
-    icon: <Cpu className="h-3.5 w-3.5" />,
-    color: "text-slate-400",
-    borderColor: "border-slate-400/40",
-    bgColor: "bg-slate-500/8",
   },
   {
     day: "Day 2",
     title: "Transport Pivot",
     detail: "IPsec tunnel into 5G core transport VLAN - bypass all edge firewalls",
-    icon: <Network className="h-3.5 w-3.5" />,
-    color: "text-cyan-400",
-    borderColor: "border-cyan-500/40",
-    bgColor: "bg-cyan-500/8",
   },
   {
     day: "Day 3",
     title: "Core Recon",
     detail: "SCTP scan of AMF pool → find debug port 8080 (Open5GS WebUI)",
-    icon: <Target className="h-3.5 w-3.5" />,
-    color: "text-cyan-400",
-    borderColor: "border-cyan-500/40",
-    bgColor: "bg-cyan-500/8",
   },
   {
     day: "Day 4",
     title: "K8s Initial Access",
     detail: "LFI in AMF WebUI → K8s service account token → cluster-admin",
-    icon: <Terminal className="h-3.5 w-3.5" />,
-    color: "text-amber-400",
-    borderColor: "border-amber-500/40",
-    bgColor: "bg-amber-500/8",
   },
   {
     day: "Day 5",
     title: "Secret Dump",
     detail: "Dump all 5g-core secrets → mTLS certs + NRF JWT signing key",
-    icon: <Key className="h-3.5 w-3.5" />,
-    color: "text-amber-400",
-    borderColor: "border-amber-500/40",
-    bgColor: "bg-amber-500/8",
   },
   {
     day: "Day 6",
     title: "Ghost SMF",
     detail: "Register rogue SMF via NRF → intercept all new PDU sessions",
-    icon: <ShieldAlert className="h-3.5 w-3.5" />,
-    color: "text-red-400",
-    borderColor: "border-red-500/40",
-    bgColor: "bg-red-500/8",
   },
   {
     day: "Day 7",
     title: "Data Exfiltration",
     detail: "SUPI, TEID, location, SMS content for 50k subscribers",
-    icon: <Eye className="h-3.5 w-3.5" />,
-    color: "text-red-400",
-    borderColor: "border-red-500/40",
-    bgColor: "bg-red-500/8",
   },
   {
     day: "Day 8",
     title: "IaaS Pivot",
     detail: "Keystone token from metadata service → full OpenStack API access",
-    icon: <Cloud className="h-3.5 w-3.5" />,
-    color: "text-red-500",
-    borderColor: "border-red-600/40",
-    bgColor: "bg-red-600/8",
   },
   {
     day: "Day 9",
     title: "Hypervisor Root",
     detail: "Glance image upload → Nova boot → QEMU escape → host root",
-    icon: <Server className="h-3.5 w-3.5" />,
-    color: "text-red-500",
-    borderColor: "border-red-600/40",
-    bgColor: "bg-red-600/8",
   },
   {
     day: "Day 10",
     title: "HSM Compromise",
     detail: "PKCS#11 → C_WrapKey to attacker HSM → operator master K extracted",
-    icon: <Lock className="h-3.5 w-3.5" />,
-    color: "text-red-600",
-    borderColor: "border-red-700/40",
-    bgColor: "bg-red-700/8",
   },
   {
     day: "Day 11+",
     title: "Total Network Pwn",
     detail: "Real-time tracking, SMS interception, unauthorized wiretaps, persistent backdoor",
-    icon: <Skull className="h-3.5 w-3.5" />,
-    color: "text-red-600",
-    borderColor: "border-red-700/50",
-    bgColor: "bg-red-700/10",
   },
 ];
 
 export function KillChainTimeline() {
   return (
-    <div className="my-10 rounded-xl border border-border bg-card/80 overflow-hidden shadow-2xl font-mono">
-      <div className="flex items-center justify-between px-5 py-3 border-b border-border bg-muted/30">
-        <div className="flex items-center gap-2.5">
-          <div className="flex h-7 w-7 items-center justify-center rounded-md bg-red-500/20 border border-red-500/40">
-            <Zap className="h-4 w-4 text-red-400" />
-          </div>
-          <span className="text-xs font-bold uppercase tracking-[0.2em] text-foreground">
-            Baseband to Cloud - Full Kill Chain
-          </span>
-        </div>
-        <span className="rounded-full border border-red-500/30 bg-red-500/10 px-3 py-1 text-[12px] text-red-400 uppercase tracking-widest font-semibold">
-          12 Phases
-        </span>
-      </div>
-
-      <div className="p-4 space-y-2">
-        {KILL_CHAIN_DAYS.map((step, idx) => (
-          <div key={idx} className="group">
-            {/* Card */}
-            <div
-              className={`rounded-lg border ${step.borderColor} bg-background/60 overflow-hidden transition-all duration-200 hover:shadow-md`}
-            >
-              <div className="flex flex-wrap items-center justify-between gap-2 px-4 py-2.5">
-                <div className="flex items-center gap-2 min-w-0">
-                  <span className={`text-[12px] font-bold uppercase tracking-widest ${step.color}`}>
-                    {step.day}
-                  </span>
-                  <ChevronRight className="h-3 w-3 text-muted-foreground shrink-0" />
-                  <span className="text-sm font-semibold text-foreground">{step.title}</span>
-                </div>
-              </div>
-              <div className="px-4 pb-2.5">
-                <p className="text-[12px] text-muted-foreground leading-relaxed">{step.detail}</p>
-              </div>
+    <Widget title="From the cell tower to the cloud, day by day">
+      <ol className="border-t border-line">
+        {KILL_CHAIN_DAYS.map(({ day, title, detail }) => (
+          <li
+            key={day}
+            className="grid gap-x-6 border-b border-line py-3.5 leading-normal sm:grid-cols-[5rem_minmax(0,1fr)]"
+          >
+            <span className="font-semibold text-link">{day}</span>
+            <div>
+              <p className="font-semibold">{title}</p>
+              <p className="mt-0.5">{detail}</p>
             </div>
-          </div>
+          </li>
         ))}
-      </div>
-    </div>
+      </ol>
+    </Widget>
   );
 }
 
-/* ═══════════════════════════════════════════════════════
-   6. IMPACT STATS DASHBOARD
-   ═══════════════════════════════════════════════════════ */
-
-interface ImpactStat {
-  label: string;
-  value: string;
-  icon: React.ReactNode;
-  color: string;
-}
-
-const IMPACT_STATS: ImpactStat[] = [
-  {
-    label: "Attack Layers",
-    value: "7",
-    icon: <Target className="h-5 w-5" />,
-    color: "text-cyan-400",
-  },
-  {
-    label: "Attack Vectors",
-    value: "30+",
-    icon: <AlertTriangle className="h-5 w-5" />,
-    color: "text-red-400",
-  },
-  {
-    label: "3GPP Specs Referenced",
-    value: "12",
-    icon: <Database className="h-5 w-5" />,
-    color: "text-amber-400",
-  },
-  {
-    label: "Open Source Tools",
-    value: "25+",
-    icon: <Terminal className="h-5 w-5" />,
-    color: "text-emerald-400",
-  },
-];
-
-export function ImpactDashboard() {
-  return (
-    <div className="my-10 grid grid-cols-2 md:grid-cols-4 gap-3 font-mono">
-      {IMPACT_STATS.map((stat) => (
-        <div
-          key={stat.label}
-          className="rounded-lg border border-border bg-card/80 p-4 text-center transition-all duration-200 hover:shadow-md hover:border-border"
-        >
-          <div className={`flex justify-center mb-2 ${stat.color}`}>{stat.icon}</div>
-          <div className="text-2xl font-black text-foreground">{stat.value}</div>
-          <div className="text-[12px] uppercase tracking-widest text-muted-foreground mt-1">
-            {stat.label}
-          </div>
-        </div>
-      ))}
-    </div>
-  );
-}
-
-/* ═══════════════════════════════════════════════════════
-   7. SUCI PRIVACY FLOW
-   ═══════════════════════════════════════════════════════ */
+const SCHEMES = [
+  ["normal", "Normal scheme"],
+  ["null", "NULL scheme"],
+] as const;
 
 export function SuciFlow() {
-  const [showVuln, setShowVuln] = useState(false);
-
+  const [scheme, setScheme] = useState<"normal" | "null">("normal");
   return (
-    <div className="my-10 rounded-xl border border-border bg-card/80 overflow-hidden shadow-2xl font-mono">
-      <div className="flex items-center justify-between px-5 py-3 border-b border-border bg-muted/30">
-        <div className="flex items-center gap-2.5">
-          <div className="flex h-7 w-7 items-center justify-center rounded-md bg-emerald-500/20 border border-emerald-500/40">
-            <Lock className="h-4 w-4 text-emerald-400" />
-          </div>
-          <span className="text-xs font-bold uppercase tracking-[0.2em] text-foreground">
-            SUCI Privacy Protection - Normal vs. NULL Scheme
-          </span>
-        </div>
-        <button
-          onClick={() => setShowVuln(!showVuln)}
-          className="rounded-full border border-red-500/30 bg-red-500/10 px-3 py-1 text-[12px] text-red-400 uppercase tracking-widest font-semibold cursor-pointer hover:bg-red-500/20 transition-colors"
-        >
-          {showVuln ? "Show Protected" : "Show Vulnerable"}
-        </button>
-      </div>
-
-      <div className="p-5">
-        {!showVuln ? (
-          /* Protected Flow */
-          <div className="space-y-3">
-            <div className="flex items-center gap-3 text-sm">
-              <div className="flex items-center gap-1.5 px-3 py-2 rounded-md border border-blue-500/40 bg-blue-500/8 text-blue-400 font-semibold w-24 justify-center">
-                <Smartphone className="h-3.5 w-3.5" /> UE
-              </div>
-              <div className="flex-1 relative h-8 flex items-center">
-                <div className="w-full h-[2px] bg-emerald-500/40" />
-                <ArrowRight className="absolute right-0 text-emerald-500/60" size={14} />
-                <div className="absolute top-[-10px] left-1/2 -translate-x-1/2 bg-card px-2 text-[12px] text-emerald-400 whitespace-nowrap flex items-center gap-1">
-                  <Lock className="h-3 w-3" /> SUCI (ECIES P-256 encrypted)
-                </div>
-              </div>
-              <div className="flex items-center gap-1.5 px-3 py-2 rounded-md border border-emerald-500/40 bg-emerald-500/8 text-emerald-400 font-semibold w-24 justify-center">
-                <Server className="h-3.5 w-3.5" /> AUSF
-              </div>
-            </div>
-            <div className="text-center text-[12px] text-emerald-400 font-semibold">
-              ✓ SUPI concealed - IMSI never exposed over the air
-            </div>
-          </div>
+    <Widget title="How SUCI hides your identity, and when it does not">
+      <Choices label="Scheme" options={SCHEMES} value={scheme} onChange={setScheme} />
+      <div className="mt-5" aria-live="polite">
+        {scheme === "normal" ? (
+          <MessageFlow
+            messages={[
+              { from: "Phone (UE)", to: "AUSF", text: "SUCI, encrypted with ECIES P-256" },
+            ]}
+            result="the SUPI stays hidden. The IMSI is never sent over the air."
+          />
         ) : (
-          /* Vulnerable Flow */
-          <div className="space-y-3">
-            <div className="flex items-center gap-3 text-sm">
-              <div className="flex items-center gap-1.5 px-3 py-2 rounded-md border border-blue-500/40 bg-blue-500/8 text-blue-400 font-semibold w-24 justify-center">
-                <Smartphone className="h-3.5 w-3.5" /> UE
-              </div>
-              <div className="flex-1 relative h-8 flex items-center">
-                <div className="w-full h-[2px] bg-red-500/40" />
-                <ArrowRight className="absolute right-0 text-red-500/60" size={14} />
-                <div className="absolute top-[-10px] left-1/2 -translate-x-1/2 bg-card px-2 text-[12px] text-red-400 whitespace-nowrap flex items-center gap-1">
-                  <AlertTriangle className="h-3 w-3" /> SUPI (plaintext - NULL scheme 0x0)
-                </div>
-              </div>
-              <div className="flex items-center gap-1.5 px-3 py-2 rounded-md border border-red-500/40 bg-red-500/8 text-red-400 font-semibold w-24 justify-center">
-                <Radio className="h-3.5 w-3.5" /> Rogue
-              </div>
-            </div>
-            <div className="text-center text-[12px] text-red-400 font-semibold">
-              ✕ SUPI exposed - attacker captures IMSI in real-time
-            </div>
-          </div>
+          <MessageFlow
+            messages={[
+              {
+                from: "Phone (UE)",
+                to: "Rogue base station",
+                text: "SUPI in plain text, NULL scheme 0x0",
+                critical: true,
+              },
+            ]}
+            result="the SUPI is exposed. The attacker captures the IMSI in real time."
+          />
         )}
       </div>
-    </div>
+    </Widget>
   );
 }
 
-/* ═══════════════════════════════════════════════════════
-   8. 5G KEY HIERARCHY COMPONENT
-   ═══════════════════════════════════════════════════════ */
+const KEYS = [
+  ["K", "SIM card (USIM) and telecom core (UDM)", "Both hold the same secret master key."],
+  [
+    "K_AUSF",
+    "Home network (AUSF)",
+    "Both sides prove who they are with 5G-AKA. This key is the result.",
+  ],
+  ["K_AMF", "Local core network (AMF)", "The key is passed to the core network of the local city."],
+  ["K_NASint, K_NASenc", "Core traffic (NAS layer)", "Encrypts messages from phone to core."],
+  ["K_RRC, K_UP", "Radio traffic (gNodeB)", "Encrypts radio signals from phone to tower."],
+];
 
 export function FiveGKeyHierarchy() {
   return (
-    <div className="my-10 rounded-xl border border-border bg-card/80 overflow-hidden shadow-2xl font-mono">
-      <div className="flex items-center justify-between px-5 py-3 border-b border-border bg-muted/30">
-        <div className="flex items-center gap-2.5">
-          <div className="flex h-7 w-7 items-center justify-center rounded-md bg-violet-500/20 border border-violet-500/40">
-            <Key className="h-4 w-4 text-violet-400" />
-          </div>
-          <span className="text-xs font-bold uppercase tracking-[0.2em] text-foreground">
-            How 5G Keys Are Generated
-          </span>
-        </div>
-        <span className="hidden sm:inline-block rounded-full border border-violet-500/30 bg-violet-500/10 px-3 py-1 text-[12px] text-violet-400 uppercase tracking-widest font-semibold">
-          Key Hierarchy (TS 33.501)
-        </span>
-      </div>
-
-      <div className="p-6 flex flex-col items-center gap-4">
-        {/* Tier 1: Root Keys */}
-        <div className="w-full flex justify-between items-center max-w-2xl bg-muted/20 rounded-xl p-4 border border-border/50">
-          <div className="flex-1 text-center">
-            <div className="inline-flex items-center justify-center gap-2 text-xs font-bold text-violet-400 uppercase mb-1">
-              <Smartphone className="h-4 w-4" /> 1. SIM Card (USIM)
+    <Widget
+      title="How 5G keys are made"
+      note="Key hierarchy from TS 33.501. Each key is derived from the one above. K_AMF gives the last two."
+    >
+      <ol className="border-t border-line">
+        {KEYS.map(([key, where, what], i) => (
+          <li
+            key={key}
+            className="grid gap-x-6 border-b border-line py-3.5 leading-normal sm:grid-cols-[11rem_minmax(0,1fr)]"
+          >
+            <span className="font-mono text-[0.9375rem] font-semibold leading-6">{key}</span>
+            <div style={{ paddingLeft: `${Math.min(i, 3) * 1.25}rem` }}>
+              <p className="font-semibold">{where}</p>
+              <p className="mt-0.5">{what}</p>
             </div>
-            <p className="text-[12px] text-muted-foreground mt-1">
-              Holds the secret Master Key (K)
-            </p>
-          </div>
-
-          <div className="px-4 flex flex-col items-center">
-            <span className="text-[12px] font-bold text-muted-foreground mb-1 uppercase tracking-widest">
-              5G-AKA
-            </span>
-            <Lock className="h-4 w-4 text-emerald-400" />
-          </div>
-
-          <div className="flex-1 text-center">
-            <div className="inline-flex items-center justify-center gap-2 text-xs font-bold text-red-400 uppercase mb-1">
-              <Database className="h-4 w-4" /> 1. Telecom Core (UDM)
-            </div>
-            <p className="text-[12px] text-muted-foreground mt-1">
-              Holds the matching Master Key (K)
-            </p>
-          </div>
-        </div>
-
-        <ArrowDown className="h-5 w-5 text-muted-foreground opacity-50" />
-
-        {/* Tier 2: Home Network Anchor */}
-        <div className="w-full max-w-md rounded-lg border border-amber-500/40 bg-amber-500/10 p-3 text-center">
-          <div className="text-xs font-bold text-amber-400 uppercase mb-1">
-            2. Home Network Auth (AUSF)
-          </div>
-          <div className="text-[12px] font-mono text-foreground font-semibold">Derives K_AUSF</div>
-          <span className="text-[12px] text-muted-foreground block mt-1">
-            Both sides prove who they are. K_AUSF is born.
-          </span>
-        </div>
-
-        <ArrowDown className="h-5 w-5 text-muted-foreground opacity-50" />
-
-        {/* Tier 3: Serving Network Anchor */}
-        <div className="w-full max-w-md rounded-lg border border-cyan-500/40 bg-cyan-500/10 p-3 text-center">
-          <div className="text-xs font-bold text-cyan-400 uppercase mb-1">
-            3. Local Core Network (AMF)
-          </div>
-          <div className="text-[12px] font-mono text-foreground font-semibold">Derives K_AMF</div>
-          <span className="text-[12px] text-muted-foreground block mt-1">
-            The key is passed to the local city's core network.
-          </span>
-        </div>
-
-        <ArrowDown className="h-5 w-5 text-muted-foreground opacity-50" />
-
-        {/* Tier 4: Split into NAS and AS */}
-        <div className="w-full max-w-2xl grid grid-cols-1 md:grid-cols-2 gap-4">
-          <div className="rounded-lg border border-blue-500/40 bg-blue-500/10 p-3 text-center">
-            <div className="text-xs font-bold text-blue-400 uppercase mb-1">
-              4. Core Traffic (NAS Layer)
-            </div>
-            <div className="text-[12px] font-mono text-foreground font-semibold">
-              K_NASint / K_NASenc
-            </div>
-            <span className="text-[12px] text-muted-foreground block mt-1">
-              Encrypts phone-to-core text messages.
-            </span>
-          </div>
-
-          <div className="rounded-lg border border-emerald-500/40 bg-emerald-500/10 p-3 text-center">
-            <div className="text-xs font-bold text-emerald-400 uppercase mb-1">
-              4. Radio Traffic (gNodeB)
-            </div>
-            <div className="text-[12px] font-mono text-foreground font-semibold">K_RRC / K_UP</div>
-            <span className="text-[12px] text-muted-foreground block mt-1">
-              Encrypts phone-to-tower radio signals.
-            </span>
-          </div>
-        </div>
-      </div>
-    </div>
+          </li>
+        ))}
+      </ol>
+    </Widget>
   );
 }
 
-/* ═══════════════════════════════════════════════════════
-   9. 5G-AKA SEQUENCE DIAGRAM COMPONENT
-   ═══════════════════════════════════════════════════════ */
-
-interface AkaStep {
-  num: number;
-  from: string;
-  to: string;
-  msg: string;
-  note?: string;
-  dir: "right" | "left";
-}
-
-const AKA_STEPS: AkaStep[] = [
+const AKA_STEPS: Message[] = [
   {
-    num: 1,
     from: "Phone (UE)",
     to: "Local Core (AMF)",
-    msg: "Request Connection",
+    text: "Request Connection",
     note: "Phone sends its hidden identity (SUCI) to the network.",
-    dir: "right",
   },
   {
-    num: 2,
     from: "Local Core (AMF)",
     to: "Main Auth Server (AUSF)",
-    msg: "Verify Identity",
+    text: "Verify Identity",
     note: "Local core asks the main security server to check this user.",
-    dir: "right",
   },
   {
-    num: 3,
     from: "Main Auth Server (AUSF)",
     to: "Database (UDM)",
-    msg: "Generate Security Puzzle",
+    text: "Generate Security Puzzle",
     note: "The central database generates a random math challenge (RAND).",
-    dir: "right",
   },
   {
-    num: 4,
     from: "Local Core (AMF)",
     to: "Phone (UE)",
-    msg: "Send Math Challenge",
+    text: "Send Math Challenge",
     note: "The network sends the challenge to the phone.",
-    dir: "left",
   },
   {
-    num: 5,
     from: "Phone (UE)",
     to: "Phone (UE)",
-    msg: "Solve Challenge inside SIM",
+    text: "Solve Challenge inside SIM",
     note: "The SIM card uses its secret Master Key to solve the puzzle.",
-    dir: "right",
   },
   {
-    num: 6,
     from: "Phone (UE)",
     to: "Local Core (AMF)",
-    msg: "Return Answer",
+    text: "Return Answer",
     note: "The phone sends its mathematical answer (RES*) back.",
-    dir: "right",
   },
   {
-    num: 7,
     from: "Local Core (AMF)",
     to: "Main Auth Server (AUSF)",
-    msg: "Check Answer",
+    text: "Check Answer",
     note: "The server checks if the phone's answer matches the correct one.",
-    dir: "right",
   },
   {
-    num: 8,
     from: "Main Auth Server (AUSF)",
     to: "Local Core (AMF)",
-    msg: "Authentication Success",
+    text: "Authentication Success",
     note: "Phone is granted access and encryption keys are generated.",
-    dir: "left",
   },
 ];
 
 export function FiveGAkaSequence() {
   return (
-    <div className="my-10 rounded-xl border border-border bg-card/80 overflow-hidden shadow-2xl font-mono">
-      <div className="flex items-center justify-between px-5 py-3 border-b border-border bg-muted/30">
-        <div className="flex items-center gap-2.5">
-          <div className="flex h-7 w-7 items-center justify-center rounded-md bg-cyan-500/20 border border-cyan-500/40">
-            <Network className="h-4 w-4 text-cyan-400" />
-          </div>
-          <span className="text-xs font-bold uppercase tracking-[0.2em] text-foreground">
-            How 5G Authentication Works
-          </span>
-        </div>
-        <span className="hidden sm:inline-block rounded-full border border-cyan-500/30 bg-cyan-500/10 px-3 py-1 text-[12px] text-cyan-400 uppercase tracking-widest font-semibold">
-          8 Steps (Simplified)
-        </span>
-      </div>
-
-      {/* Actors Banner */}
-      <div className="p-4 overflow-x-auto">
-        <div className="grid grid-cols-4 gap-2 min-w-[600px] mb-4 pb-3 border-b border-border/60 text-center text-xs font-bold uppercase">
-          <div className="py-2 px-1 rounded border border-violet-500/40 bg-violet-500/10 text-violet-400 flex items-center justify-center gap-1">
-            <Smartphone className="h-3.5 w-3.5" /> Phone (UE)
-          </div>
-          <div className="py-2 px-1 rounded border border-amber-500/40 bg-amber-500/10 text-amber-400 flex items-center justify-center gap-1">
-            <Server className="h-3.5 w-3.5" /> Local Core (AMF)
-          </div>
-          <div className="py-2 px-1 rounded border border-red-500/40 bg-red-500/10 text-red-400 flex items-center justify-center gap-1">
-            <ShieldAlert className="h-3.5 w-3.5" /> Main Auth (AUSF)
-          </div>
-          <div className="py-2 px-1 rounded border border-emerald-500/40 bg-emerald-500/10 text-emerald-400 flex items-center justify-center gap-1">
-            <Database className="h-3.5 w-3.5" /> Database (UDM)
-          </div>
-        </div>
-
-        {/* Steps */}
-        <div className="space-y-2.5 min-w-[600px]">
-          {AKA_STEPS.map((s) => (
-            <div key={s.num} className="space-y-1">
-              <div className="flex items-center justify-between text-xs py-1.5 px-3 rounded-lg border border-border/50 bg-background/50">
-                <div className="flex items-center gap-2">
-                  <span className="w-5 h-5 rounded-full bg-cyan-500/20 text-cyan-400 font-mono text-[12px] font-bold flex items-center justify-center border border-cyan-500/40">
-                    {s.num}
-                  </span>
-                  <span className="font-semibold text-foreground/90">{s.msg}</span>
-                </div>
-                <div className="flex items-center gap-2 text-[12px] text-muted-foreground font-mono">
-                  <span className="text-cyan-400">{s.from}</span>
-                  {s.dir === "right" ? (
-                    <ArrowRight className="h-3 w-3" />
-                  ) : (
-                    <ArrowLeft className="h-3 w-3" />
-                  )}
-                  <span className="text-cyan-400">{s.to}</span>
-                </div>
-              </div>
-              {s.note && (
-                <div className="ml-7 text-[12px] text-amber-400/90 italic bg-amber-500/5 px-2.5 py-1 rounded border border-amber-500/20">
-                  ℹ {s.note}
-                </div>
-              )}
-            </div>
-          ))}
-        </div>
-      </div>
-    </div>
+    <Widget title="How a phone logs in to 5G" note="Eight steps, simplified.">
+      <MessageFlow messages={AKA_STEPS} />
+    </Widget>
   );
 }
 
-/* ═══════════════════════════════════════════════════════
-   10. KUBERNETES NFV ARCHITECTURE COMPONENT
-   ═══════════════════════════════════════════════════════ */
+const CLOUD: [string, [string, string][]][] = [
+  [
+    "Telecom software, the brain",
+    [
+      ["AMF pod", "Handles logins"],
+      ["SMF pod", "Manages sessions"],
+      ["UPF pod", "Routes internet data"],
+    ],
+  ],
+  [
+    "Kubernetes, the engine",
+    [
+      ["Automation", "K8s operators fix crashes"],
+      ["Security", "A service mesh encrypts traffic"],
+      ["Networking", "CNI plugins route packets"],
+    ],
+  ],
+  [
+    "Physical infrastructure, the iron",
+    [
+      ["Private cloud", "OpenStack, VMware"],
+      ["Bare metal", "Servers in telecom data centres"],
+      ["Public cloud", "AWS, Azure, GCP"],
+    ],
+  ],
+];
 
 export function K8sNfvArchitecture() {
   return (
-    <div className="my-10 rounded-xl border border-border bg-card/80 overflow-hidden shadow-2xl font-mono">
-      <div className="flex items-center justify-between px-5 py-3 border-b border-border bg-muted/30">
-        <div className="flex items-center gap-2.5">
-          <div className="flex h-7 w-7 items-center justify-center rounded-md bg-blue-500/20 border border-blue-500/40">
-            <Container className="h-4 w-4 text-blue-400" />
+    <Widget title="How 5G runs in the cloud" note="Each layer runs on the one below it.">
+      <div className="border-t border-line">
+        {CLOUD.map(([layer, parts]) => (
+          <div key={layer} className="border-b border-line py-4">
+            <p className="font-semibold text-link">{layer}</p>
+            <div className="mt-2 grid gap-x-8 gap-y-3 leading-normal sm:grid-cols-3">
+              {parts.map(([name, job]) => (
+                <div key={name}>
+                  <p className="font-semibold">{name}</p>
+                  <p className="text-[0.9375rem]">{job}</p>
+                </div>
+              ))}
+            </div>
           </div>
-          <span className="text-xs font-bold uppercase tracking-[0.2em] text-foreground">
-            How 5G Runs in the Cloud
-          </span>
-        </div>
-        <span className="hidden sm:inline-block rounded-full border border-blue-500/30 bg-blue-500/10 px-3 py-1 text-[12px] text-blue-400 uppercase tracking-widest font-semibold">
-          Cloud-Native Architecture
-        </span>
+        ))}
       </div>
-
-      <div className="p-6 flex flex-col gap-6">
-        {/* Layer 1: Telecom Software */}
-        <div className="relative">
-          <div className="absolute -left-3 top-1/2 -translate-y-1/2 w-1.5 h-12 bg-cyan-500 rounded-full shadow-[0_0_10px_rgba(6,182,212,0.5)]"></div>
-          <span className="text-[12px] uppercase tracking-widest text-cyan-400 font-bold block mb-2 pl-3">
-            1. Telecom Software (The 5G Brain)
-          </span>
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pl-3">
-            <div className="p-3 rounded-lg border border-cyan-500/30 bg-cyan-500/10 text-center">
-              <div className="text-sm font-bold text-cyan-100">AMF Pod</div>
-              <div className="text-[12px] text-cyan-400/80 mt-1">Handles Logins</div>
-            </div>
-            <div className="p-3 rounded-lg border border-cyan-500/30 bg-cyan-500/10 text-center">
-              <div className="text-sm font-bold text-cyan-100">SMF Pod</div>
-              <div className="text-[12px] text-cyan-400/80 mt-1">Manages Sessions</div>
-            </div>
-            <div className="p-3 rounded-lg border border-cyan-500/30 bg-cyan-500/10 text-center">
-              <div className="text-sm font-bold text-cyan-100">UPF Pod</div>
-              <div className="text-[12px] text-cyan-400/80 mt-1">Routes Internet Data</div>
-            </div>
-          </div>
-        </div>
-
-        {/* Layer 2: Kubernetes Platform */}
-        <div className="relative">
-          <div className="absolute -left-3 top-1/2 -translate-y-1/2 w-1.5 h-12 bg-emerald-500 rounded-full shadow-[0_0_10px_rgba(16,185,129,0.5)]"></div>
-          <span className="text-[12px] uppercase tracking-widest text-emerald-400 font-bold block mb-2 pl-3">
-            2. Kubernetes Platform (The Engine)
-          </span>
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pl-3">
-            <div className="p-3 rounded-lg border border-emerald-500/30 bg-emerald-500/10 text-center">
-              <div className="text-xs font-bold text-emerald-100">Automation</div>
-              <div className="text-[12px] text-emerald-400/80 mt-1">
-                K8s Operators auto-fix crashes
-              </div>
-            </div>
-            <div className="p-3 rounded-lg border border-emerald-500/30 bg-emerald-500/10 text-center">
-              <div className="text-xs font-bold text-emerald-100">Security</div>
-              <div className="text-[12px] text-emerald-400/80 mt-1">
-                Service Mesh encrypts traffic
-              </div>
-            </div>
-            <div className="p-3 rounded-lg border border-emerald-500/30 bg-emerald-500/10 text-center">
-              <div className="text-xs font-bold text-emerald-100">Networking</div>
-              <div className="text-[12px] text-emerald-400/80 mt-1">CNI Plugins route packets</div>
-            </div>
-          </div>
-        </div>
-
-        {/* Layer 3: Physical Cloud */}
-        <div className="relative">
-          <div className="absolute -left-3 top-1/2 -translate-y-1/2 w-1.5 h-12 bg-amber-500 rounded-full shadow-[0_0_10px_rgba(245,158,11,0.5)]"></div>
-          <span className="text-[12px] uppercase tracking-widest text-amber-400 font-bold block mb-2 pl-3">
-            3. Physical Infrastructure (The Iron)
-          </span>
-          <div className="p-4 rounded-lg border border-amber-500/30 bg-amber-500/10 flex flex-col sm:flex-row items-center justify-around gap-4 ml-3">
-            <div className="text-center">
-              <div className="text-xs font-bold text-amber-100">Private Cloud</div>
-              <div className="text-[12px] text-amber-400/80 mt-1">OpenStack / VMware</div>
-            </div>
-            <div className="text-center">
-              <div className="text-xs font-bold text-amber-100">Bare Metal</div>
-              <div className="text-[12px] text-amber-400/80 mt-1">
-                Physical Servers in Telecom Datacenters
-              </div>
-            </div>
-            <div className="text-center">
-              <div className="text-xs font-bold text-amber-100">Public Cloud</div>
-              <div className="text-[12px] text-amber-400/80 mt-1">AWS / Azure / GCP</div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
+    </Widget>
   );
 }
-
-/* ═══════════════════════════════════════════════════════
-   9. INTERACTIVE TERM TOOLTIP & GLOSSARY WIDGET
-   ═══════════════════════════════════════════════════════ */
 
 export interface GlossaryEntry {
   term: string;
@@ -1991,86 +1197,46 @@ export const GLOSSARY_DICT: Record<string, GlossaryEntry> = {
   },
 };
 
-interface TermProps {
-  name?: string;
-  children?: React.ReactNode;
-}
+/** Finds a word in the glossary, also when it is written in the plural. */
+const lookUp = (word: string) =>
+  [word, word.replace(/s$/, ""), word.replace(/es$/, "")]
+    .map((key) => GLOSSARY_DICT[key])
+    .find(Boolean);
 
-export function Term({ name, children }: TermProps) {
-  const [show, setShow] = useState(false);
-  const rawKey = name || (typeof children === "string" ? children.trim() : "");
-
-  // Try exact match first
-  let entry = GLOSSARY_DICT[rawKey];
-
-  // Fallback: strip trailing 's' if plural (e.g. BBUs -> BBU, UEs -> UE, NFs -> NF)
-  if (!entry && rawKey.endsWith("s") && GLOSSARY_DICT[rawKey.slice(0, -1)]) {
-    entry = GLOSSARY_DICT[rawKey.slice(0, -1)];
-  }
-  if (!entry && rawKey.endsWith("es") && GLOSSARY_DICT[rawKey.slice(0, -2)]) {
-    entry = GLOSSARY_DICT[rawKey.slice(0, -2)];
-  }
-
-  // Generic fallback if missing
-  if (!entry) {
-    entry = {
-      term: rawKey,
-      fullName: rawKey,
-      category: "Security" as const,
-      desc: "Telecom / technical term.",
-    };
-  }
-
-  const getCategoryColor = (cat: string) => {
-    switch (cat) {
-      case "Core":
-        return "bg-cyan-500/20 text-cyan-400 border-cyan-500/40";
-      case "RAN":
-        return "bg-violet-500/20 text-violet-400 border-violet-500/40";
-      case "Crypto":
-        return "bg-emerald-500/20 text-emerald-400 border-emerald-500/40";
-      case "Cloud":
-        return "bg-amber-500/20 text-amber-400 border-amber-500/40";
-      case "Security":
-        return "bg-red-500/20 text-red-400 border-red-500/40";
-      default:
-        return "bg-blue-500/20 text-blue-400 border-blue-500/40";
-    }
-  };
+/** A technical word with its meaning. Point at it, tap it or move to it with the keyboard. */
+export function Term({ name, children }: { name?: string; children?: ReactNode }) {
+  const [open, setOpen] = useState(false);
+  const id = useId();
+  const word = name || (typeof children === "string" ? children.trim() : "");
+  const entry = lookUp(word);
+  if (!entry) return <>{children ?? word}</>;
 
   return (
     <span
       className="relative inline-block"
-      onMouseEnter={() => setShow(true)}
-      onMouseLeave={() => setShow(false)}
-      onClick={() => setShow(!show)}
+      onMouseEnter={() => setOpen(true)}
+      onMouseLeave={() => setOpen(false)}
     >
-      <span className="cursor-help font-semibold text-cyan-400 underline decoration-cyan-400/50 decoration-dashed underline-offset-4 transition-colors hover:text-cyan-300 hover:decoration-cyan-300">
-        {children || rawKey}
-      </span>
-
-      {show && (
-        <span className="absolute bottom-full left-1/2 z-50 mb-2.5 w-72 -translate-x-1/2 rounded-xl border border-cyan-500/40 bg-slate-950/95 p-3.5 shadow-2xl backdrop-blur-md pointer-events-none block animate-in fade-in zoom-in-95 duration-150">
-          <span className="flex items-center justify-between gap-2 border-b border-border/50 pb-2 mb-2">
-            <span className="text-xs font-bold text-cyan-400 font-mono tracking-wider">
-              {entry.term}
-            </span>
-            <span
-              className={`text-[12px] font-bold uppercase tracking-widest px-2 py-0.5 rounded-full border ${getCategoryColor(entry.category)}`}
-            >
-              {entry.category}
-            </span>
-          </span>
-          <span className="block text-xs font-semibold text-slate-200 mb-1">{entry.fullName}</span>
-          <span className="block text-[12px] text-slate-400 leading-relaxed font-normal">
-            {entry.desc}
-          </span>
+      <button
+        type="button"
+        aria-describedby={open ? id : undefined}
+        onFocus={() => setOpen(true)}
+        onBlur={() => setOpen(false)}
+        onKeyDown={(e) => e.key === "Escape" && setOpen(false)}
+        className="cursor-help! underline decoration-dotted decoration-2 underline-offset-4"
+      >
+        {children ?? word}
+      </button>
+      {open && (
+        <span
+          id={id}
+          role="tooltip"
+          className="on-ink pointer-events-none absolute bottom-full left-1/2 z-40 mb-2 block w-64 -translate-x-1/2 px-4 py-3 text-left text-[0.9375rem] font-normal leading-normal"
+        >
+          <span className="block font-semibold">{entry.fullName}</span>
+          <span className="mt-1 block">{entry.desc}</span>
         </span>
       )}
     </span>
   );
-}
-
-export function InteractiveGlossary() {
-  return null;
 }

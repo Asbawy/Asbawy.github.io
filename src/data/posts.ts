@@ -1,7 +1,8 @@
+import type { ExhibitMeta } from "./article";
 import type { MdxProps } from "./mdx";
 import { lazy, type ComponentType } from "react";
 
-export type PostMeta = {
+export type PostMeta = ExhibitMeta & {
   slug: string;
   title: string;
   date: string;
@@ -14,6 +15,12 @@ export type PostMeta = {
   description: string;
   updated?: string;
   readTime: string;
+  /** Title for cards, when the full title is too long. */
+  cardTitle?: string;
+  /** Line under the title on the article page. Falls back to `summary`. */
+  subtitle?: string;
+  /** Lines on the white wall label: the first one is the heading. */
+  label?: string[];
 };
 
 // We no longer include the React Component in the Post type because loader data must be serializable.
