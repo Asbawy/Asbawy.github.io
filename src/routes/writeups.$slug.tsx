@@ -3,13 +3,14 @@ import { ArticleBody } from "@/components/museum/article/ArticleBody";
 import { NextArticle } from "@/components/museum/article/ReadNext";
 import { MissingPage } from "@/components/museum/MissingPage";
 import { SiteLayout } from "@/components/museum/SiteLayout";
+import { ArticleWall, toneOf } from "@/components/museum/Wall";
 import { longDate, siteName } from "@/data/article";
 import {
   getWriteupComponent,
   getWriteupContent,
   getWriteupMeta,
   writeupName,
-  writeupTopic,
+  writeupTags,
   type WriteupStep,
 } from "@/data/writeups";
 import { articleJsonLd, pageHead } from "@/lib/seo";
@@ -47,6 +48,9 @@ export const Route = createFileRoute("/writeups/$slug")({
   component: WriteupPage,
 });
 
+/** "Very Easy Machine" becomes "Very easy machine". */
+const sentence = (words: string) => words.charAt(0) + words.slice(1).toLowerCase();
+
 /** The whole attack in a few columns, from the scan to root. */
 function Steps({ steps }: { steps: WriteupStep[] }) {
   return (
@@ -65,33 +69,24 @@ function Steps({ steps }: { steps: WriteupStep[] }) {
 function WriteupPage() {
   const { writeup: w } = Route.useLoaderData();
   const path = `/writeups/${w.slug}`;
-  const facts = [
-    ["Site", siteName(w.platform)],
-    ["Difficulty", w.difficulty.charAt(0) + w.difficulty.slice(1).toLowerCase()],
-    ...(w.os === "Linux" || w.os === "Windows" ? [["System", w.os]] : []),
-    ["Topic", writeupTopic(w)],
-    ["Date", longDate(w.date)],
-    ["Reading time", w.readTime.replace(" read", "")],
-  ];
+  const paint = w.paint ?? "teal";
 
   return (
-    <SiteLayout>
+    <SiteLayout tone={toneOf(paint)}>
       <article>
-        <div className="room pt-28 md:pt-24">
-          <Link to="/writeups" className="font-semibold underline-offset-4 hover:underline">
-            Back to writeups
-          </Link>
-          <h1 className="title-post mt-3">{writeupName(w)}</h1>
-          <p className="mt-4 max-w-[32rem] text-xl leading-snug">{w.summary ?? w.excerpt}</p>
-          <dl className="mt-8 flex flex-wrap gap-x-9 gap-y-4 text-[0.9375rem]">
-            {facts.map(([name, value]) => (
-              <div key={name}>
-                <dt className="text-soft">{name}</dt>
-                <dd className="font-bold">{value}</dd>
-              </div>
-            ))}
-          </dl>
-        </div>
+        <ArticleWall
+          paint={paint}
+          scene={w.art ?? "flag"}
+          back={{ to: "/writeups", label: "Back to writeups" }}
+          title={writeupName(w)}
+          text={w.summary ?? w.excerpt}
+          label={[
+            siteName(w.platform),
+            sentence(`${w.difficulty} ${w.type}`),
+            writeupTags(w),
+            longDate(w.date),
+          ]}
+        />
         {w.steps && <Steps steps={w.steps} />}
         <ArticleBody
           path={path}

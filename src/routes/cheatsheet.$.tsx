@@ -3,7 +3,7 @@ import { ArticleBody } from "@/components/museum/article/ArticleBody";
 import { NextArticle } from "@/components/museum/article/ReadNext";
 import { MissingPage } from "@/components/museum/MissingPage";
 import { SiteLayout } from "@/components/museum/SiteLayout";
-import { FlatWall, toneOf } from "@/components/museum/Wall";
+import { ArticleWall, toneOf } from "@/components/museum/Wall";
 import { longDate } from "@/data/article";
 import {
   cheatsheetFiles,
@@ -56,27 +56,31 @@ export const Route = createFileRoute("/cheatsheet/$")({
 function CheatsheetPage() {
   const { slug, meta } = Route.useLoaderData();
   const path = `/cheatsheet/${slug}`;
+  const title = meta.shortTitle ?? meta.title ?? slug;
   const paint = meta.paint ?? "green";
   const checked = meta.updated ?? meta.date;
 
   return (
     <SiteLayout tone={toneOf(paint)}>
       <article>
-        <FlatWall paint={paint} post>
-          <Link to="/cheatsheet" className="font-semibold underline-offset-4 hover:underline">
-            Back to cheatsheets
-          </Link>
-          <h1 className="title-post mt-3">{meta.shortTitle ?? meta.title}</h1>
-          <p className="mt-4 max-w-[34rem] text-xl leading-snug">
-            {meta.summary ?? meta.excerpt}
-            {checked && ` Last checked on ${longDate(checked)}.`}
-          </p>
-        </FlatWall>
+        <ArticleWall
+          paint={paint}
+          scene={meta.art ?? "key"}
+          back={{ to: "/cheatsheet", label: "Back to cheatsheets" }}
+          title={title}
+          text={meta.summary ?? meta.excerpt}
+          label={[
+            "Cheatsheet",
+            ...(meta.category && meta.category !== title ? [meta.category] : []),
+            ...(meta.difficulty ? [meta.difficulty] : []),
+            ...(checked ? [`Checked ${longDate(checked)}`] : []),
+          ]}
+        />
         <ArticleBody
           path={path}
           title={meta.title ?? slug}
           Content={getCheatsheetComponent(slug)}
-          facts={[meta.difficulty, meta.readTime].filter((fact) => fact !== undefined)}
+          facts={meta.readTime ? [meta.readTime] : []}
           className="[--measure:46rem]"
         />
       </article>

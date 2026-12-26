@@ -1,3 +1,4 @@
+import { Link } from "@tanstack/react-router";
 import type { CSSProperties, ReactNode } from "react";
 import type { Tone } from "./SiteHeader";
 
@@ -55,22 +56,45 @@ export function SceneWall({
   );
 }
 
-/** A plain painted wall without a sculpture. */
-export function FlatWall({
+/** The wall at the top of every article: its name, one sentence, and a white museum label. */
+export function ArticleWall({
   paint,
-  post = false,
-  children,
+  scene,
+  back,
+  title,
+  text,
+  label: [heading, ...lines],
 }: {
   paint: Paint;
-  /** An article sits closer to the header than a list page. */
-  post?: boolean;
-  children: ReactNode;
+  scene: string;
+  back: { to: "/logs" | "/writeups" | "/cheatsheet"; label: string };
+  title: string;
+  text?: string;
+  /** The heading of the label, then its lines. */
+  label: string[];
 }) {
+  // One very long word would run into the sculpture, or off a phone.
+  const long = title.split(" ").some((word) => word.length > 11);
   return (
-    <div className={wordsOn(paint)} style={{ background: `var(--wall-${paint})` }}>
-      <div className={`room pb-12 ${post ? "pt-28 md:pt-24" : "pt-32 md:pb-16 md:pt-40"}`}>
-        {children}
-      </div>
-    </div>
+    <SceneWall
+      paint={paint}
+      scene={scene}
+      label={
+        <div className="wall-label w-full max-w-[330px] px-6 py-5 shadow-[0_4px_10px_rgb(0_0_0/0.3)] md:w-[262px]">
+          <p className="font-display text-lg font-medium">{heading}</p>
+          <ul className="mt-1.5 text-[0.9375rem] leading-relaxed">
+            {lines.map((line) => (
+              <li key={line}>{line}</li>
+            ))}
+          </ul>
+        </div>
+      }
+    >
+      <Link to={back.to} className="font-semibold underline-offset-4 hover:underline">
+        {back.label}
+      </Link>
+      <h1 className={`title-page mt-2 md:max-w-[50%] ${long ? "title-long" : ""}`}>{title}</h1>
+      <p className="mt-3 max-w-[32ch] text-xl leading-snug md:max-w-[min(26rem,48%)]">{text}</p>
+    </SceneWall>
   );
 }

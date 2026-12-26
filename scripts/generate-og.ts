@@ -70,9 +70,18 @@ function fits<T>(text: string, wrapped: T | null): T {
   return wrapped;
 }
 
-type Card = { path: string; title: string; text: string; fact: string; wall: string };
+type Card = {
+  path: string;
+  title: string;
+  text: string;
+  fact: string;
+  wall: string;
+  paint: string;
+};
 
-function draw({ path, title, text, fact, wall }: Card) {
+function draw({ path, title, text, fact, wall, paint }: Card) {
+  // White words are hard to read on the two pale walls.
+  const ink = paint === "ochre" || paint === "pink" ? "#1b1718" : "#ffffff";
   // Big on two lines, or a little smaller on three.
   const head =
     wrap(title, LIGHT, [112, 98, 86, 76], 2) ?? fits(title, wrap(title, LIGHT, [68, 60, 52], 3));
@@ -87,11 +96,11 @@ function draw({ path, title, text, fact, wall }: Card) {
   const row = (line: string, y: number, font: string, size: number) =>
     `<text x="${LEFT}" y="${y.toFixed(1)}" font-family="${font}" font-weight="${weight(font)}" font-size="${size}">${escapeXml(line)}</text>`;
 
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" fill="#ffffff">
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" fill="${ink}">
   <image width="1200" height="630" href="data:image/jpeg;base64,${picture}"/>
-  <circle cx="86" cy="78" r="26"/>
+  <circle cx="86" cy="78" r="26" fill="#ffffff"/>
   <image x="66" y="58" width="40" height="40" href="data:image/png;base64,${LOGO}"/>
-  <text x="126" y="89" font-family="${LIGHT}" font-weight="300" font-size="30" stroke="#ffffff" stroke-width="0.9">Asbawy</text>
+  <text x="126" y="89" font-family="${LIGHT}" font-weight="300" font-size="30" stroke="${ink}" stroke-width="0.9">Asbawy</text>
   ${head.lines.map((l, i) => row(l, headTop + i * headLine, LIGHT, head.size)).join("\n  ")}
   ${body.lines.map((l, i) => row(l, bodyTop + i * bodyLine, BOLD, body.size)).join("\n  ")}
   ${row(fact, 572, BOLD, 22)}
@@ -107,15 +116,22 @@ mkdirSync(OUT, { recursive: true });
 
 const pages: Card[] = (
   [
-    ["/", "Asbawy", "Security research, CTF writeups and cheatsheets", "hacker"],
-    ["/logs", "Research", "Vulnerabilities, exploits and notes from the lab", "bug"],
-    ["/writeups", "Writeups", "Hack The Box and TryHackMe, step by step", "flag"],
-    ["/cheatsheet", "Cheatsheets", "The commands I use, ready to copy", "key"],
-    ["/tools", "Tools", "Small pentest tools that run in your browser", "laptop"],
-    ["/stats", "Stats", "The blog in numbers", "padlock"],
-    ["/about", "About", "Cybersecurity engineer and penetration tester in Dubai", "hacker"],
+    ["/", "Asbawy", "Security research, CTF writeups and cheatsheets", "hacker", "red"],
+    ["/logs", "Research", "Vulnerabilities, exploits and notes from the lab", "bug", "ochre"],
+    ["/writeups", "Writeups", "Hack The Box and TryHackMe, step by step", "flag", "teal"],
+    ["/cheatsheet", "Cheatsheets", "The commands I use, ready to copy", "key", "pink"],
+    ["/tools", "Tools", "Small pentest tools that run in your browser", "laptop", "green"],
+    ["/stats", "Stats", "The blog in numbers", "padlock", "blue"],
+    ["/about", "About", "Cybersecurity engineer and penetration tester in Dubai", "hacker", "red"],
   ] as const
-).map(([path, title, text, wall]) => ({ path, title, text, wall, fact: "asbawy.com" }));
+).map(([path, title, text, wall, paint]) => ({
+  path,
+  title,
+  text,
+  wall,
+  paint,
+  fact: "asbawy.com",
+}));
 
 const articles: Card[] = listContent().map(({ kind, path, data }) => {
   const title = String(data.shortTitle ?? data.title).replace(
@@ -125,6 +141,7 @@ const articles: Card[] = listContent().map(({ kind, path, data }) => {
   // A long text gives only its first sentence.
   const summary = String(data.summary ?? data.description);
   const text = summary.length > 130 ? summary.replace(/([.!?]) .*/s, "$1") : summary;
+  const look = { wall: String(data.art), paint: String(data.paint) };
   if (kind === "logs") {
     const cve = path.match(/cve-\d{4}-\d+/i)?.[0].toUpperCase();
     return {
@@ -132,13 +149,13 @@ const articles: Card[] = listContent().map(({ kind, path, data }) => {
       title,
       text,
       fact: cve ?? String(data.category),
-      wall: String(data.art ?? "coin"),
+      ...look,
     };
   }
   if (kind === "writeups") {
-    return { path, title, text, fact: `${data.platform}, ${data.difficulty}`, wall: "flag" };
+    return { path, title, text, fact: `${data.platform}, ${data.difficulty}`, ...look };
   }
-  return { path, title, text, fact: "Cheatsheet", wall: "key" };
+  return { path, title, text, fact: "Cheatsheet", ...look };
 });
 
 for (const card of [...pages, ...articles]) draw(card);
