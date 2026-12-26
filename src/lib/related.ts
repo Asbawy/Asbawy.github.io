@@ -1,5 +1,4 @@
 import { getLibraryItem, library, type LibraryItem } from "@/data/library";
-import { learningPaths } from "@/data/paths";
 
 const norm = (s: string) => s.toLowerCase().replace(/[\s_]+/g, "-");
 
@@ -11,9 +10,6 @@ function score(a: LibraryItem, b: LibraryItem): number {
 
 export type NextReads = {
   next: LibraryItem;
-  /** Set when `next` is the following step of a learning path. */
-  pathTitle?: string;
-  pathId?: string;
   related: LibraryItem[];
 };
 
@@ -26,19 +22,7 @@ export function getNextReads(path: string): NextReads {
     .sort((a, b) => b.score - a.score || b.item.date.localeCompare(a.item.date))
     .map((r) => r.item);
 
-  let next = ranked[0];
-  let pathTitle: string | undefined;
-  let pathId: string | undefined;
-  for (const p of learningPaths) {
-    const i = p.steps.findIndex((s) => s.path === path);
-    if (i >= 0 && i < p.steps.length - 1) {
-      next = getLibraryItem(p.steps[i + 1].path);
-      pathTitle = p.title;
-      pathId = p.id;
-      break;
-    }
-  }
-
+  const next = ranked[0];
   const rest = ranked.filter((item) => item !== next);
   const related: LibraryItem[] = [];
   for (const kind of ["Log", "Writeup", "Cheatsheet"] as const) {
@@ -49,5 +33,5 @@ export function getNextReads(path: string): NextReads {
     if (related.length >= 3) break;
     if (!related.includes(item)) related.push(item);
   }
-  return { next, pathTitle, pathId, related };
+  return { next, related };
 }

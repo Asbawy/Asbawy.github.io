@@ -5,7 +5,7 @@ import { getNextReads } from "@/lib/related";
 
 /** Shown at the end of every article, on every screen size. */
 export function NextReads({ path }: { path: string }) {
-  const { next, pathTitle, pathId, related } = useMemo(() => getNextReads(path), [path]);
+  const { next, related } = useMemo(() => getNextReads(path), [path]);
 
   return (
     <nav aria-label="Read next" className="mt-12 w-full font-sans">
@@ -13,9 +13,7 @@ export function NextReads({ path }: { path: string }) {
         to={next.path}
         className="group block rounded-xl border border-accent-primary/40 bg-accent-primary/[0.06] p-5 transition-colors hover:border-accent-primary hover:bg-accent-primary/10"
       >
-        <span className="text-xs font-semibold text-accent-primary">
-          {pathTitle ? `Next in the ${pathTitle} path` : "Read next"}
-        </span>
+        <span className="text-xs font-semibold text-accent-primary">Read next</span>
         <span className="mt-1.5 flex items-start justify-between gap-4 text-lg font-bold leading-snug text-foreground">
           {next.title}
           <ArrowRight className="mt-1 h-5 w-5 shrink-0 text-accent-primary transition-transform group-hover:translate-x-1" />
@@ -43,17 +41,6 @@ export function NextReads({ path }: { path: string }) {
           </li>
         ))}
       </ul>
-      {pathId && (
-        <p className="mt-4 text-sm text-muted-foreground">
-          <Link
-            to="/paths/$id"
-            params={{ id: pathId }}
-            className="text-accent-primary underline underline-offset-4"
-          >
-            See the whole {pathTitle} path
-          </Link>
-        </p>
-      )}
     </nav>
   );
 }

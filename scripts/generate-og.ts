@@ -2,7 +2,6 @@ import { mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { Resvg } from "@resvg/resvg-js";
 import { listContent } from "../build/content-meta.ts";
-import { learningPaths } from "../src/data/paths.ts";
 import { ogImageName } from "../src/lib/seo.ts";
 
 /** Draws one 1200 x 630 share image per page into public/og. */
@@ -85,15 +84,11 @@ const pages: [path: string, title: string, label: string][] = [
   ["/logs", "Security research and dev logs", "Logs"],
   ["/writeups", "Hack The Box and TryHackMe writeups", "Writeups"],
   ["/cheatsheet", "Security cheatsheets", "Cheatsheets"],
-  ["/paths", "Learning paths", "Asbawy"],
   ["/tools", "Pentest tools in your browser", "Tools"],
   ["/stats", "The blog in numbers", "Stats"],
   ["/about", "Mohammed Elkasabi (Asbawy)", "About"],
 ];
 for (const [path, title, label] of pages) draw(ogImageName(path), title, label, ACCENT.site);
-for (const p of learningPaths) {
-  draw(ogImageName(`/paths/${p.id}`), `${p.title}: ${p.tagline}`, "Learning path", ACCENT.site);
-}
 
 const content = listContent();
 for (const { kind, path, data } of content) {
@@ -105,4 +100,4 @@ for (const { kind, path, data } of content) {
   const title = data.title.replace(/ - (HackTheBox|TryHackMe)( Machine| Challenge)? Writeup$/, "");
   draw(ogImageName(path), kind === "writeups" ? `${title} writeup` : title, label, ACCENT[kind]);
 }
-console.log(`✓ ${pages.length + learningPaths.length + content.length} share images generated`);
+console.log(`✓ ${pages.length + content.length} share images generated`);
