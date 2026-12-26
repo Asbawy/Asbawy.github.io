@@ -107,14 +107,14 @@ export const Route = createRootRoute({
     links: [
       {
         rel: "preload",
-        href: "/fonts/inter-latin.woff2",
+        href: "/fonts/hepta-slab.woff2",
         as: "font",
         type: "font/woff2",
         crossOrigin: "anonymous",
       },
       {
         rel: "preload",
-        href: "/fonts/jetbrains-mono-latin.woff2",
+        href: "/fonts/hanken-grotesk.woff2",
         as: "font",
         type: "font/woff2",
         crossOrigin: "anonymous",
