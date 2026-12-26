@@ -75,6 +75,11 @@ function checkParagraphs({ path, html }: Page) {
   if (found) fail(path, `has a <${found[1]}> inside a <p>`);
 }
 
+/** React leaves this mark where a part of the page crashed during the build. */
+function checkCrashes({ path, html }: Page) {
+  if (html.includes("<!--$!-->")) fail(path, "has a part that crashed during the build");
+}
+
 function checkLinks({ path, html }: Page) {
   for (const href of new Set(all(html, /<a\s[^>]*?href="([^"]*)"/g))) {
     const url = new URL(href, SITE + path);
@@ -99,6 +104,7 @@ function checkLinks({ path, html }: Page) {
 for (const page of pages.values()) {
   checkHead(page);
   checkParagraphs(page);
+  checkCrashes(page);
   checkLinks(page);
 }
 

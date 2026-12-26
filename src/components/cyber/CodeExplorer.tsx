@@ -222,9 +222,10 @@ export function ScriptVault({
 }
 
 /** One of those scripts, at the point in the text where it is used. */
-export function FileAttachment({ file }: { file: AttachedFile }) {
+export function FileAttachment(props: AttachedFile | { file: AttachedFile }) {
   const [chosen, setChosen] = useState<number | null>(null);
-  const files = useMemo(() => [file], [file]);
+  const file = "file" in props ? props.file : props;
+  const files = [file];
   return (
     <>
       <ul className="my-6 border-t border-line">
