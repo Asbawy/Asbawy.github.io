@@ -76,8 +76,8 @@ function Hero() {
         </h1>
         <div className="md:-mt-1">
           <p className="text-[1.0625rem] leading-relaxed md:text-[clamp(0.9375rem,1.35vw,1.1875rem)]">
-            I’m Asbawy, a red team consultant and bug hunter in Egypt. I write down how it’s done
-            here: real vulnerabilities, CTF writeups and the commands I use.
+            I’m Asbawy, a cybersecurity engineer and penetration tester in Dubai. I write down how
+            it’s done here: real vulnerabilities, CTF writeups and the commands I use.
           </p>
           <div className="mt-5 flex flex-wrap gap-2.5 md:max-lg:hidden">
             <Link to="/logs" className="pill pill-white">

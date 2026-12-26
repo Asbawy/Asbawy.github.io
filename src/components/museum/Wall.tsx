@@ -50,7 +50,7 @@ export function SceneWall({
   }
   return (
     <div {...look} className={`wall wall-scene ${wordsOn(paint)}`}>
-      <div className="room relative pb-[100vw] pt-28 sm:pb-10 md:pb-14">{children}</div>
+      <div className="room relative pb-[110vw] pt-28 sm:pb-10 md:pb-14">{children}</div>
     </div>
   );
 }
