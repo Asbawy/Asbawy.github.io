@@ -1,7 +1,6 @@
 import { memo, startTransition } from "react";
 import type { useNavigate } from "@tanstack/react-router";
-import { SideNav, TopBar } from "./SideNav";
-import { CommandPalette } from "./CommandPalette";
+import { SiteLayout } from "@/components/museum/SiteLayout";
 import { postsMeta } from "@/data/posts";
 import { cheatsheetFiles } from "@/data/cheatsheets";
 
@@ -27,17 +26,9 @@ export function handleTagClick(tag: string, navigate: ReturnType<typeof useNavig
 
 export function CyberLayout({ children }: { children: React.ReactNode }) {
   return (
-    <div className="min-h-screen flex w-full text-foreground">
-      <SideNav />
-      <div className="flex-1 min-w-0 flex flex-col">
-        <TopBar />
-        <main className="min-w-0 flex-1">{children}</main>
-        <footer className="border-t border-glass-border px-6 py-4 font-mono text-[12px] text-muted-foreground">
-          <span>© 2026 Asbawy</span>
-        </footer>
-      </div>
-      <CommandPalette />
-    </div>
+    <SiteLayout>
+      <div className="pt-24">{children}</div>
+    </SiteLayout>
   );
 }
 

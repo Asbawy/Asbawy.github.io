@@ -30,9 +30,13 @@ function matchAllWords(value: string, search: string, keywords?: string[]): numb
 export default function SearchDialog({
   open,
   onOpenChange,
+  query,
+  onQueryChange,
 }: {
   open: boolean;
   onOpenChange: (open: boolean) => void;
+  query: string;
+  onQueryChange: (query: string) => void;
 }) {
   const navigate = useNavigate();
 
@@ -69,6 +73,8 @@ export default function SearchDialog({
       <div className="flex items-center gap-3 border-b border-glass-border px-5 py-3.5">
         <Search className="h-4 w-4 shrink-0 text-emerald-400" />
         <Command.Input
+          value={query}
+          onValueChange={onQueryChange}
           placeholder="Search writeups, cheatsheets, logs, or tools..."
           className="flex-1 bg-transparent py-1 text-base text-foreground placeholder:text-muted-foreground focus:outline-none font-sans"
         />
