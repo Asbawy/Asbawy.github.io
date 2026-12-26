@@ -1,23 +1,7 @@
-import React, { useState, useEffect, useRef } from "react";
-import {
-  Play,
-  Pause,
-  RotateCcw,
-  ChevronRight,
-  ChevronLeft,
-  Cpu,
-  Layers,
-  Terminal,
-  ShieldAlert,
-  Zap,
-  CheckCircle2,
-  AlertTriangle,
-  ArrowDown,
-  Lock,
-  Unlock,
-} from "lucide-react";
+import { useEffect, useState } from "react";
+import { Choices, Widget } from "./Widget";
 
-export interface StackSlot {
+interface StackSlot {
   address: string;
   offset: string;
   name: string;
@@ -585,303 +569,127 @@ const STAGES: StepData[] = [
   },
 ];
 
+const CHOICES = STAGES.map((s, i) => [i, `Stage ${s.id}`] as const);
+
+/** What happened to a part of the stack, in words as well as in colour. */
+function change(slot: StackSlot): [string, string] {
+  if (slot.isShellcode) return ["Shellcode", "bg-cyan-500/20"];
+  if (slot.isHijacked) return ["Hijacked", "bg-red-500/30"];
+  if (slot.isOverwritten) return ["Overwritten", "bg-red-500/15"];
+  return ["", ""];
+}
+
 export function BufferOverflowVisualizer() {
-  const [currentStepIdx, setCurrentStepIdx] = useState(0);
-  const [isPlaying, setIsPlaying] = useState(false);
-  const timerRef = useRef<NodeJS.Timeout | null>(null);
+  const [index, setIndex] = useState(0);
+  const [playing, setPlaying] = useState(false);
+  const stage = STAGES[index];
+  const isLast = index === STAGES.length - 1;
 
-  const step = STAGES[currentStepIdx];
-
-  // Auto-play timer
   useEffect(() => {
-    if (isPlaying) {
-      timerRef.current = setInterval(() => {
-        setCurrentStepIdx((prev) => {
-          if (prev >= STAGES.length - 1) {
-            setIsPlaying(false);
-            return prev;
-          }
-          return prev + 1;
-        });
-      }, 3000);
-    } else {
-      if (timerRef.current) clearInterval(timerRef.current);
-    }
-    return () => {
-      if (timerRef.current) clearInterval(timerRef.current);
-    };
-  }, [isPlaying]);
+    if (!playing) return;
+    if (isLast) return setPlaying(false);
+    const timer = setTimeout(() => setIndex(index + 1), 3000);
+    return () => clearTimeout(timer);
+  }, [playing, index, isLast]);
 
-  const handlePrev = () => {
-    setIsPlaying(false);
-    setCurrentStepIdx((prev) => Math.max(0, prev - 1));
-  };
-
-  const handleNext = () => {
-    setIsPlaying(false);
-    setCurrentStepIdx((prev) => Math.min(STAGES.length - 1, prev + 1));
-  };
-
-  const handleReset = () => {
-    setIsPlaying(false);
-    setCurrentStepIdx(0);
+  const go = (to: number) => {
+    setPlaying(false);
+    setIndex(to);
   };
 
   return (
-    <div className="my-8 rounded-xl border border-border bg-card/90 font-sans shadow-xl overflow-hidden backdrop-blur-md">
-      {/* Header Bar */}
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border bg-muted/40 px-4 py-3">
-        <div className="flex items-center gap-2.5">
-          <div className="flex h-7 w-7 items-center justify-center rounded-lg bg-red-500/10 border border-red-500/30 text-red-400">
-            <Cpu className="h-4 w-4" />
-          </div>
-          <div>
-            <div className="flex items-center gap-2">
-              <span className="text-xs font-bold uppercase tracking-wider text-foreground">
-                Stack_Memory_Inspector
-              </span>
-              <span className="rounded bg-red-500/20 px-1.5 py-0.2 text-[12px] font-mono font-bold text-red-400">
-                x86 32-bit (execstack)
-              </span>
-            </div>
-            <p className="text-[12px] text-muted-foreground font-mono">
-              Live simulation of jail.c auth() buffer overflow & EIP hijack
-            </p>
-          </div>
-        </div>
-
-        {/* Step Tabs */}
-        <div className="flex items-center gap-1 overflow-x-auto">
-          {STAGES.map((s, idx) => {
-            const isActive = idx === currentStepIdx;
-            return (
-              <button
-                key={s.id}
-                onClick={() => {
-                  setIsPlaying(false);
-                  setCurrentStepIdx(idx);
-                }}
-                className={`flex items-center gap-1.5 rounded-md px-2.5 py-1 text-xs font-mono transition-all cursor-pointer ${
-                  isActive
-                    ? "bg-foreground text-background font-bold shadow-sm"
-                    : "bg-muted/50 text-muted-foreground hover:text-foreground hover:bg-muted"
-                }`}
-              >
-                <span>S{s.id}</span>
-              </button>
-            );
-          })}
-        </div>
+    <Widget
+      title="The stack, before and after"
+      note="auth() in jail.c, 32-bit x86, with a stack that can run code. Go through the five stages."
+    >
+      <div className="flex flex-wrap items-center gap-x-5 gap-y-3">
+        <Choices label="Stage" options={CHOICES} value={index} onChange={go} />
+        <button
+          type="button"
+          className="link"
+          onClick={() => {
+            if (isLast) setIndex(0);
+            setPlaying(!playing);
+          }}
+        >
+          {playing ? "Stop" : "Play all"}
+        </button>
       </div>
 
-      {/* Main Grid: Left Controls & Stack / Right Details */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 p-5">
-        {/* Left Column: Stack Memory Tower (5 cols) */}
-        <div className="lg:col-span-6 space-y-3">
-          <div className="flex items-center justify-between">
-            <span className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-muted-foreground">
-              <Layers className="h-3.5 w-3.5 text-accent-primary" />
-              Stack Memory Tower (High -&gt; Low)
-            </span>
-            <span className="text-[12px] font-mono text-muted-foreground">
-              ESP: <strong className="text-foreground">{step.registers.esp}</strong>
-            </span>
-          </div>
+      <div className="mt-6" aria-live="polite">
+        <p className="font-display text-xl leading-snug">
+          {stage.title.replace(/^Stage \d: /, "")}
+        </p>
+        <p className="mt-2 font-semibold leading-normal">{stage.subtitle}</p>
+        <p className="mt-2 leading-normal">{stage.summary}</p>
+      </div>
 
-          {/* Stack Slots */}
-          <div className="space-y-1.5">
-            {step.slots.map((slot, sIdx) => {
-              let borderCol = "border-border/60 bg-muted/20";
-              let badgeCol = "bg-muted text-muted-foreground";
-
-              if (slot.isShellcode) {
-                borderCol =
-                  "border-cyan-500/60 bg-cyan-500/10 shadow-[0_0_12px_rgba(6,182,212,0.2)]";
-                badgeCol = "bg-cyan-500/20 text-cyan-300 font-bold";
-              } else if (slot.isHijacked) {
-                borderCol =
-                  "border-red-500/80 bg-red-500/15 shadow-[0_0_12px_rgba(239,68,68,0.25)] animate-pulse";
-                badgeCol = "bg-red-500/30 text-red-300 font-bold";
-              } else if (slot.role === "eip") {
-                borderCol = "border-amber-500/50 bg-amber-500/5";
-                badgeCol = "bg-amber-500/20 text-amber-300";
-              } else if (slot.isOverwritten) {
-                borderCol = "border-red-500/40 bg-red-500/5";
-                badgeCol = "bg-red-500/10 text-red-400";
-              }
-
+      <div className="mt-6 overflow-x-auto">
+        <table className="w-full min-w-[34rem] text-left text-[0.9375rem]">
+          <thead className="text-soft">
+            <tr className="border-b border-line">
+              {["Address", "What is there", "Value", "As text"].map((head) => (
+                <th key={head} className="px-2 py-2 font-semibold">
+                  {head}
+                </th>
+              ))}
+            </tr>
+          </thead>
+          <tbody>
+            {stage.slots.map((slot) => {
+              const [word, colour] = change(slot);
               return (
-                <div
-                  key={sIdx}
-                  className={`rounded-lg border p-2.5 transition-all duration-300 ${borderCol}`}
-                >
-                  <div className="flex items-center justify-between text-xs mb-1">
-                    <div className="flex items-center gap-2">
-                      <span className="font-mono text-[12px] font-bold text-foreground">
-                        {slot.address}
-                      </span>
-                      <span className="font-mono text-[12px] text-muted-foreground">
-                        {slot.offset}
-                      </span>
-                    </div>
-                    <span
-                      className={`rounded px-1.5 py-0.5 text-[12px] font-mono uppercase tracking-wider ${badgeCol}`}
-                    >
-                      {slot.role}
-                    </span>
-                  </div>
-
-                  <div className="flex items-center justify-between text-xs font-mono">
-                    <span
-                      className="text-muted-foreground truncate max-w-[200px]"
-                      title={slot.name}
-                    >
-                      {slot.name}
-                    </span>
-                    <div className="flex items-center gap-2">
-                      <span className="text-[12px] font-semibold text-foreground">
-                        {slot.currentHex}
-                      </span>
-                      <span className="rounded bg-background/80 px-1 py-0.5 text-[12px] text-muted-foreground border border-border/40">
-                        {slot.currentAscii}
-                      </span>
-                    </div>
-                  </div>
-                </div>
+                <tr key={slot.address} className={`border-b border-line align-top ${colour}`}>
+                  <td className="px-2 py-2.5 font-mono text-sm leading-6">{slot.address}</td>
+                  <td className="px-2 py-2.5 leading-6">
+                    {slot.name}
+                    {word && <span className="block text-sm font-semibold">{word}</span>}
+                  </td>
+                  <td className="px-2 py-2.5 font-mono text-sm font-semibold leading-6">
+                    {slot.currentHex}
+                  </td>
+                  <td className="px-2 py-2.5 font-mono text-sm leading-6">{slot.currentAscii}</td>
+                </tr>
               );
             })}
-          </div>
-
-          <div className="flex items-center justify-center text-[12px] text-muted-foreground font-mono gap-1 pt-1">
-            <ArrowDown className="h-3 w-3" /> Stack grows downward towards lower memory
-          </div>
-        </div>
-
-        {/* Right Column: Interactive State HUD & Exploit Breakdown (7 cols) */}
-        <div className="lg:col-span-6 flex flex-col justify-between space-y-4">
-          <div className="space-y-4">
-            {/* Stage Title Card */}
-            <div className="rounded-lg border border-border/70 bg-background/50 p-4">
-              <div className="flex items-center justify-between gap-2 mb-2">
-                <span className="text-xs font-mono font-bold uppercase tracking-wider text-accent-primary">
-                  {step.title}
-                </span>
-                <span
-                  className={`inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[12px] font-bold font-mono uppercase ${
-                    step.status === "pwned"
-                      ? "bg-cyan-500/20 text-cyan-300 border border-cyan-500/40"
-                      : step.status === "danger"
-                        ? "bg-red-500/20 text-red-300 border border-red-500/40"
-                        : step.status === "warning"
-                          ? "bg-amber-500/20 text-amber-300 border border-amber-500/40"
-                          : "bg-emerald-500/20 text-emerald-300 border border-emerald-500/40"
-                  }`}
-                >
-                  {step.status === "pwned" && <Zap className="h-3 w-3" />}
-                  {step.status === "danger" && <ShieldAlert className="h-3 w-3" />}
-                  {step.status === "warning" && <AlertTriangle className="h-3 w-3" />}
-                  {step.status === "safe" && <CheckCircle2 className="h-3 w-3" />}
-                  {step.status}
-                </span>
-              </div>
-              <h4 className="text-sm font-semibold text-foreground mb-1.5">{step.subtitle}</h4>
-              <p className="text-xs text-muted-foreground leading-relaxed">{step.summary}</p>
-            </div>
-
-            {/* Live CPU Registers Box */}
-            <div className="rounded-lg border border-border/70 bg-background/50 p-3.5 font-mono">
-              <div className="flex items-center justify-between text-xs font-bold text-foreground border-b border-border/40 pb-1.5 mb-2">
-                <span className="flex items-center gap-1.5">
-                  <Cpu className="h-3.5 w-3.5 text-accent-primary" /> CPU Registers
-                </span>
-                <span className="text-[12px] text-muted-foreground">x86 Intel State</span>
-              </div>
-              <div className="grid grid-cols-2 gap-2 text-xs">
-                <div className="flex items-center justify-between rounded bg-muted/40 p-1.5 border border-border/30">
-                  <span className="text-muted-foreground font-bold">EIP:</span>
-                  <span
-                    className={`font-bold ${currentStepIdx >= 3 ? "text-red-400" : "text-foreground"}`}
-                  >
-                    {step.registers.eip}
-                  </span>
-                </div>
-                <div className="flex items-center justify-between rounded bg-muted/40 p-1.5 border border-border/30">
-                  <span className="text-muted-foreground font-bold">ESP:</span>
-                  <span className="text-foreground">{step.registers.esp}</span>
-                </div>
-                <div className="flex items-center justify-between rounded bg-muted/40 p-1.5 border border-border/30">
-                  <span className="text-muted-foreground font-bold">EBP:</span>
-                  <span
-                    className={`font-bold ${currentStepIdx >= 2 ? "text-amber-400" : "text-foreground"}`}
-                  >
-                    {step.registers.ebp}
-                  </span>
-                </div>
-                <div className="flex items-center justify-between rounded bg-muted/40 p-1.5 border border-border/30">
-                  <span className="text-muted-foreground font-bold">EAX:</span>
-                  <span className="text-foreground">{step.registers.eax}</span>
-                </div>
-              </div>
-            </div>
-
-            {/* Active Payload Buffer Preview */}
-            <div className="rounded-lg border border-border/70 bg-background/50 p-3.5 font-mono">
-              <div className="flex items-center justify-between text-xs font-bold text-foreground mb-1.5">
-                <span className="flex items-center gap-1.5">
-                  <Terminal className="h-3.5 w-3.5 text-accent-primary" /> Network PASS Payload
-                </span>
-              </div>
-              <div className="rounded bg-muted/50 p-2 text-xs text-accent-primary overflow-x-auto border border-border/40 select-all">
-                <code>{step.payloadBytes}</code>
-              </div>
-            </div>
-          </div>
-
-          {/* Interactive Player Controls */}
-          <div className="flex items-center justify-between gap-2 border-t border-border/60 pt-3">
-            <button
-              onClick={handleReset}
-              className="flex items-center gap-1 rounded-md border border-border bg-muted/40 px-2.5 py-1 text-xs text-muted-foreground hover:text-foreground hover:bg-muted transition-colors cursor-pointer"
-              title="Reset simulation"
-            >
-              <RotateCcw className="h-3 w-3" />
-              <span>Reset</span>
-            </button>
-
-            <div className="flex items-center gap-1.5">
-              <button
-                onClick={handlePrev}
-                disabled={currentStepIdx === 0}
-                className="flex items-center gap-1 rounded-md border border-border bg-muted/60 px-3 py-1 text-xs font-medium text-foreground hover:bg-muted disabled:opacity-40 disabled:cursor-not-allowed transition-colors cursor-pointer"
-              >
-                <ChevronLeft className="h-3.5 w-3.5" />
-                <span>Prev</span>
-              </button>
-
-              <button
-                onClick={() => setIsPlaying(!isPlaying)}
-                className={`flex items-center gap-1 rounded-md px-3.5 py-1 text-xs font-bold transition-all cursor-pointer ${
-                  isPlaying
-                    ? "bg-amber-500 text-black hover:bg-amber-400"
-                    : "bg-accent-primary text-background hover:opacity-90"
-                }`}
-              >
-                {isPlaying ? <Pause className="h-3.5 w-3.5" /> : <Play className="h-3.5 w-3.5" />}
-                <span>{isPlaying ? "Pause" : "Auto-Play"}</span>
-              </button>
-
-              <button
-                onClick={handleNext}
-                disabled={currentStepIdx === STAGES.length - 1}
-                className="flex items-center gap-1 rounded-md border border-border bg-muted/60 px-3 py-1 text-xs font-medium text-foreground hover:bg-muted disabled:opacity-40 disabled:cursor-not-allowed transition-colors cursor-pointer"
-              >
-                <span>Next</span>
-                <ChevronRight className="h-3.5 w-3.5" />
-              </button>
-            </div>
-          </div>
-        </div>
+          </tbody>
+        </table>
       </div>
-    </div>
+      <p className="mt-2 text-[0.9375rem] text-soft">
+        High addresses are at the top. The stack grows down.
+      </p>
+
+      <div className="on-ink mt-6 space-y-1.5 px-5 py-5 font-mono text-sm leading-6 [overflow-wrap:anywhere] md:px-6">
+        {Object.entries(stage.registers).map(([name, value]) => (
+          <p key={name}>
+            <span className="text-soft">{name.toUpperCase()} </span>
+            {value}
+          </p>
+        ))}
+        <p className="pt-3">
+          <span className="text-soft">PASS </span>
+          <span className="text-amber-400">{stage.payloadBytes}</span>
+        </p>
+      </div>
+
+      <div className="mt-5 flex flex-wrap gap-2">
+        <button
+          type="button"
+          disabled={index === 0}
+          onClick={() => go(index - 1)}
+          className="pill pill-line disabled:opacity-40"
+        >
+          Back
+        </button>
+        <button
+          type="button"
+          disabled={isLast}
+          onClick={() => go(index + 1)}
+          className="pill pill-solid disabled:opacity-40"
+        >
+          Next stage
+        </button>
+      </div>
+    </Widget>
   );
 }

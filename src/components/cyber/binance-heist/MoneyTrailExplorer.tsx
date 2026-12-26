@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { Coins, Filter } from "lucide-react";
+import { Filter } from "lucide-react";
 import { CHAIN_BREAKDOWN, type ChainBreakdownItem } from "./data";
 
 type FilterMode = "All" | "Mostly Frozen" | "Unfreezable";
@@ -20,40 +20,28 @@ export function MoneyTrailExplorer() {
   return (
     <section
       aria-label="Interactive 10-Blockchain Loot Breakdown"
-      className="my-8 max-w-[82ch] rounded-xl border border-border bg-card overflow-hidden shadow-lg"
+      className="my-10 border-t-[3px] border-foreground pt-5 [&>*:not(:first-child)]:bg-card"
     >
-      <div className="flex flex-wrap items-center justify-between gap-3 px-5 py-3.5 border-b border-border bg-muted/30">
-        <div className="flex items-center gap-2.5 font-mono">
-          <div className="flex h-7 w-7 items-center justify-center rounded-md bg-emerald-500/15 border border-emerald-500/30">
-            <Coins className="h-4 w-4 text-emerald-700 dark:text-emerald-400" />
-          </div>
+      <div className="mb-5 flex flex-wrap items-end justify-between gap-x-6 gap-y-4">
+        <div className="flex items-center gap-2.5">
           <div>
-            <div className="text-xs font-bold uppercase tracking-widest text-foreground">
+            <div className="font-display text-[1.375rem] leading-snug">
               Where the $6.36B Came From (10-Chain Breakdown)
             </div>
-            <div className="text-[12px] text-muted-foreground font-sans">
+            <div className="mt-2 leading-normal text-soft">
               Click any blockchain bar to see what was drained and whether issuers could freeze it
             </div>
           </div>
         </div>
 
-        <div
-          role="group"
-          aria-label="Filter chains"
-          className="inline-flex items-center gap-1 rounded-lg border border-border bg-background/70 p-0.5 font-mono text-[12px]"
-        >
-          <Filter className="h-3 w-3 text-muted-foreground ml-2 mr-0.5" />
+        <div role="group" aria-label="Filter chains" className="flex flex-wrap gap-2">
           {(["All", "Mostly Frozen", "Unfreezable"] as const).map((mode) => (
             <button
               key={mode}
               type="button"
               aria-pressed={filterMode === mode}
               onClick={() => setFilterMode(mode)}
-              className={`px-2.5 py-1 rounded-md transition-colors cursor-pointer ${
-                filterMode === mode
-                  ? "bg-cyan-500/15 text-cyan-700 dark:text-cyan-300 border border-cyan-500/35 font-bold"
-                  : "text-muted-foreground hover:text-foreground border border-transparent"
-              }`}
+              className="chip"
             >
               {mode}
             </button>
@@ -73,35 +61,35 @@ export function MoneyTrailExplorer() {
                 type="button"
                 aria-pressed={isSelected}
                 onClick={() => setSelectedChainId(chain.id)}
-                className={`w-full text-left px-3 py-2 rounded-lg border transition-all cursor-pointer ${
+                className={`w-full text-left px-3 py-2 border cursor-pointer ${
                   isSelected
                     ? "border-cyan-400/60 bg-cyan-500/10"
                     : "border-border/50 bg-background/30 hover:bg-muted/30"
                 }`}
               >
-                <div className="flex items-center justify-between font-mono text-xs mb-1">
+                <div className="flex items-center justify-between text-[0.9375rem] mb-1">
                   <span className="font-bold text-foreground">{chain.name}</span>
                   <span className="text-foreground font-bold">
                     {chain.displayAmount}{" "}
-                    <span className="text-[12px] text-muted-foreground font-normal">
+                    <span className="text-[0.9375rem] text-muted-foreground font-normal">
                       ({chain.sharePct}%)
                     </span>
                   </span>
                 </div>
                 <div className="h-2 w-full rounded-full bg-muted/70 overflow-hidden flex">
                   <div
-                    className="h-full bg-cyan-400 transition-all duration-300"
+                    className="h-full bg-cyan-400"
                     style={{ width: `${barWidth * frozenRatio}%` }}
                   />
                   <div
-                    className="h-full bg-amber-400 transition-all duration-300"
+                    className="h-full bg-amber-400"
                     style={{ width: `${barWidth * (1 - frozenRatio)}%` }}
                   />
                 </div>
               </button>
             );
           })}
-          <div className="pt-1.5 flex items-center gap-4 font-mono text-[12px] text-muted-foreground px-1">
+          <div className="pt-1.5 flex items-center gap-4 text-[0.9375rem] text-muted-foreground px-1">
             <span className="flex items-center gap-1.5">
               <span className="h-2 w-2 rounded-full bg-cyan-400" /> Frozen On-Chain
             </span>
@@ -114,40 +102,38 @@ export function MoneyTrailExplorer() {
         <div
           key={activeChain.id}
           aria-live="polite"
-          className="p-5 flex flex-col justify-between gap-3.5 bg-background/20 animate-in fade-in duration-200"
+          className="p-5 flex flex-col justify-between gap-3.5 bg-background/20"
         >
           <div className="space-y-3">
             <div className="flex items-center justify-between gap-2">
-              <h4 className="font-mono text-base font-bold text-foreground m-0">
-                {activeChain.name}
-              </h4>
-              <span className="rounded border border-border bg-muted px-2 py-0.5 font-mono text-[12px] text-cyan-700 dark:text-cyan-300 font-bold">
+              <h4 className="text-base font-bold text-foreground m-0">{activeChain.name}</h4>
+              <span className="border border-border bg-muted px-2 py-0.5 text-[0.9375rem] text-cyan-700 font-bold">
                 {activeChain.vectorType}
               </span>
             </div>
 
-            <div className="grid grid-cols-2 gap-2 font-mono text-xs">
-              <div className="rounded-lg border border-cyan-500/25 bg-cyan-500/[0.06] p-2.5">
-                <div className="text-[12px] text-muted-foreground">Frozen</div>
-                <div className="mt-0.5 font-bold text-cyan-700 dark:text-cyan-300">
+            <div className="grid grid-cols-2 gap-2 text-[0.9375rem]">
+              <div className="border border-cyan-500/25 bg-cyan-500/[0.06] p-2.5">
+                <div className="text-[0.9375rem] text-muted-foreground">Frozen</div>
+                <div className="mt-0.5 font-bold text-cyan-700">
                   ~${activeChain.frozenEstimateM.toLocaleString()}M
                 </div>
               </div>
-              <div className="rounded-lg border border-amber-500/25 bg-amber-500/[0.06] p-2.5">
-                <div className="text-[12px] text-muted-foreground">Unfreezable</div>
-                <div className="mt-0.5 font-bold text-amber-700 dark:text-amber-300">
+              <div className="border border-amber-500/25 bg-amber-500/[0.06] p-2.5">
+                <div className="text-[0.9375rem] text-muted-foreground">Unfreezable</div>
+                <div className="mt-0.5 font-bold text-amber-700">
                   ~${activeChain.atLargeEstimateM.toLocaleString()}M
                 </div>
               </div>
             </div>
 
-            <div className="font-mono text-xs space-y-0.5">
-              <div className="text-[12px] uppercase text-muted-foreground">Assets Taken</div>
+            <div className="text-[0.9375rem] space-y-0.5">
+              <div className="text-[0.9375rem] text-muted-foreground">Assets Taken</div>
               <div className="text-foreground/90">{activeChain.primaryAssets}</div>
             </div>
           </div>
 
-          <div className="rounded-lg border border-border bg-muted/30 p-3.5 text-sm font-sans text-foreground/90 leading-relaxed">
+          <div className="border border-border bg-muted/30 p-3.5 text-[0.9375rem] font-sans text-foreground/90 leading-relaxed">
             {activeChain.simpleTakeaway}
           </div>
         </div>

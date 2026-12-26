@@ -1,5 +1,4 @@
 import React, { useState } from "react";
-import { Fingerprint, BarChart3, CheckCircle2 } from "lucide-react";
 import { HISTORICAL_HEISTS } from "./data";
 
 const CLUES = [
@@ -33,56 +32,42 @@ export function AttributionScaleExplorer() {
   return (
     <section
       aria-label="Interactive Attribution Evidence and Historical Scale Comparison"
-      className="my-8 max-w-[82ch] rounded-xl border border-border bg-card overflow-hidden shadow-lg"
+      className="my-10 border-t-[3px] border-foreground pt-5 [&>*:not(:first-child)]:bg-card"
     >
-      <div className="flex flex-wrap items-center justify-between gap-3 px-5 py-3.5 border-b border-border bg-muted/30">
-        <div className="font-mono">
-          <div className="text-xs font-bold uppercase tracking-widest text-foreground">
+      <div className="mb-5 flex flex-wrap items-end justify-between gap-x-6 gap-y-4">
+        <div className="">
+          <div className="font-display text-[1.375rem] leading-snug">
             TraderTraitor Attribution & Historical Scale
           </div>
-          <div className="text-[12px] text-muted-foreground font-sans">
+          <div className="mt-2 leading-normal text-soft">
             Inspect the forensic clues or compare October 2026 against history's biggest crypto
             thefts
           </div>
         </div>
 
-        <div
-          role="group"
-          aria-label="Attribution view selector"
-          className="inline-flex rounded-lg border border-border bg-background/70 p-0.5 font-mono text-[12px]"
-        >
+        <div role="group" aria-label="Attribution view selector" className="flex flex-wrap gap-2">
           <button
             type="button"
             aria-pressed={tab === "clues"}
             onClick={() => setTab("clues")}
-            className={`flex items-center gap-1.5 px-3 py-1.5 rounded-md font-bold transition-all cursor-pointer ${
-              tab === "clues"
-                ? "bg-cyan-500/15 text-cyan-700 dark:text-cyan-300 border border-cyan-500/35"
-                : "text-muted-foreground hover:text-foreground border border-transparent"
-            }`}
+            className="chip"
           >
-            <Fingerprint className="h-3.5 w-3.5" />
             <span>3 Forensic Clues</span>
           </button>
           <button
             type="button"
             aria-pressed={tab === "scale"}
             onClick={() => setTab("scale")}
-            className={`flex items-center gap-1.5 px-3 py-1.5 rounded-md font-bold transition-all cursor-pointer ${
-              tab === "scale"
-                ? "bg-red-500/15 text-red-700 dark:text-red-300 border border-red-500/35"
-                : "text-muted-foreground hover:text-foreground border border-transparent"
-            }`}
+            className="chip"
           >
-            <BarChart3 className="h-3.5 w-3.5" />
             <span>Record Scale (4.2x Bybit)</span>
           </button>
         </div>
       </div>
 
       {tab === "clues" ? (
-        <div className="p-5 space-y-4 animate-in fade-in duration-200" aria-live="polite">
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 font-mono">
+        <div className="p-5 space-y-4" aria-live="polite">
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
             {CLUES.map((c, idx) => {
               const selected = idx === activeClue;
               return (
@@ -91,41 +76,40 @@ export function AttributionScaleExplorer() {
                   type="button"
                   aria-pressed={selected}
                   onClick={() => setActiveClue(idx)}
-                  className={`text-left p-3 rounded-lg border transition-all cursor-pointer ${
+                  className={`text-left p-3 border cursor-pointer ${
                     selected
-                      ? "border-cyan-400/60 bg-cyan-500/10 text-cyan-700 dark:text-cyan-300"
+                      ? "border-cyan-400/60 bg-cyan-500/10 text-cyan-700"
                       : "border-border/60 bg-background/40 text-foreground/80 hover:bg-muted/40"
                   }`}
                 >
-                  <div className="text-[12px] uppercase text-muted-foreground">{c.badge}</div>
-                  <div className="mt-1 text-xs font-bold">{c.title}</div>
+                  <div className="text-[0.9375rem] text-muted-foreground">{c.badge}</div>
+                  <div className="mt-1 text-[0.9375rem] font-bold">{c.title}</div>
                 </button>
               );
             })}
           </div>
 
-          <div className="rounded-lg border border-cyan-500/25 bg-cyan-500/[0.05] p-4 flex items-start gap-2.5">
-            <CheckCircle2 className="h-4 w-4 text-cyan-700 dark:text-cyan-400 shrink-0 mt-0.5" />
-            <p className="text-sm font-sans text-foreground/90 leading-relaxed m-0">
+          <div className="border border-cyan-500/25 bg-cyan-500/[0.05] p-4 flex items-start gap-2.5">
+            <p className="text-[0.9375rem] font-sans text-foreground/90 leading-relaxed m-0">
               {CLUES[activeClue].detail}
             </p>
           </div>
         </div>
       ) : (
-        <div className="p-5 space-y-3.5 animate-in fade-in duration-200" aria-live="polite">
+        <div className="p-5 space-y-3.5" aria-live="polite">
           {HISTORICAL_HEISTS.map((item) => {
             const widthPct = Math.max(8, Math.round((item.amountB / 6.36) * 100));
             const isTop = item.rank === 1;
             return (
               <div
                 key={item.victim}
-                className={`rounded-lg border p-3 ${
+                className={`border p-3 ${
                   isTop
                     ? "border-red-500/40 bg-red-500/[0.06]"
                     : "border-border/60 bg-background/40"
                 }`}
               >
-                <div className="flex flex-wrap items-center justify-between gap-2 font-mono text-xs mb-1.5">
+                <div className="flex flex-wrap items-center justify-between gap-2 text-[0.9375rem] mb-1.5">
                   <div>
                     <span className="font-bold text-foreground">
                       #{item.rank} {item.victim}
@@ -133,27 +117,21 @@ export function AttributionScaleExplorer() {
                     <span className="text-muted-foreground">({item.date})</span>
                   </div>
                   <div className="flex items-center gap-2">
-                    <span className="text-[12px] text-muted-foreground">{item.actor}</span>
-                    <span
-                      className={
-                        isTop
-                          ? "text-red-700 dark:text-red-400 font-extrabold"
-                          : "text-amber-700 dark:text-amber-300 font-bold"
-                      }
-                    >
+                    <span className="text-[0.9375rem] text-muted-foreground">{item.actor}</span>
+                    <span className={isTop ? "text-red-700 font-bold" : "text-amber-700 font-bold"}>
                       {item.displayAmount}
                     </span>
                   </div>
                 </div>
                 <div className="h-2 w-full rounded-full bg-muted overflow-hidden mb-1.5">
                   <div
-                    className={`h-full transition-all duration-500 ${
-                      isTop ? "bg-red-500" : "bg-amber-400/80"
-                    }`}
+                    className={`h-full ${isTop ? "bg-red-500" : "bg-amber-400/80"}`}
                     style={{ width: `${widthPct}%` }}
                   />
                 </div>
-                <div className="text-xs font-sans text-foreground/75">{item.howItHappened}</div>
+                <div className="text-[0.9375rem] font-sans text-foreground/75">
+                  {item.howItHappened}
+                </div>
               </div>
             );
           })}
