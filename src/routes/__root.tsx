@@ -1,91 +1,36 @@
-import {
-  Outlet,
-  Link,
-  createRootRoute,
-  useRouter,
-  HeadContent,
-  Scripts,
-} from "@tanstack/react-router";
+import { Outlet, createRootRoute, useRouter, HeadContent, Scripts } from "@tanstack/react-router";
 
 import appCss from "../styles.css?url";
-import { CommandPalette } from "@/components/cyber/CommandPalette";
-
-import { Home, AlertCircle } from "lucide-react";
-
-function NotFoundComponent() {
-  return (
-    <div className="flex flex-col min-h-[calc(100vh-4rem)] items-center justify-center p-6 relative z-10">
-      <div className="w-full max-w-lg border border-panel-border bg-panel/80 backdrop-blur-md rounded-xl p-8 font-mono text-center">
-        <div className="inline-flex items-center justify-center w-20 h-20 rounded-full bg-foreground/5 mb-6 border border-foreground/15">
-          <AlertCircle className="h-10 w-10 text-foreground/60" />
-        </div>
-
-        <h1 className="text-5xl md:text-6xl font-bold text-foreground mb-2">404</h1>
-        <h2 className="text-xl md:text-2xl font-semibold text-foreground mb-6">
-          CONNECTION REFUSED
-        </h2>
-
-        <div className="bg-background/50 border border-panel-border rounded-md p-4 text-left text-[13px] text-muted-foreground space-y-2 mb-8 font-mono">
-          <div>
-            <span className="text-foreground font-bold">$</span>{" "}
-            <span className="opacity-80">curl -I /requested-path</span>
-          </div>
-          <div className="text-foreground/60">HTTP/2 404 Not Found</div>
-          <div className="text-foreground/60">
-            X-Error: Resource permanently displaced or never existed
-          </div>
-          <div className="pt-2">
-            <span className="text-foreground font-bold">$</span>{" "}
-            <span className="opacity-80">traceroute target</span>
-          </div>
-          <div className="text-foreground/60">1 localhost (127.0.0.1) 0.032 ms</div>
-          <div className="text-muted-foreground">2 * * * (Destination Host Unreachable)</div>
-        </div>
-
-        <Link
-          to="/"
-          className="inline-flex items-center gap-2 rounded-md border border-foreground/30 bg-foreground/10 text-foreground px-6 py-3 text-sm font-semibold hover:bg-foreground hover:text-background transition-all"
-        >
-          <Home className="h-4 w-4" />
-          RETURN TO LOCALHOST
-        </Link>
-      </div>
-    </div>
-  );
-}
+import { MissingPage } from "@/components/museum/MissingPage";
+import { SiteLayout } from "@/components/museum/SiteLayout";
+import { CommandPalette } from "@/components/museum/search/CommandPalette";
 
 function ErrorComponent({ error, reset }: { error: unknown; reset: () => void }) {
   console.error(error);
   const router = useRouter();
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-background px-4">
-      <div className="max-w-md text-center">
-        <h1 className="text-xl font-semibold tracking-tight text-foreground">
-          This page didn't load
-        </h1>
-        <p className="mt-2 text-sm text-muted-foreground">
-          Something went wrong on our end. You can try refreshing or head back home.
-        </p>
-        <div className="mt-6 flex flex-wrap justify-center gap-2">
+    <SiteLayout>
+      <div className="room pt-40">
+        <h1 className="title-page">This page didn't load</h1>
+        <p className="mt-4 text-xl">Something went wrong here, not on your side.</p>
+        <div className="mt-8 flex flex-wrap gap-3">
           <button
+            type="button"
             onClick={() => {
               router.invalidate();
               reset();
             }}
-            className="inline-flex items-center justify-center rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90"
+            className="pill pill-solid"
           >
             Try again
           </button>
-          <a
-            href="/"
-            className="inline-flex items-center justify-center rounded-md border border-input bg-background px-4 py-2 text-sm font-medium text-foreground transition-colors hover:bg-accent"
-          >
+          <a href="/" className="pill pill-line">
             Go home
           </a>
         </div>
       </div>
-    </div>
+    </SiteLayout>
   );
 }
 
@@ -145,7 +90,7 @@ export const Route = createRootRoute({
   }),
   shellComponent: RootShell,
   component: RootComponent,
-  notFoundComponent: NotFoundComponent,
+  notFoundComponent: MissingPage,
   errorComponent: ErrorComponent,
 });
 

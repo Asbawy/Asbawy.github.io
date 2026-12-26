@@ -110,5 +110,5 @@ export function useArticleToc(rootSelector: string, levels: number[] = [2], depe
     };
   }, [rootSelector, levelsStr, dependency]);
 
-  return { headings, activeId, progress: undefined };
+  return { headings, activeId };
 }
