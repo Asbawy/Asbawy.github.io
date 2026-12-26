@@ -2,6 +2,30 @@ import { startTransition, useEffect, useState } from "react";
 
 export type TocHeading = { id: string; title: string; level: number };
 
+/** How far below the top of the window a heading counts as reached. */
+const LINE = 150;
+
+/** Reports the last heading the reader has reached, also after a jump. Returns a stop function. */
+function follow(elements: HTMLElement[], report: (id: string) => void) {
+  let frame = 0;
+  const update = () => {
+    frame = 0;
+    const reached = elements.filter((el) => el.getBoundingClientRect().top <= LINE).at(-1);
+    report((reached ?? elements[0]).id);
+  };
+  const later = () => {
+    frame ||= requestAnimationFrame(update);
+  };
+  later();
+  window.addEventListener("scroll", later, { passive: true });
+  window.addEventListener("resize", later);
+  return () => {
+    cancelAnimationFrame(frame);
+    window.removeEventListener("scroll", later);
+    window.removeEventListener("resize", later);
+  };
+}
+
 export function useArticleToc(rootSelector: string, levels: number[] = [2], dependency?: unknown) {
   const [headings, setHeadings] = useState<TocHeading[]>([]);
   const [activeId, setActiveId] = useState("");
@@ -10,7 +34,7 @@ export function useArticleToc(rootSelector: string, levels: number[] = [2], depe
 
   useEffect(() => {
     let observer: MutationObserver | null = null;
-    let intersectionObserver: IntersectionObserver | null = null;
+    let stopFollowing: (() => void) | null = null;
 
     const selector = levelsStr
       .split(",")
@@ -38,52 +62,8 @@ export function useArticleToc(rootSelector: string, levels: number[] = [2], depe
         return isSame ? prev : next;
       });
 
-      if (intersectionObserver) {
-        intersectionObserver.disconnect();
-      }
-
-      const visibleHeadings = new Map<string, boolean>();
-
-      intersectionObserver = new IntersectionObserver(
-        (entries) => {
-          entries.forEach((entry) => {
-            visibleHeadings.set(entry.target.id, entry.isIntersecting);
-          });
-
-          // Find first visible heading
-          let active = "";
-          for (const el of headingElements) {
-            if (visibleHeadings.get(el.id)) {
-              active = el.id;
-              break;
-            }
-          }
-
-          if (!active) {
-            // If none are visible in viewport, find the closest one above the scroll line
-            let closestAbove = "";
-            let maxTop = -Infinity;
-            for (const el of headingElements) {
-              const rect = el.getBoundingClientRect();
-              if (rect.top <= 150 && rect.top > maxTop) {
-                maxTop = rect.top;
-                closestAbove = el.id;
-              }
-            }
-            // At the top of the page there is none above either
-            active = closestAbove || headingElements[0].id;
-          }
-
-          startTransition(() => {
-            setActiveId((prev) => (prev === active ? prev : active));
-          });
-        },
-        {
-          rootMargin: "-100px 0px -75% 0px",
-        },
-      );
-
-      headingElements.forEach((el) => intersectionObserver?.observe(el));
+      stopFollowing?.();
+      stopFollowing = follow(headingElements, (id) => startTransition(() => setActiveId(id)));
       return true;
     };
 
@@ -105,7 +85,7 @@ export function useArticleToc(rootSelector: string, levels: number[] = [2], depe
 
     return () => {
       observer?.disconnect();
-      intersectionObserver?.disconnect();
+      stopFollowing?.();
     };
   }, [rootSelector, levelsStr, dependency]);
 
