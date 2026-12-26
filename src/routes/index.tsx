@@ -79,7 +79,7 @@ function Hero() {
             I’m Asbawy, a red team consultant and bug hunter in Egypt. I write down how it’s done
             here: real vulnerabilities, CTF writeups and the commands I use.
           </p>
-          <div className="mt-5 flex flex-wrap gap-2.5">
+          <div className="mt-5 flex flex-wrap gap-2.5 md:max-lg:hidden">
             <Link to="/logs" className="pill pill-white">
               Read the research
             </Link>
