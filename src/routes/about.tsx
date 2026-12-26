@@ -1,7 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowUpRight, BookOpen, Github, Linkedin, Mail } from "lucide-react";
 import { CyberLayout } from "@/components/cyber/Layout";
-import { EyeOfRa } from "@/components/cyber/EyeOfRa";
+import { EyeOfRa } from "@/components/museum/EyeOfRa";
 import { getLibraryItem } from "@/data/library";
 import { pageHead } from "@/lib/seo";
 

@@ -7,6 +7,7 @@ const SearchDialog = lazy(() => import("./SearchDialog"));
 export function CommandPalette() {
   const [open, setOpen] = useState(false);
   const [loaded, setLoaded] = useState(false);
+  const [query, setQuery] = useState("");
   const cameFrom = useRef<HTMLElement | null>(null);
 
   useEffect(() => {
@@ -19,11 +20,13 @@ export function CommandPalette() {
       if (e.key.toLowerCase() === "k" && (e.metaKey || e.ctrlKey)) {
         e.preventDefault();
         rememberFocus();
+        setQuery("");
         setOpen((o) => !o);
       }
     };
-    const onOpen = () => {
+    const onOpen = (e: Event) => {
       rememberFocus();
+      setQuery((e as CustomEvent<string>).detail ?? "");
       setOpen(true);
     };
     if (window.location.hash === "#search") setOpen(true);
@@ -53,7 +56,7 @@ export function CommandPalette() {
   if (!loaded) return null;
   return (
     <Suspense fallback={null}>
-      <SearchDialog open={open} onOpenChange={setOpen} />
+      <SearchDialog open={open} onOpenChange={setOpen} query={query} onQueryChange={setQuery} />
     </Suspense>
   );
 }

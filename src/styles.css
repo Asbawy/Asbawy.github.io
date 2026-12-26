@@ -674,6 +674,122 @@
   }
 }
 
+/* ── Walls ───────────────────────────────────────────────────────────
+   Colours are taken from the left edge of the sculpture pictures, so a picture
+   melts into the wall it hangs on. The floor is the last 6% of every picture. */
+.wall[data-paint="red"] {
+  --top: #9a3b37;
+  --middle: #923732;
+  --bottom: #8d3430;
+  --floor: #a78e8a;
+  --floor-edge: #a99491;
+}
+.wall[data-paint="green"] {
+  --top: #356a5a;
+  --middle: #326254;
+  --bottom: #2f5d50;
+  --floor: #909591;
+  --floor-edge: #959c95;
+}
+.wall[data-paint="blue"] {
+  --top: #3b558e;
+  --middle: #364f87;
+  --bottom: #344b81;
+  --floor: #8e939b;
+  --floor-edge: #9797a1;
+}
+.wall[data-paint="ochre"] {
+  --top: #cd9f47;
+  --middle: #c69843;
+  --bottom: #c19240;
+  --floor: #bba68b;
+  --floor-edge: #beaa92;
+}
+.wall[data-paint="pink"] {
+  --top: #cf998f;
+  --middle: #ca9188;
+  --bottom: #c48b82;
+  --floor: #bea29e;
+  --floor-edge: #bfa8a2;
+}
+.wall[data-paint="teal"] {
+  --top: #2c8485;
+  --middle: #297d7d;
+  --bottom: #277778;
+  --floor: #909c9c;
+  --floor-edge: #95a19f;
+}
+.dark .wall[data-paint="red"] {
+  --top: #1c0a0a;
+  --middle: #1f0b0a;
+  --bottom: #2d100e;
+  --floor: #2d221f;
+  --floor-edge: #3c322d;
+}
+.dark .wall[data-paint="green"] {
+  --top: #081110;
+  --middle: #0a1312;
+  --bottom: #0f1c18;
+  --floor: #252521;
+  --floor-edge: #37342f;
+}
+.dark .wall[data-paint="blue"] {
+  --top: #0a0e1a;
+  --middle: #0b0f1b;
+  --bottom: #111626;
+  --floor: #252326;
+  --floor-edge: #363332;
+}
+.dark .wall[data-paint="ochre"] {
+  --top: #2b1e0e;
+  --middle: #301f0f;
+  --bottom: #452d13;
+  --floor: #392a21;
+  --floor-edge: #42382d;
+}
+.dark .wall[data-paint="pink"] {
+  --top: #291b1a;
+  --middle: #311d1c;
+  --bottom: #472b26;
+  --floor: #392927;
+  --floor-edge: #423731;
+}
+.dark .wall[data-paint="teal"] {
+  --top: #08171a;
+  --middle: #091919;
+  --bottom: #0d2322;
+  --floor: #252726;
+  --floor-edge: #373532;
+}
+
+.wall {
+  position: relative;
+  overflow: hidden;
+  background-color: var(--middle);
+}
+
+.wall-scene {
+  min-height: calc(100vw * 1240 / 780);
+  background-image: var(--tall-day);
+  background-position: bottom center;
+  background-size: cover;
+}
+.dark .wall-scene {
+  background-image: var(--tall-night);
+}
+@media (width >= 40rem) {
+  .wall-scene {
+    display: flex;
+    align-items: flex-end;
+    min-height: max(420px, calc(100vw * 660 / 1800));
+    background-image: var(--wide-day);
+    background-position: bottom right;
+  }
+  .dark .wall-scene {
+    background-image: var(--wide-night);
+  }
+}
+
 ::selection {
   background: var(--ochre);
   color: #1b1718;

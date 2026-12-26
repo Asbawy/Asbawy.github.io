@@ -8,8 +8,7 @@ import {
 } from "@tanstack/react-router";
 
 import appCss from "../styles.css?url";
-import { CyberBackground } from "@/components/cyber/MatrixBackground";
-import { BackToTop } from "@/components/cyber/BackToTop";
+import { CommandPalette } from "@/components/cyber/CommandPalette";
 
 import { Home, AlertCircle } from "lucide-react";
 
@@ -161,7 +160,6 @@ function RootShell({ children }: { children: React.ReactNode }) {
         <HeadContent />
       </head>
       <body>
-        <CyberBackground />
         {children}
         <Scripts />
       </body>
@@ -173,7 +171,7 @@ function RootComponent() {
   return (
     <>
       <Outlet />
-      <BackToTop />
+      <CommandPalette />
     </>
   );
 }
