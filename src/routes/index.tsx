@@ -165,7 +165,7 @@ function AboutMe() {
           </p>
           <p className="mt-7">
             <Link to="/about" className="font-semibold underline underline-offset-4">
-              More about me, and how to hire me
+              More about me, and how to contact me
             </Link>
           </p>
         </div>
