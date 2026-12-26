@@ -72,7 +72,7 @@ export const labs = {
       vec3 q = curveAt(p);
       // The lower half mirrors the upper one, so one half is enough.
       float t = 1e3; vec2 h = vec2(q.x, abs(q.y)), a = curvePoint(0.0);
-      for (int i = 1; i <= 15; i++) { vec2 b = curvePoint(float(i) / 15.0); t = min(t, seg2(h, a, b)); a = b; }
+      for (int i = 1; i <= 32; i++) { vec2 b = curvePoint(float(i) / 32.0); t = min(t, seg2(h, a, b)); a = b; }
       d = U(d, vec2((length(vec2(t, q.z)) - 0.14) * 0.56, TEAL));
       // Three points on one line.
       d = U(d, vec2((length(vec2(seg2(q.xy, vec2(-1.75, 0.576), vec2(1.72, 1.275)), q.z)) - 0.036) * 0.56, STEEL));
