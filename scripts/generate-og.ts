@@ -113,7 +113,7 @@ const pages: Card[] = (
     ["/cheatsheet", "Cheatsheets", "The commands I use, ready to copy", "key"],
     ["/tools", "Tools", "Small pentest tools that run in your browser", "laptop"],
     ["/stats", "Stats", "The blog in numbers", "padlock"],
-    ["/about", "About", "Mohammed Elkasabi, also known as Asbawy", "hacker"],
+    ["/about", "About", "Cybersecurity engineer and penetration tester in Dubai", "hacker"],
   ] as const
 ).map(([path, title, text, wall]) => ({ path, title, text, wall, fact: "asbawy.com" }));
 

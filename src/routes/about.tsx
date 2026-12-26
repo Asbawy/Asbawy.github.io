@@ -9,7 +9,7 @@ export const Route = createFileRoute("/about")({
     pageHead({
       title: "About - Asbawy",
       description:
-        "Mohammed Elkasabi (Asbawy) is a red team consultant, penetration tester and bug bounty hunter from Egypt. See the proof behind the skills, and get in touch.",
+        "Mohammed Elkasabi (Asbawy) is a cybersecurity engineer and penetration tester in Dubai. See the proof behind the skills, and get in touch.",
       path: "/about",
     }),
   component: AboutPage,
@@ -70,7 +70,7 @@ function AboutPage() {
           Elkasabi
         </h1>
         <p className="mt-4 max-w-[27rem] text-lg leading-snug">
-          People know me as Asbawy. I’m a red team consultant and bug bounty hunter in Egypt.
+          People know me as Asbawy. I’m a cybersecurity engineer and penetration tester in Dubai.
         </p>
       </SceneWall>
 

@@ -7,7 +7,7 @@ export function AuthorBox() {
     <section aria-label="About the author" className="mt-8 bg-card p-6 md:p-7">
       <p className="font-display text-xl">Mohammed Elkasabi, or Asbawy</p>
       <p className="mt-2">
-        I'm a red team consultant and bug bounty hunter in Egypt. I have reported more than 250
+        I'm a cybersecurity engineer and penetration tester in Dubai. I have reported more than 250
         vulnerabilities to over 50 organizations, including Atlassian, Vimeo and AT&amp;T.
       </p>
       <ul className="mt-4 flex flex-wrap gap-x-6 gap-y-2">
