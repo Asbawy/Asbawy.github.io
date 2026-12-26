@@ -30,8 +30,6 @@ label:
 
 import { Callout } from "@/components/Callout";
 
-![BadSuccessor - dMSA Privilege Escalation in Windows Server 2025](/images/badsuccessor/0rdk8Tf.webp)
-
 BadSuccessor, published by Akamai researcher Yuval Gordon in May 2025, demonstrates that any principal with the ability to create a dMSA object in any Organizational Unit can impersonate any account in the domain - including Domain Admins - through a sequence of two LDAP attribute writes. No software exploit, no lateral movement to a privileged system, and no interaction with the target account is required.
 
 This post provides a complete technical breakdown: the architecture of dMSA migration, the precise Kerberos and LDAP mechanics that create the vulnerability, step-by-step exploitation on both Windows and Linux.
