@@ -1,10 +1,28 @@
-/** Marks the point where the reader should have the flag. The value itself is never published. */
-export function SpoilerFlag({ label = "Flag" }: { label?: string }) {
+import { CopyButton } from "@/components/museum/tools/CopyButton";
+
+/** The flag, closed until the reader opens it, so nobody sees it by accident. */
+export function SpoilerFlag({ label = "Flag", flag }: { label?: string; flag?: string }) {
+  if (!flag) {
+    return (
+      <p className="my-6 bg-card px-5 py-4">
+        <strong className="font-bold">{label}</strong> found. Run the steps to get your own.
+      </p>
+    );
+  }
   return (
-    <p className="my-6 bg-card px-5 py-4">
-      <strong className="font-bold">{label}</strong> found. I hid the value: run the steps and get
-      your own.
-    </p>
+    <details className="group my-6 bg-card">
+      <summary className="flex cursor-pointer list-none flex-wrap items-baseline justify-between gap-x-6 gap-y-1 px-5 py-4 [&::-webkit-details-marker]:hidden">
+        <strong className="font-bold">{label}</strong>
+        <span className="link text-[0.9375rem]">
+          <span className="group-open:hidden">Show the flag</span>
+          <span className="hidden group-open:inline">Hide the flag</span>
+        </span>
+      </summary>
+      <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2 px-5 pb-4">
+        <code className="font-mono text-[0.9375rem] [overflow-wrap:anywhere]">{flag}</code>
+        <CopyButton text={flag} what={label} />
+      </div>
+    </details>
   );
 }
 

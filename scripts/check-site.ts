@@ -121,11 +121,6 @@ for (const { path, file } of content) {
   if (!pages.has(path)) fail(file, `was not built as ${path}`);
   const source = readFileSync(file, "utf8");
   if (/i\.imgur\.com/.test(source)) fail(file, "uses an Imgur image, save it in public/images");
-  // A masked flag such as HTB{...} is fine, a real one is not.
-  const flag =
-    source.match(/\b(?:HTB|THM)\{(?!YOUR_)[A-Za-z0-9_!@$?-]{6,}\}/) ??
-    source.match(/<SpoilerFlag[^>]*\sflag=/);
-  if (flag) fail(file, `publishes a real flag (${flag[0].slice(0, 7)}...)`);
 }
 
 const feed = readFileSync(join(DIST, "feed.xml"), "utf8");

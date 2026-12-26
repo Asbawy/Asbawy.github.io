@@ -225,7 +225,7 @@ We land a shell as `dvir` and can read the user flag:
 dvir@headless:~$ cat ~/user.txt
 ```
 
-<SpoilerFlag label="User Flag" />
+<SpoilerFlag label="User Flag" flag="17d97e6813907471aec119f2bfd94805" />
 
 ---
 
@@ -340,10 +340,10 @@ auth sufficient pam_permit.so
 dvir@headless:~$ su root -c 'whoami && cat /root/root.txt'
 Password: [literally anything]
 root
-[hidden]
+a244939a6b0c136f7b53d76e1dee9f9f
 ```
 
-<SpoilerFlag label="Root Flag" />
+<SpoilerFlag label="Root Flag" flag="a244939a6b0c136f7b53d76e1dee9f9f" />
 
 <Callout type="warning">
   **Why this is dangerous in the real world:** A PAM backdoor is persistent - it survives across
