@@ -22,6 +22,19 @@ rating: 4.6
 url: "https://asbawy.com/writeups/htb-headless"
 description: "Hack The Box Headless, step by step: blind XSS steals an admin cookie, command injection gives a shell, and a script with a relative path gives root."
 summary: "Blind XSS steals the admin cookie, and a loose sudo script gives root."
+steps:
+  - name: "Scan"
+    text: "SSH and a Python web app on port 5000, with a support form."
+    tools: "Nmap, Gobuster"
+  - name: "Dig"
+    text: "Script in the browser header steals the admin's cookie when they read the report."
+    tools: "curl, Python"
+  - name: "Get in"
+    text: "The report page passes its date field straight to the shell."
+    tools: "curl, Bash"
+  - name: "Get root"
+    text: "A sudo script runs a file from the current folder, so you bring your own."
+    tools: "sudo, Bash"
 ---
 
 import { Callout } from "@/components/Callout";

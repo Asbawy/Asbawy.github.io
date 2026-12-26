@@ -24,6 +24,19 @@ rating: 4.8
 url: "https://asbawy.com/writeups/thm-contrabando"
 description: "TryHackMe Contrabando, step by step: HTTP request smuggling in Apache, SSRF and template injection to reach the host, then two sudo script bugs for root."
 summary: "Request smuggling through Apache, then a container, an internal app and a sudo script."
+steps:
+  - name: "Scan"
+    text: "An Apache proxy on port 80 passes some pages to a second server behind it."
+    tools: "Nmap, curl"
+  - name: "Get in"
+    text: "A smuggled request reaches a hidden PHP page that runs commands, inside a container."
+    tools: "curl, Netcat"
+  - name: "Move"
+    text: "A web app on the host fetches any address and trusts what it gets as a template."
+    tools: "curl, Python"
+  - name: "Get root"
+    text: "A sudo script leaks the password one letter at a time. Python 2's input() does the rest."
+    tools: "Bash, Python"
 ---
 
 import { Callout } from "@/components/Callout";

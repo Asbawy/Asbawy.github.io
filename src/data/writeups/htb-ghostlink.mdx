@@ -23,6 +23,19 @@ hasAutoScript: true
 url: "https://asbawy.com/writeups/htb-ghostlink"
 description: "Hack The Box Ghostlink, step by step: MQTT leaks, NTLM relay, a stolen KeePass vault, a Gogs exploit and ESC11 end with a domain controller certificate."
 summary: "Anonymous MQTT leaks the internal hosts. Relays and ESC11 do the rest."
+steps:
+  - name: "Scan"
+    text: "MQTT on a domain controller lets anyone listen, and it leaks internal host names."
+    tools: "Nmap, mosquitto_sub"
+  - name: "Dig"
+    text: "Relay the health check's login to a file share and take a KeePass vault from it."
+    tools: "Responder, ntlmrelayx"
+  - name: "Get in"
+    text: "The vault opens Gogs, where a symlink bug runs commands. A cracked hash then opens SSH."
+    tools: "Python, Hashcat"
+  - name: "Take the domain"
+    text: "ESC11: relay the domain controller to the certificate service, then run DCSync."
+    tools: "Certipy, Coercer"
 ---
 
 import { Callout } from "@/components/Callout";

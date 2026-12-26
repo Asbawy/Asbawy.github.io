@@ -24,6 +24,19 @@ url: "https://asbawy.com/writeups/htb-whiterabbit"
 description: "Hack The Box WhiteRabbit, step by step: a leaked n8n secret allows SQL injection, restic backups leak SSH keys, and a time-based password gives root."
 retired: true
 summary: "A status page leaks subdomains. It ends with a password generator tied to the clock."
+steps:
+  - name: "Scan"
+    text: "A status page leaks the names of the internal sites."
+    tools: "Nmap, ffuf"
+  - name: "Dig"
+    text: "An open wiki shows a webhook's secret key and the SQL query behind it."
+    tools: "WikiJS"
+  - name: "Get in"
+    text: "SQL injection leads to a backup, the backup to an SSH key, and that to the host."
+    tools: "Python, restic, Hashcat"
+  - name: "Get root"
+    text: "A password generator is seeded with the time, so its passwords can be made again."
+    tools: "radare2, Python"
 ---
 
 import { Callout } from "@/components/Callout";

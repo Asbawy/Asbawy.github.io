@@ -20,6 +20,19 @@ rating: 4.3
 url: "https://asbawy.com/writeups/thm-extract"
 description: "TryHackMe Extract, step by step: turn SSRF into requests to internal services with Gopher, skip a Next.js login check and beat 2FA with PHP objects."
 summary: "SSRF with Gopher, a Next.js login bypass and PHP objects to skip 2FA."
+steps:
+  - name: "Scan"
+    text: "SSH and a web app that previews documents from any address."
+    tools: "Nmap"
+  - name: "Dig"
+    text: "Use the preview to look inside the machine. Another service is on port 10000."
+    tools: "Go, Burp Suite"
+  - name: "Get in"
+    text: "It is a Next.js app, and one extra header skips its login check."
+    tools: "curl, Go"
+  - name: "Get past 2FA"
+    text: "Change a PHP object in a cookie and the second step is skipped."
+    tools: "Browser tools, curl"
 ---
 
 import { Callout } from "@/components/Callout";

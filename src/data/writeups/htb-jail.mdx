@@ -23,6 +23,19 @@ rating: 5.0
 url: "https://asbawy.com/writeups/htb-jail"
 description: "Hack The Box Jail, step by step: a 32-bit buffer overflow, an open NFS share, an escape from restricted vim and a crypto puzzle lead to root."
 summary: "A classic 32-bit buffer overflow, an open NFS share and a weak RSA key."
+steps:
+  - name: "Scan"
+    text: "A strange service on port 7411, and its source code in an open web folder."
+    tools: "Nmap, curl"
+  - name: "Get in"
+    text: "A debug command leaks a stack address, and a buffer overflow gives a shell."
+    tools: "Python, pwntools, GDB"
+  - name: "Move"
+    text: "An open NFS share gives the next user, then restricted Vim gives the one after."
+    tools: "mount, GCC, rvim"
+  - name: "Get root"
+    text: "Guess a password from a clue, then break a weak RSA key to get root's SSH key."
+    tools: "Hashcat, RsaCtfTool"
 ---
 
 import { Callout } from "@/components/Callout";

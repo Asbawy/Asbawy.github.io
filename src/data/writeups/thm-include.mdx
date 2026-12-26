@@ -22,6 +22,19 @@ rating: 3.5
 url: "https://asbawy.com/writeups/thm-include"
 description: "TryHackMe Include, step by step: become admin through a weak Node.js profile update, use SSRF to get internal logins, then read files with LFI."
 summary: "Make yourself admin, use SSRF to read an internal API, then LFI."
+steps:
+  - name: "Scan"
+    text: "Mail servers, a Node.js app on port 4000 and a monitoring portal on port 50000."
+    tools: "Nmap"
+  - name: "Get in"
+    text: "Set isAdmin to true on your own profile, then use SSRF to read the portal's password."
+    tools: "Caido, curl"
+  - name: "Dig"
+    text: "The portal's image page reads any file, so take the list of users."
+    tools: "ffuf, Caido"
+  - name: "Get the flag"
+    text: "Two of those users have weak SSH passwords. The flag is in the web folder."
+    tools: "Hydra, SSH"
 ---
 
 import { Callout } from "@/components/Callout";

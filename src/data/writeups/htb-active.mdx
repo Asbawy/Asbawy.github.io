@@ -20,6 +20,19 @@ rating: 4.5
 url: "https://asbawy.com/writeups/htb-active"
 description: "Hack The Box Active, step by step: a password in an open SMB share leads to Kerberoasting and full control of the domain. Good first Active Directory lab."
 summary: "A password in a public share, then Kerberoasting the Administrator."
+steps:
+  - name: "Scan"
+    text: "A file share called Replication is open to everyone."
+    tools: "Nmap, smbmap, smbclient"
+  - name: "Get in"
+    text: "A policy file in it holds a password, and Microsoft published the key years ago."
+    tools: "gpp-decrypt"
+  - name: "Dig"
+    text: "A graph of the domain shows that the Administrator can be Kerberoasted."
+    tools: "BloodHound, pharaohound"
+  - name: "Take the domain"
+    text: "Ask for the Administrator's ticket and crack it. It takes 38 seconds."
+    tools: "GetUserSPNs, Hashcat, psexec"
 ---
 
 import { Callout } from "@/components/Callout";
