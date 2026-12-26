@@ -70,14 +70,13 @@ export function useArticleToc(rootSelector: string, levels: number[] = [2], depe
                 closestAbove = el.id;
               }
             }
-            active = closestAbove;
+            // At the top of the page there is none above either
+            active = closestAbove || headingElements[0].id;
           }
 
-          if (active) {
-            startTransition(() => {
-              setActiveId((prev) => (prev === active ? prev : active));
-            });
-          }
+          startTransition(() => {
+            setActiveId((prev) => (prev === active ? prev : active));
+          });
         },
         {
           rootMargin: "-100px 0px -75% 0px",
