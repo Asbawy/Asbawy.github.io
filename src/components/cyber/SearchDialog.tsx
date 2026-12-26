@@ -12,7 +12,6 @@ import {
   Search,
   CornerDownLeft,
   Swords,
-  Route,
 } from "lucide-react";
 import { postsMeta } from "@/data/posts";
 import { cheatsheetFiles } from "@/data/cheatsheets";
@@ -43,7 +42,6 @@ export default function SearchDialog({
       { label: "Writeups", to: "/writeups", icon: Swords },
       { label: "Cheatsheets", to: "/cheatsheet", icon: BookOpen },
       { label: "Logs", to: "/logs", icon: FileTerminal },
-      { label: "Learning paths", to: "/paths", icon: Route },
       { label: "Tools", to: "/tools", icon: Wrench },
       { label: "Stats", to: "/stats", icon: Activity },
       { label: "About", to: "/about", icon: User },

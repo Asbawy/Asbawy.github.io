@@ -9,33 +9,21 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
-import { Route as ToolsRouteImport } from './routes/tools'
-import { Route as StatsRouteImport } from './routes/stats'
-import { Route as CheatsheetRouteImport } from './routes/cheatsheet'
-import { Route as AboutRouteImport } from './routes/about'
 import { Route as IndexRouteImport } from './routes/index'
-import { Route as WriteupsIndexRouteImport } from './routes/writeups.index'
-import { Route as PathsIndexRouteImport } from './routes/paths.index'
-import { Route as LogsIndexRouteImport } from './routes/logs.index'
+import { Route as AboutRouteImport } from './routes/about'
+import { Route as CheatsheetRouteImport } from './routes/cheatsheet'
+import { Route as StatsRouteImport } from './routes/stats'
+import { Route as ToolsRouteImport } from './routes/tools'
 import { Route as CheatsheetIndexRouteImport } from './routes/cheatsheet.index'
-import { Route as WriteupsSlugRouteImport } from './routes/writeups.$slug'
-import { Route as PathsIdRouteImport } from './routes/paths.$id'
-import { Route as LogsSlugRouteImport } from './routes/logs.$slug'
 import { Route as CheatsheetSplatRouteImport } from './routes/cheatsheet.$'
+import { Route as LogsIndexRouteImport } from './routes/logs.index'
+import { Route as LogsSlugRouteImport } from './routes/logs.$slug'
+import { Route as WriteupsIndexRouteImport } from './routes/writeups.index'
+import { Route as WriteupsSlugRouteImport } from './routes/writeups.$slug'
 
-const ToolsRoute = ToolsRouteImport.update({
-  id: '/tools',
-  path: '/tools',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const StatsRoute = StatsRouteImport.update({
-  id: '/stats',
-  path: '/stats',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const CheatsheetRoute = CheatsheetRouteImport.update({
-  id: '/cheatsheet',
-  path: '/cheatsheet',
+const IndexRoute = IndexRouteImport.update({
+  id: '/',
+  path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AboutRoute = AboutRouteImport.update({
@@ -43,24 +31,19 @@ const AboutRoute = AboutRouteImport.update({
   path: '/about',
   getParentRoute: () => rootRouteImport,
 } as any)
-const IndexRoute = IndexRouteImport.update({
-  id: '/',
-  path: '/',
+const CheatsheetRoute = CheatsheetRouteImport.update({
+  id: '/cheatsheet',
+  path: '/cheatsheet',
   getParentRoute: () => rootRouteImport,
 } as any)
-const WriteupsIndexRoute = WriteupsIndexRouteImport.update({
-  id: '/writeups/',
-  path: '/writeups/',
+const StatsRoute = StatsRouteImport.update({
+  id: '/stats',
+  path: '/stats',
   getParentRoute: () => rootRouteImport,
 } as any)
-const PathsIndexRoute = PathsIndexRouteImport.update({
-  id: '/paths/',
-  path: '/paths/',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const LogsIndexRoute = LogsIndexRouteImport.update({
-  id: '/logs/',
-  path: '/logs/',
+const ToolsRoute = ToolsRouteImport.update({
+  id: '/tools',
+  path: '/tools',
   getParentRoute: () => rootRouteImport,
 } as any)
 const CheatsheetIndexRoute = CheatsheetIndexRouteImport.update({
@@ -68,14 +51,14 @@ const CheatsheetIndexRoute = CheatsheetIndexRouteImport.update({
   path: '/',
   getParentRoute: () => CheatsheetRoute,
 } as any)
-const WriteupsSlugRoute = WriteupsSlugRouteImport.update({
-  id: '/writeups/$slug',
-  path: '/writeups/$slug',
-  getParentRoute: () => rootRouteImport,
+const CheatsheetSplatRoute = CheatsheetSplatRouteImport.update({
+  id: '/$',
+  path: '/$',
+  getParentRoute: () => CheatsheetRoute,
 } as any)
-const PathsIdRoute = PathsIdRouteImport.update({
-  id: '/paths/$id',
-  path: '/paths/$id',
+const LogsIndexRoute = LogsIndexRouteImport.update({
+  id: '/logs/',
+  path: '/logs/',
   getParentRoute: () => rootRouteImport,
 } as any)
 const LogsSlugRoute = LogsSlugRouteImport.update({
@@ -83,10 +66,15 @@ const LogsSlugRoute = LogsSlugRouteImport.update({
   path: '/logs/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
-const CheatsheetSplatRoute = CheatsheetSplatRouteImport.update({
-  id: '/$',
-  path: '/$',
-  getParentRoute: () => CheatsheetRoute,
+const WriteupsIndexRoute = WriteupsIndexRouteImport.update({
+  id: '/writeups/',
+  path: '/writeups/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const WriteupsSlugRoute = WriteupsSlugRouteImport.update({
+  id: '/writeups/$slug',
+  path: '/writeups/$slug',
+  getParentRoute: () => rootRouteImport,
 } as any)
 
 export interface FileRoutesByFullPath {
@@ -97,11 +85,9 @@ export interface FileRoutesByFullPath {
   '/tools': typeof ToolsRoute
   '/cheatsheet/$': typeof CheatsheetSplatRoute
   '/logs/$slug': typeof LogsSlugRoute
-  '/paths/$id': typeof PathsIdRoute
   '/writeups/$slug': typeof WriteupsSlugRoute
   '/cheatsheet/': typeof CheatsheetIndexRoute
   '/logs/': typeof LogsIndexRoute
-  '/paths/': typeof PathsIndexRoute
   '/writeups/': typeof WriteupsIndexRoute
 }
 export interface FileRoutesByTo {
@@ -111,11 +97,9 @@ export interface FileRoutesByTo {
   '/tools': typeof ToolsRoute
   '/cheatsheet/$': typeof CheatsheetSplatRoute
   '/logs/$slug': typeof LogsSlugRoute
-  '/paths/$id': typeof PathsIdRoute
   '/writeups/$slug': typeof WriteupsSlugRoute
   '/cheatsheet': typeof CheatsheetIndexRoute
   '/logs': typeof LogsIndexRoute
-  '/paths': typeof PathsIndexRoute
   '/writeups': typeof WriteupsIndexRoute
 }
 export interface FileRoutesById {
@@ -127,11 +111,9 @@ export interface FileRoutesById {
   '/tools': typeof ToolsRoute
   '/cheatsheet/$': typeof CheatsheetSplatRoute
   '/logs/$slug': typeof LogsSlugRoute
-  '/paths/$id': typeof PathsIdRoute
   '/writeups/$slug': typeof WriteupsSlugRoute
   '/cheatsheet/': typeof CheatsheetIndexRoute
   '/logs/': typeof LogsIndexRoute
-  '/paths/': typeof PathsIndexRoute
   '/writeups/': typeof WriteupsIndexRoute
 }
 export interface FileRouteTypes {
@@ -144,11 +126,9 @@ export interface FileRouteTypes {
     | '/tools'
     | '/cheatsheet/$'
     | '/logs/$slug'
-    | '/paths/$id'
     | '/writeups/$slug'
     | '/cheatsheet/'
     | '/logs/'
-    | '/paths/'
     | '/writeups/'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -158,11 +138,9 @@ export interface FileRouteTypes {
     | '/tools'
     | '/cheatsheet/$'
     | '/logs/$slug'
-    | '/paths/$id'
     | '/writeups/$slug'
     | '/cheatsheet'
     | '/logs'
-    | '/paths'
     | '/writeups'
   id:
     | '__root__'
@@ -173,11 +151,9 @@ export interface FileRouteTypes {
     | '/tools'
     | '/cheatsheet/$'
     | '/logs/$slug'
-    | '/paths/$id'
     | '/writeups/$slug'
     | '/cheatsheet/'
     | '/logs/'
-    | '/paths/'
     | '/writeups/'
   fileRoutesById: FileRoutesById
 }
@@ -188,34 +164,18 @@ export interface RootRouteChildren {
   StatsRoute: typeof StatsRoute
   ToolsRoute: typeof ToolsRoute
   LogsSlugRoute: typeof LogsSlugRoute
-  PathsIdRoute: typeof PathsIdRoute
   WriteupsSlugRoute: typeof WriteupsSlugRoute
   LogsIndexRoute: typeof LogsIndexRoute
-  PathsIndexRoute: typeof PathsIndexRoute
   WriteupsIndexRoute: typeof WriteupsIndexRoute
 }
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
-    '/tools': {
-      id: '/tools'
-      path: '/tools'
-      fullPath: '/tools'
-      preLoaderRoute: typeof ToolsRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/stats': {
-      id: '/stats'
-      path: '/stats'
-      fullPath: '/stats'
-      preLoaderRoute: typeof StatsRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/cheatsheet': {
-      id: '/cheatsheet'
-      path: '/cheatsheet'
-      fullPath: '/cheatsheet'
-      preLoaderRoute: typeof CheatsheetRouteImport
+    '/': {
+      id: '/'
+      path: '/'
+      fullPath: '/'
+      preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/about': {
@@ -225,32 +185,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AboutRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/': {
-      id: '/'
-      path: '/'
-      fullPath: '/'
-      preLoaderRoute: typeof IndexRouteImport
+    '/cheatsheet': {
+      id: '/cheatsheet'
+      path: '/cheatsheet'
+      fullPath: '/cheatsheet'
+      preLoaderRoute: typeof CheatsheetRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/writeups/': {
-      id: '/writeups/'
-      path: '/writeups'
-      fullPath: '/writeups/'
-      preLoaderRoute: typeof WriteupsIndexRouteImport
+    '/stats': {
+      id: '/stats'
+      path: '/stats'
+      fullPath: '/stats'
+      preLoaderRoute: typeof StatsRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/paths/': {
-      id: '/paths/'
-      path: '/paths'
-      fullPath: '/paths/'
-      preLoaderRoute: typeof PathsIndexRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/logs/': {
-      id: '/logs/'
-      path: '/logs'
-      fullPath: '/logs/'
-      preLoaderRoute: typeof LogsIndexRouteImport
+    '/tools': {
+      id: '/tools'
+      path: '/tools'
+      fullPath: '/tools'
+      preLoaderRoute: typeof ToolsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/cheatsheet/': {
@@ -260,18 +213,18 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof CheatsheetIndexRouteImport
       parentRoute: typeof CheatsheetRoute
     }
-    '/writeups/$slug': {
-      id: '/writeups/$slug'
-      path: '/writeups/$slug'
-      fullPath: '/writeups/$slug'
-      preLoaderRoute: typeof WriteupsSlugRouteImport
-      parentRoute: typeof rootRouteImport
+    '/cheatsheet/$': {
+      id: '/cheatsheet/$'
+      path: '/$'
+      fullPath: '/cheatsheet/$'
+      preLoaderRoute: typeof CheatsheetSplatRouteImport
+      parentRoute: typeof CheatsheetRoute
     }
-    '/paths/$id': {
-      id: '/paths/$id'
-      path: '/paths/$id'
-      fullPath: '/paths/$id'
-      preLoaderRoute: typeof PathsIdRouteImport
+    '/logs/': {
+      id: '/logs/'
+      path: '/logs'
+      fullPath: '/logs/'
+      preLoaderRoute: typeof LogsIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/logs/$slug': {
@@ -281,12 +234,19 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof LogsSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/cheatsheet/$': {
-      id: '/cheatsheet/$'
-      path: '/$'
-      fullPath: '/cheatsheet/$'
-      preLoaderRoute: typeof CheatsheetSplatRouteImport
-      parentRoute: typeof CheatsheetRoute
+    '/writeups/': {
+      id: '/writeups/'
+      path: '/writeups'
+      fullPath: '/writeups/'
+      preLoaderRoute: typeof WriteupsIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/writeups/$slug': {
+      id: '/writeups/$slug'
+      path: '/writeups/$slug'
+      fullPath: '/writeups/$slug'
+      preLoaderRoute: typeof WriteupsSlugRouteImport
+      parentRoute: typeof rootRouteImport
     }
   }
 }
@@ -312,10 +272,8 @@ const rootRouteChildren: RootRouteChildren = {
   StatsRoute: StatsRoute,
   ToolsRoute: ToolsRoute,
   LogsSlugRoute: LogsSlugRoute,
-  PathsIdRoute: PathsIdRoute,
   WriteupsSlugRoute: WriteupsSlugRoute,
   LogsIndexRoute: LogsIndexRoute,
-  PathsIndexRoute: PathsIndexRoute,
   WriteupsIndexRoute: WriteupsIndexRoute,
 }
 export const routeTree = rootRouteImport

@@ -10,13 +10,11 @@ import {
   Cpu,
   Sparkles,
   Flame,
-  Route as Route2,
 } from "lucide-react";
 import { CyberLayout } from "@/components/cyber/Layout";
 import { postsMeta, type PostMeta } from "@/data/posts";
 import { cheatsheetFiles, type CheatsheetEntry } from "@/data/cheatsheets";
 import { writeupsMeta, type WriteupMeta } from "@/data/writeups";
-import { learningPaths } from "@/data/paths";
 import { pageHead } from "@/lib/seo";
 import { AutoScriptBadge } from "@/components/cyber/WriteupComponents";
 import { CyberTerminal } from "@/components/cyber/CyberTerminal";
@@ -27,7 +25,7 @@ export const Route = createFileRoute("/")({
     pageHead({
       title: "Asbawy - Security Research & CTF Writeups",
       description:
-        "Offensive security research by Mohammed Elkasabi (Asbawy): vulnerability deep dives, Hack The Box and TryHackMe writeups, cheatsheets and learning paths.",
+        "Offensive security research by Mohammed Elkasabi (Asbawy): vulnerability deep dives, Hack The Box and TryHackMe writeups and command cheatsheets.",
       path: "/",
     }),
   component: Index,
@@ -329,10 +327,10 @@ function Index() {
             </div>
             <div className="flex shrink-0 items-center gap-3">
               <Link
-                to="/paths"
+                to="/writeups"
                 className="inline-flex items-center gap-2 rounded-lg bg-accent-primary px-5 py-3 text-sm font-semibold text-background transition-opacity hover:opacity-90"
               >
-                Start a learning path
+                Read the writeups
                 <ArrowRight className="h-4 w-4" />
               </Link>
             </div>
@@ -383,47 +381,6 @@ function Index() {
               ))}
             </div>
           </div>
-
-          {/* Learning paths */}
-          <section className="space-y-4 font-sans">
-            <div className="flex items-center justify-between border-b border-border pb-3">
-              <h2 className="flex items-center gap-2 text-lg font-bold text-foreground">
-                <Route2 className="h-5 w-5 text-accent-primary" />
-                Learning paths
-              </h2>
-              <Link
-                to="/paths"
-                className="flex items-center gap-1 text-xs font-semibold text-accent-primary"
-              >
-                <span>View all</span>
-                <ArrowRight className="h-3.5 w-3.5" />
-              </Link>
-            </div>
-            <ul className="divide-y divide-border">
-              {learningPaths.map((path) => (
-                <li key={path.id}>
-                  <Link
-                    to="/paths/$id"
-                    params={{ id: path.id }}
-                    className="group flex items-center justify-between gap-4 py-4"
-                  >
-                    <span>
-                      <span className="block text-lg font-bold text-foreground group-hover:text-accent-primary">
-                        {path.title}
-                      </span>
-                      <span className="mt-0.5 block text-sm text-muted-foreground">
-                        {path.tagline}
-                      </span>
-                    </span>
-                    <span className="flex shrink-0 items-center gap-3 text-sm text-muted-foreground">
-                      {path.steps.length} steps
-                      <ArrowRight className="h-4 w-4 text-accent-primary transition-transform group-hover:translate-x-1" />
-                    </span>
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </section>
 
           {/* Section: Reference Cheatsheets */}
           <div className="space-y-4 font-sans">
