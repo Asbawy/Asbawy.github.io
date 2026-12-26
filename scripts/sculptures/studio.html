@@ -1,0 +1,289 @@
+<!doctype html>
+<meta charset="utf-8" />
+<title>Sculpture studio</title>
+<script type="module">
+  import { build } from "./scenes.js";
+  import { sculptures } from "./sculptures.js";
+  const canvas = document.createElement("canvas");
+  const gl = canvas.getContext("webgl2", { powerPreference: "high-performance", antialias: false });
+  gl.getExtension("EXT_color_buffer_float");
+  gl.getExtension("EXT_float_blend");
+  const [tracer, denoise] = await Promise.all(
+    ["./tracer.glsl", "./denoise.glsl"].map(async (f) => (await fetch(f)).text()),
+  );
+  const HEAD =
+    "#version 300 es\nprecision highp float; precision highp int; precision highp sampler2D;\n";
+  await document.fonts.load("700 40px Mono");
+
+  function text(w, h, draw) {
+    const c = new OffscreenCanvas(w, h),
+      x = c.getContext("2d");
+    draw(x, w, h);
+    const t = gl.createTexture();
+    gl.bindTexture(gl.TEXTURE_2D, t);
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, c.transferToImageBitmap());
+    for (const [k, v] of [
+      [gl.TEXTURE_MIN_FILTER, gl.LINEAR],
+      [gl.TEXTURE_MAG_FILTER, gl.LINEAR],
+      [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE],
+      [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE],
+    ])
+      gl.texParameteri(gl.TEXTURE_2D, k, v);
+    return t;
+  }
+  const flag = text(2064, 1344, (x, w, h) => {
+    x.fillStyle = "#000";
+    x.fillRect(0, 0, w, h);
+    x.fillStyle = "#fff";
+    x.font = "700 505px Mono";
+    x.textAlign = "center";
+    x.textBaseline = "middle";
+    x.fillText("flag{}", w * 0.5, h * 0.5);
+  });
+  const screen = text(1870, 1120, (x, w, h) => {
+    x.fillStyle = "#17292b";
+    x.fillRect(0, 0, w, h);
+    x.font = "700 82px Mono";
+    x.textBaseline = "alphabetic";
+    const T = "#4fe3d0",
+      R = "#ff7d70",
+      W = "#ffffff",
+      G = "#b9c4c4",
+      Y = "#ffd76a";
+    [
+      [
+        ["asbawy@kali:~$ ", T],
+        ["nc -lvnp 443", W],
+      ],
+      [["connect from 10.10.11.42", G]],
+      [
+        ["www-data@web:~$ ", T],
+        ["./exploit", W],
+      ],
+      [
+        ["root@web:~# ", R],
+        ["id", W],
+      ],
+      [["uid=0(root) gid=0(root)", Y]],
+      [
+        ["root@web:~# ", R],
+        ["\u2588", W],
+      ],
+    ].forEach((line, i) => {
+      let at = 120;
+      for (const [s, c] of line) {
+        x.fillStyle = c;
+        if (s === "\u2588") x.fillRect(at, 210 + i * 148 - 66, 46, 82);
+        else x.fillText(s, at, 210 + i * 148);
+        at += x.measureText(s).width;
+      }
+    });
+  });
+
+  const VS =
+    "#version 300 es\nvoid main(){vec2 p=vec2((gl_VertexID<<1)&2,gl_VertexID&2);gl_Position=vec4(p*2.0-1.0,0,1);}";
+  function program(fs) {
+    const p = gl.createProgram();
+    for (const [t, s] of [
+      [gl.VERTEX_SHADER, VS],
+      [gl.FRAGMENT_SHADER, fs],
+    ]) {
+      const o = gl.createShader(t);
+      gl.shaderSource(o, s);
+      gl.compileShader(o);
+      gl.attachShader(p, o);
+      if (!gl.getShaderParameter(o, gl.COMPILE_STATUS))
+        throw new Error(
+          gl.getShaderInfoLog(o) +
+            "\n" +
+            s
+              .split("\n")
+              .map((l, i) => i + 1 + ": " + l)
+              .filter((_, i) => {
+                const m = /ERROR: \d+:(\d+)/.exec(gl.getShaderInfoLog(o));
+                return m && Math.abs(i + 1 - +m[1]) < 3;
+              })
+              .join("\n"),
+        );
+    }
+    gl.linkProgram(p);
+    if (!gl.getProgramParameter(p, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(p));
+    return p;
+  }
+
+  /** Renders one picture and sends it to the server as 16-bit RGB. */
+  window.render = async ({ name, light, zoom = 1, samples = 64, exposure = 1, clean = true }) => {
+    const s = build(name),
+      W = Math.round(s.size[0] * zoom),
+      H = Math.round(s.size[1] * zoom),
+      start = performance.now();
+    const p = program(
+      `#version 300 es\nprecision highp float; precision highp int; precision highp sampler2D;\n${tracer.replace("//SCENE", () => s.code)}`,
+    );
+    gl.useProgram(p);
+    const u = (n) => gl.getUniformLocation(p, n),
+      night = light === "night";
+    gl.uniform1f(u("uNight"), night ? 1 : 0);
+    gl.uniform3fv(u("uKey"), night ? s.night.key : s.day.key);
+    gl.uniform3fv(u("uKeyAt"), s.day.at);
+    gl.uniform2f(u("uSize"), W, H);
+    gl.uniform2f(u("uCentre"), s.centre[0] * zoom, s.centre[1] * zoom);
+    gl.uniform1f(u("uScale"), s.scale * zoom);
+    gl.uniform1f(u("uEye"), s.eye);
+    gl.activeTexture(gl.TEXTURE0);
+    gl.bindTexture(gl.TEXTURE_2D, screen);
+    gl.uniform1i(u("uScreen"), 0);
+    gl.activeTexture(gl.TEXTURE1);
+    gl.bindTexture(gl.TEXTURE_2D, flag);
+    gl.uniform1i(u("uFlag"), 1);
+    const target = (count) => {
+      const f = gl.createFramebuffer();
+      gl.bindFramebuffer(gl.FRAMEBUFFER, f);
+      gl.activeTexture(gl.TEXTURE5);
+      const textures = Array.from({ length: count }, (_, i) => {
+        const t = gl.createTexture();
+        gl.bindTexture(gl.TEXTURE_2D, t);
+        gl.texStorage2D(gl.TEXTURE_2D, 1, gl.RGBA32F, W, H);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.NEAREST);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.NEAREST);
+        gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0 + i, gl.TEXTURE_2D, t, 0);
+        return t;
+      });
+      gl.drawBuffers(textures.map((_, i) => gl.COLOR_ATTACHMENT0 + i));
+      return { f, textures };
+    };
+    const traced = target(3);
+    gl.viewport(0, 0, W, H);
+    gl.clearColor(0, 0, 0, 0);
+    gl.clear(gl.COLOR_BUFFER_BIT);
+    gl.enable(gl.BLEND);
+    gl.blendFunc(gl.ONE, gl.ONE);
+    gl.enable(gl.SCISSOR_TEST);
+    const TILE = 320,
+      per = 4,
+      probe = new Float32Array(4);
+    gl.uniform1i(u("uSamples"), per);
+    for (let f = 0; f < samples / per; f++) {
+      gl.uniform1i(u("uFrame"), f);
+      for (let y = 0; y < H; y += TILE)
+        for (let x = 0; x < W; x += TILE) {
+          gl.scissor(x, y, TILE, TILE);
+          gl.drawArrays(gl.TRIANGLES, 0, 3);
+          gl.flush();
+        }
+      gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.FLOAT, probe); // wait for the card, so it stays responsive
+      if (f % 4 === 3) await new Promise((r) => setTimeout(r));
+    }
+    // Average the samples and work out how uncertain every pixel still is, then smooth the grain.
+    gl.disable(gl.BLEND);
+    gl.disable(gl.SCISSOR_TEST);
+    const pass = (prog, to, inputs, set) => {
+      gl.useProgram(prog);
+      gl.bindFramebuffer(gl.FRAMEBUFFER, to.f);
+      Object.entries(inputs).forEach(([n, t], i) => {
+        gl.activeTexture(gl.TEXTURE0 + i);
+        gl.bindTexture(gl.TEXTURE_2D, t);
+        gl.uniform1i(gl.getUniformLocation(prog, n), i);
+      });
+      set?.();
+      gl.drawArrays(gl.TRIANGLES, 0, 3);
+      gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.FLOAT, probe);
+    };
+    const [color, guide, surface] = traced.textures;
+    const average =
+      program(`${HEAD}uniform sampler2D uColor, uGuide, uSurface; layout(location = 0) out vec4 a; layout(location = 1) out vec4 b; layout(location = 2) out vec4 c;
+      void main() { ivec2 p = ivec2(gl_FragCoord.xy); vec4 s = texelFetch(uColor, p, 0), f = texelFetch(uSurface, p, 0) / s.a; vec3 m = s.rgb / s.a;
+        float l = dot(m, vec3(0.3, 0.5, 0.2)); a = vec4(m, max(f.a - l * l, 0.0) / s.a); b = texelFetch(uGuide, p, 0) / s.a; c = f; }`);
+    const flat = target(3),
+      one = target(1),
+      two = target(1),
+      filter = program(HEAD + denoise);
+    pass(average, flat, { uColor: color, uGuide: guide, uSurface: surface });
+    let from = flat.textures[0],
+      to = one;
+    if (clean)
+      for (const step of [1, 2, 4, 8]) {
+        pass(
+          filter,
+          to,
+          { uColor: from, uGuide: flat.textures[1], uSurface: flat.textures[2] },
+          () => gl.uniform1i(gl.getUniformLocation(filter, "uStep"), step),
+        );
+        from = to.textures[0];
+        to = to === one ? two : one;
+      }
+    gl.bindFramebuffer(
+      gl.FRAMEBUFFER,
+      from === flat.textures[0] ? flat.f : from === one.textures[0] ? one.f : two.f,
+    );
+    gl.readBuffer(gl.COLOR_ATTACHMENT0);
+    const out = new Uint16Array(W * H * 3),
+      row = new Float32Array(W * 4 * 64);
+    const curve = (v) => {
+      v = Math.max(v, 0);
+      const a = 0.62;
+      v = v < a ? v : a + (1 - a) * Math.tanh((v - a) / (1 - a));
+      return v <= 0.0031308 ? v * 12.92 : 1.055 * v ** (1 / 2.4) - 0.055;
+    };
+    for (let y = 0; y < H; y += 64) {
+      const n = Math.min(64, H - y);
+      gl.readPixels(0, y, W, n, gl.RGBA, gl.FLOAT, row);
+      for (let j = 0; j < n; j++)
+        for (let x = 0; x < W; x++) {
+          const i = (j * W + x) * 4,
+            o = ((H - 1 - y - j) * W + x) * 3,
+            k = exposure;
+          for (let c = 0; c < 3; c++)
+            out[o + c] = Math.min(65535, curve(row[i + c] * k) * 65535 + 0.5);
+        }
+    }
+    for (const t of [traced, flat, one, two]) {
+      t.textures.forEach((x) => gl.deleteTexture(x));
+      gl.deleteFramebuffer(t.f);
+    }
+    for (const x of [p, average, filter]) gl.deleteProgram(x);
+    await fetch(`/done?name=${name}-${light}&w=${W}&h=${H}`, { method: "POST", body: out });
+    return `${name}-${light} ${W}x${H} ${((performance.now() - start) / 1000).toFixed(1)}s`;
+  };
+  /** Measures how much room each sculpture has inside its box. Below zero, the box cuts it. */
+  window.check = () =>
+    Object.entries(sculptures)
+      .map(([name, o]) => {
+        const p =
+          program(`#version 300 es\nprecision highp float; precision highp int; precision highp sampler2D;\n${tracer.slice(0, tracer.indexOf("//SCENE")).replace("uniform float uNight;", "uniform float uNight; const float FACE = -0.14;")}
+      ${o.helpers ?? ""}\nvec2 shape(vec3 p) {${o.shape}}\nuniform int uFace; out vec4 c;
+      void main() { vec2 q = gl_FragCoord.xy / 128.0 - 1.0; float s = uFace % 2 == 0 ? 1.0 : -1.0;
+        vec3 v = uFace < 2 ? vec3(s, q) : uFace < 4 ? vec3(q.x, s, q.y) : vec3(q, s);
+        c = vec4(shape(vec3(${o.at.map((n) => n.toFixed(4))}) + v * vec3(${o.size.map((n) => n.toFixed(4))})).x); }`);
+        gl.useProgram(p);
+        gl.disable(gl.BLEND);
+        gl.disable(gl.SCISSOR_TEST);
+        const t = gl.createTexture(),
+          f = gl.createFramebuffer(),
+          d = new Float32Array(256 * 256 * 4);
+        gl.bindTexture(gl.TEXTURE_2D, t);
+        gl.texStorage2D(gl.TEXTURE_2D, 1, gl.RGBA32F, 256, 256);
+        gl.bindFramebuffer(gl.FRAMEBUFFER, f);
+        gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, t, 0);
+        gl.viewport(0, 0, 256, 256);
+        const room = ["right", "left", "top", "bottom", "front", "back"].map((side, i) => {
+          gl.uniform1i(gl.getUniformLocation(p, "uFace"), i);
+          gl.drawArrays(gl.TRIANGLES, 0, 3);
+          gl.readPixels(0, 0, 256, 256, gl.RGBA, gl.FLOAT, d);
+          let m = 9;
+          for (let k = 0; k < d.length; k += 4) m = Math.min(m, d[k]);
+          return [side, m];
+        });
+        const cut = room.filter(([side, m]) => m < 0.005 && side !== "bottom");
+        return `${name}: ${cut.length ? "CUT " + cut.map(([s, m]) => s + " " + m.toFixed(3)).join(", ") : "ok"}`;
+      })
+      .join("\n");
+  window.ready = true;
+</script>
+<style>
+  @font-face {
+    font-family: Mono;
+    src: url("/fonts/jetbrains-mono-latin.woff2");
+    font-weight: 100 900;
+  }
+</style>
