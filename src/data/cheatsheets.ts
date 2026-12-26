@@ -1,7 +1,8 @@
+import type { ExhibitMeta } from "./article";
 import type { MdxProps } from "./mdx";
 import { lazy, type ComponentType } from "react";
 
-export type CheatsheetMeta = {
+export type CheatsheetMeta = ExhibitMeta & {
   title?: string;
   excerpt?: string;
   description?: string;

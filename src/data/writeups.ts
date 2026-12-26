@@ -1,7 +1,11 @@
+import { topicName, type ExhibitMeta } from "./article";
 import type { MdxProps } from "./mdx";
 import { lazy, type ComponentType } from "react";
 
-export type WriteupMeta = {
+/** One column of the strip under the title: what happened, in one sentence. */
+export type WriteupStep = { name: string; text: string; tools?: string };
+
+export type WriteupMeta = ExhibitMeta & {
   slug: string;
   title: string;
   date: string;
@@ -31,6 +35,7 @@ export type WriteupMeta = {
   rating?: number;
   hasAutoScript?: boolean;
   url?: string;
+  steps?: WriteupStep[];
 };
 
 export type Writeup = WriteupMeta;
@@ -52,6 +57,18 @@ export const writeupsMeta: WriteupMeta[] = Object.values(mdxModules)
   .map((mod) => mod)
   .filter((p) => p && p.slug)
   .sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
+
+/** "Temple - TryHackMe Writeup" becomes "Temple". */
+export const writeupName = (w: WriteupMeta) => w.shortTitle ?? w.title.replace(/ - .*$/, "");
+
+/** Older web machines have no category. */
+export const writeupTopic = (w: WriteupMeta) => topicName(w.category ?? "Web");
+
+/** "Web, Linux", without the system when it is not a real one. */
+export const writeupTags = (w: WriteupMeta) =>
+  [writeupTopic(w), w.os === "Linux" || w.os === "Windows" ? w.os : null]
+    .filter(Boolean)
+    .join(", ");
 
 export function getWriteupMeta(slug: string): WriteupMeta | undefined {
   return writeupsMeta.find((p) => p.slug === slug);
@@ -88,33 +105,4 @@ export function getWriteupComponent(slug: string): ComponentType<MdxProps> {
     }
   }
   return lazyWriteupComponents[slug] || (() => null);
-}
-
-// Helper: group writeups by platform
-export function getWriteupsByPlatform(): Record<string, WriteupMeta[]> {
-  const grouped: Record<string, WriteupMeta[]> = {};
-  for (const w of writeupsMeta) {
-    const platform = w.platform || "Other";
-    if (!grouped[platform]) grouped[platform] = [];
-    grouped[platform].push(w);
-  }
-  return grouped;
-}
-
-// Helper: platform stats
-export function getPlatformStats() {
-  const stats = {
-    total: writeupsMeta.length,
-    platforms: {} as Record<string, number>,
-    difficulties: {} as Record<string, number>,
-    types: {} as Record<string, number>,
-    os: {} as Record<string, number>,
-  };
-  for (const w of writeupsMeta) {
-    stats.platforms[w.platform] = (stats.platforms[w.platform] || 0) + 1;
-    stats.difficulties[w.difficulty] = (stats.difficulties[w.difficulty] || 0) + 1;
-    stats.types[w.type] = (stats.types[w.type] || 0) + 1;
-    if (w.os) stats.os[w.os] = (stats.os[w.os] || 0) + 1;
-  }
-  return stats;
 }

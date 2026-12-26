@@ -25,7 +25,7 @@ export function getNextReads(path: string): NextReads {
   const next = ranked[0];
   const rest = ranked.filter((item) => item !== next);
   const related: LibraryItem[] = [];
-  for (const kind of ["Log", "Writeup", "Cheatsheet"] as const) {
+  for (const kind of ["Research", "Writeup", "Cheatsheet"] as const) {
     const best = rest.find((item) => item.kind === kind);
     if (best && score(current, best) > 0) related.push(best);
   }
