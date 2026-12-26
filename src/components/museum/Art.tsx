@@ -12,7 +12,7 @@ export function Art({ name = FALLBACK, className = "" }: { name?: string; classN
       {(["day", "night"] as const).map((light) => (
         <img
           key={light}
-          src={`/images/museum/${name}-${light}.jpg`}
+          src={`/images/museum/${name}-${light}.avif`}
           alt=""
           width={760}
           height={940}

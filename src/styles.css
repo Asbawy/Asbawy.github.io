@@ -790,22 +790,49 @@
   }
 }
 
+/* The same wall for a research post, with room for a label. On phones the label hangs under
+   the picture, on wider screens it stands inside it. */
+.wall-front {
+  min-height: 184vw;
+  background: var(--middle) var(--tall-day) bottom center / cover;
+}
+.dark .wall-front {
+  background-image: var(--tall-night);
+}
+@media (width >= 48rem) {
+  .wall-post {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    min-height: clamp(480px, calc(100vw * 860 / 1800), 760px);
+    background: var(--middle) var(--wide-day) bottom right / cover;
+  }
+  .dark .wall-post {
+    background-image: var(--wide-night);
+  }
+  .wall-front,
+  .dark .wall-front {
+    min-height: 0;
+    background: none;
+  }
+}
+
 /* The five pedestals on the home page. The box keeps the shape of the picture, so the
    words stay on their pedestals at any width. */
 .hero {
   aspect-ratio: 780 / 1700;
-  background: #8e2b29 url("/images/museum/herophone-day.jpg") bottom / cover no-repeat;
+  background: #8e2b29 url("/images/museum/herophone-day.avif") bottom / cover no-repeat;
 }
 .dark .hero {
-  background-image: url("/images/museum/herophone-night.jpg");
+  background-image: url("/images/museum/herophone-night.avif");
 }
 @media (width >= 48rem) {
   .hero {
     aspect-ratio: 1800 / 1120;
-    background-image: url("/images/museum/hero-day.jpg");
+    background-image: url("/images/museum/hero-day.avif");
   }
   .dark .hero {
-    background-image: url("/images/museum/hero-night.jpg");
+    background-image: url("/images/museum/hero-night.avif");
   }
 }
 
