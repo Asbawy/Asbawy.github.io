@@ -19,8 +19,6 @@ export type PostMeta = ExhibitMeta & {
   cardTitle?: string;
   /** Line under the title on the article page. Falls back to `summary`. */
   subtitle?: string;
-  /** Sculpture picture in /images/museum, without "-day" or "-night". */
-  art?: string;
   /** Lines on the white wall label: the first one is the heading. */
   label?: string[];
 };

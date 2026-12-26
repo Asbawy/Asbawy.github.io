@@ -6,6 +6,8 @@ export type ExhibitMeta = {
   shortTitle?: string;
   /** One or two plain sentences for cards and lists. Falls back to `excerpt`. */
   summary?: string;
+  /** The sculpture at the top of the page, by the name of its picture. */
+  art?: string;
   /** The wall colour behind it. */
   paint?: Paint;
 };

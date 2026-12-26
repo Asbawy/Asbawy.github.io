@@ -561,14 +561,8 @@
     letter-spacing: -0.02em;
     text-wrap: balance;
   }
-  .title-post {
-    font-family: var(--font-display);
-    font-weight: 300;
-    font-size: clamp(2.1rem, 0.5rem + 8.4vw, 6.5rem);
-    line-height: 1;
-    letter-spacing: -0.03em;
-    text-wrap: balance;
-    overflow-wrap: break-word;
+  .title-page.title-long {
+    font-size: clamp(2.1rem, 1.1rem + 3.9vw, 4.75rem);
   }
   .title-section {
     font-family: var(--font-display);
