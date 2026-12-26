@@ -199,8 +199,9 @@ if (!draft && !outArg)
     const scene = name.match(/^(.+)wide$/)?.[1];
     const picture = join(out, `${name}-day.avif`);
     if (!scene || scene === "empty" || light !== "day" || !existsSync(picture)) continue;
+    // JPEG expects the bt601 matrix. Without it the colours shift.
     const crop =
-      "crop=ih*1200/630:ih:iw-ih*1200/630:0,scale=1200:630:flags=lanczos,format=yuvj444p";
+      "crop=ih*1200/630:ih:iw-ih*1200/630:0,scale=1200:630:flags=lanczos:in_color_matrix=bt709:out_color_matrix=bt601:out_range=pc,format=yuvj444p";
     execFileSync("ffmpeg", [
       ...["-v", "error", "-y", "-i", picture, "-vf", crop],
       ...["-q:v", "1", "-frames:v", "1", "-update", "1"],
