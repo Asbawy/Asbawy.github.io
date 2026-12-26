@@ -222,9 +222,13 @@ GitHub runs the same checks before each deploy. If one fails, the live site stay
 ### 5. Add an Article
 
 1. Create an `.mdx` file in `src/data/posts`, `src/data/writeups` or `src/data/cheatsheets`.
-2. Fill in the top block. Copy it from another article in the same folder. `description` needs 120 to 155 characters. Set `updated` when you change an old article. Reading time is counted for you.
+2. Fill in the top block. Copy it from another article in the same folder. `description` needs 120 to 155 characters. Set `updated` when you change an old article. Reading time is counted for you. `shortTitle` and `summary` are the texts on the cards and the share image. A research post also has `art` (the sculpture) and `paint` (the wall colour). A writeup has `steps`, the short list of the attack.
 3. Save images as `.webp` in `public/images/<article-name>/`, at most 200 KB each.
 4. For lab writeups, check that the lab is retired and use `<SpoilerFlag label="User flag" />` instead of the real flag.
+
+### 6. Change a Sculpture
+
+The sculptures are 3D models written in code in `scripts/sculptures/sculptures.js`. `node scripts/sculptures/render.mjs` draws them again with Google Chrome and `ffmpeg`, by day and by night, into `public/images/museum`. The share images use the smaller copies in `scripts/share-walls`.
 
 ---
 
