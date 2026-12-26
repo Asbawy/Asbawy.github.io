@@ -204,7 +204,11 @@ export function useSharedMdxComponents(setLightboxSrc?: (src: string) => void) {
             ) : (
               picture
             )}
-            {alt && <figcaption className="mt-2 text-[0.9375rem] text-soft">{alt}</figcaption>}
+            {alt && (
+              <figcaption className="mt-2 text-center text-[0.9375rem] text-balance text-soft">
+                {alt}
+              </figcaption>
+            )}
           </figure>
         );
       },
