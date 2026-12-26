@@ -22,6 +22,19 @@ hasAutoScript: true
 url: "https://asbawy.com/writeups/htb-neural-detonator"
 description: "Hack The Box Neural Detonator, step by step: take apart a malicious Keras model that hides Python code in a Lambda layer and data in its weights."
 summary: "Malware hidden inside a Keras machine learning model."
+steps:
+  - name: "Look"
+    text: "A Keras model is a ZIP file. Two of its layers do not belong there."
+    tools: "unzip, Python"
+  - name: "Reverse"
+    text: "One layer hides Python bytecode, which can be read without running the model."
+    tools: "marshal, dis"
+  - name: "Find the key"
+    text: "The key that unlocks the payload comes from the model's own weights."
+    tools: "h5py, NumPy"
+  - name: "Get the flag"
+    text: "The flag sits in the bias of the other layer, locked with the same key."
+    tools: "Python"
 ---
 
 import { Callout } from "@/components/Callout";

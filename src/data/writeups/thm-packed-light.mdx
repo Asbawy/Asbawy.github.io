@@ -20,6 +20,19 @@ hasAutoScript: true
 url: "https://asbawy.com/writeups/thm-packed-light"
 description: "TryHackMe Packed Light, step by step: find a Python keylogger in network traffic, undo its XOR encryption and rebuild what the user typed."
 summary: "Finding a keylogger in a packet capture and reading back what it stole."
+steps:
+  - name: "Look"
+    text: "A packet capture with a little web traffic in it, all to one odd server."
+    tools: "Wireshark, tshark"
+  - name: "Pull it out"
+    text: "One reply holds a Python script. It is a keylogger."
+    tools: "tshark"
+  - name: "Reverse"
+    text: "It locks each key press with one fixed byte and sends it as a cookie."
+    tools: "Python"
+  - name: "Get the flag"
+    text: "Unlock the 30 cookies and read what was typed."
+    tools: "Python"
 ---
 
 import { Callout } from "@/components/Callout";

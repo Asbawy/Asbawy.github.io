@@ -16,6 +16,16 @@ rating: 3.5
 url: "https://asbawy.com/writeups/thm-hammer"
 description: "TryHackMe Hammer, step by step: an email in an open log, a brute-forced 4-digit reset code and a forged JWT lead to running commands on the server."
 summary: "A leaked email, a 4-digit code to brute force and a forged JWT."
+steps:
+  - name: "Scan"
+    text: "SSH and a web app on port 1337. An open log file gives away an email address."
+    tools: "Nmap, ffuf"
+  - name: "Get in"
+    text: "The reset code has 4 digits, and a fake address header gets around the limit."
+    tools: "Python, Caido"
+  - name: "Run commands"
+    text: "Sign your own admin token with a key the server left in the open."
+    tools: "Caido, curl"
 ---
 
 import { Callout } from "@/components/Callout";

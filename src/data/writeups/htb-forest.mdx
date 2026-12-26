@@ -23,6 +23,19 @@ rating: 4.0
 url: "https://asbawy.com/writeups/htb-forest"
 description: "Hack The Box Forest, step by step: AS-REP roasting gives a first login, then nested group permissions lead to DCSync and full control of the domain."
 summary: "AS-REP roasting, then nested group permissions all the way to DCSync."
+steps:
+  - name: "Scan"
+    text: "A Windows Server 2016 domain controller lists its users without a login."
+    tools: "Nmap, rpcclient"
+  - name: "Get in"
+    text: "One service account skips Kerberos pre-authentication, so its hash can be cracked."
+    tools: "Impacket, Hashcat, Evil-WinRM"
+  - name: "Dig"
+    text: "A graph of the domain shows a way up through an Exchange permissions group."
+    tools: "pharaohound"
+  - name: "Take the domain"
+    text: "Join that group, give yourself DCSync rights and dump the Administrator hash."
+    tools: "PowerView, Impacket"
 ---
 
 import { Callout } from "@/components/Callout";

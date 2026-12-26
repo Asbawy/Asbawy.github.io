@@ -22,6 +22,19 @@ url: "https://asbawy.com/writeups/htb-busqueda"
 description: "Hack The Box Busqueda, step by step: a Python eval() bug in Searchor gives a shell, a Git config leaks a password, and a sudo script gives root."
 retired: true
 summary: "An eval() in Searchor, a leaked .git/config and a careless sudo script."
+steps:
+  - name: "Scan"
+    text: "SSH and a search site built on Flask and Searchor 2.4.0."
+    tools: "Nmap, curl"
+  - name: "Get in"
+    text: "Searchor puts your search text inside eval(), so it runs Python."
+    tools: "curl"
+  - name: "Dig"
+    text: "The app's .git/config holds a password that also works for SSH."
+    tools: "Python"
+  - name: "Get root"
+    text: "A sudo script runs a file from the folder you are in, so you bring your own."
+    tools: "sudo, Bash"
 ---
 
 import { Callout } from "@/components/Callout";

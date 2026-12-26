@@ -21,6 +21,19 @@ rating: 4.9
 url: "https://asbawy.com/writeups/htb-curveware"
 description: "Hack The Box Curveware, step by step: reverse a Windows ransomware sample and use leaked ECDSA nonce bits with lattice maths to recover the AES key."
 summary: "Ransomware that leaks part of its key every time it signs something."
+steps:
+  - name: "Look"
+    text: "A Windows ransomware program and a folder of files it has locked."
+    tools: "Ghidra"
+  - name: "Reverse"
+    text: "Every file is signed, and 40 bits of each secret number end up in the file name."
+    tools: "Ghidra"
+  - name: "Break the key"
+    text: "With 18 files, a lattice attack gives back the whole private key."
+    tools: "SageMath"
+  - name: "Get the flag"
+    text: "Use the key to unlock flag.txt."
+    tools: "Python"
 ---
 
 import { Callout } from "@/components/Callout";

@@ -23,6 +23,19 @@ rating: 3
 url: "https://asbawy.com/writeups/thm-clocky"
 description: "TryHackMe Clocky, step by step: leaked source code, a password-reset token you can predict, an SSRF filter bypass and a cracked MySQL hash for root."
 summary: "Password reset tokens made from the time of day."
+steps:
+  - name: "Scan"
+    text: "Three web servers. One robots.txt gives away which backup files to look for."
+    tools: "Nmap, curl"
+  - name: "Dig"
+    text: "A ZIP file holds the app's source code, with the way it makes reset tokens."
+    tools: "Feroxbuster"
+  - name: "Get in"
+    text: "The token is made from the time, so guess it and take the admin account."
+    tools: "Python, Burp Suite"
+  - name: "Get root"
+    text: "A redirect gets past the filter to a database file, and a cracked hash gives root."
+    tools: "Python, LinPEAS, Hashcat"
 ---
 
 import { Callout } from "@/components/Callout";
