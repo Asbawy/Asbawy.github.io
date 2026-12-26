@@ -1,9 +1,12 @@
 // Every sculpture in the museum, as a distance field. One unit is half a plinth wide, and
 // y = 0 is the top of the plinth. `at` and `size` are the middle and the half size of a box
 // that holds the whole thing. `shape` returns vec2(distance, material).
+import { labs } from "./labs.js";
+
 const glsl = String.raw;
 
 export const sculptures = {
+  ...labs,
   coin: {
     at: [0, 1.08, 0],
     size: [1.08, 1.1, 0.55],
