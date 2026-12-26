@@ -96,7 +96,7 @@ const server = createServer((req, res) => {
     return;
   }
   const file = url.pathname.startsWith("/fonts/")
-    ? join(root, "public", url.pathname)
+    ? join(root, "scripts", url.pathname)
     : join(here, url.pathname);
   try {
     res.setHeader("content-type", TYPES[extname(file)] ?? "application/octet-stream");
