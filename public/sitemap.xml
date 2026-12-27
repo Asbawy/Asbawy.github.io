@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://asbawy.com/</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-27</lastmod>
   </url>
   <url>
     <loc>https://asbawy.com/logs</loc>
@@ -10,7 +10,7 @@
   </url>
   <url>
     <loc>https://asbawy.com/writeups</loc>
-    <lastmod>2026-11-03</lastmod>
+    <lastmod>2026-12-27</lastmod>
   </url>
   <url>
     <loc>https://asbawy.com/cheatsheet</loc>
@@ -21,7 +21,7 @@
   </url>
   <url>
     <loc>https://asbawy.com/stats</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-27</lastmod>
   </url>
   <url>
     <loc>https://asbawy.com/about</loc>
@@ -173,6 +173,10 @@
   <url>
     <loc>https://asbawy.com/writeups/thm-temple</loc>
     <lastmod>2026-09-17</lastmod>
+  </url>
+  <url>
+    <loc>https://asbawy.com/writeups/thm-uranium</loc>
+    <lastmod>2026-12-27</lastmod>
   </url>
   <url>
     <loc>https://asbawy.com/cheatsheet/Tools/MSFvenom</loc>

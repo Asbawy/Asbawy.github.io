@@ -31,7 +31,7 @@ The blog is a small museum. Every article has its own painted wall and its own s
 | Page                                         | What is there                                                                          |
 | :------------------------------------------- | :------------------------------------------------------------------------------------- |
 | [Research](https://asbawy.com/logs)          | 13 posts about vulnerabilities, exploits, forensics and threat intel                   |
-| [Writeups](https://asbawy.com/writeups)      | 24 Hack The Box and TryHackMe labs, each with a short summary of the attack at the top |
+| [Writeups](https://asbawy.com/writeups)      | 25 Hack The Box and TryHackMe labs, each with a short summary of the attack at the top |
 | [Cheatsheets](https://asbawy.com/cheatsheet) | 7 lists of commands, ready to copy                                                     |
 | [Tools](https://asbawy.com/tools)            | Reverse shells, encoding and JWT, hash identifier and subnets, all in your browser     |
 | [Stats](https://asbawy.com/stats)            | The blog in numbers                                                                    |
@@ -149,6 +149,7 @@ Structured, analytical writeups focusing on methodology, enumeration, vulnerabil
 | **[Packed Light](https://asbawy.com/writeups/thm-packed-light)**          |   `Easy`   | Challenge | HTTP C2 traffic PCAP analysis, Python keylogger staging extraction, XOR cryptanalysis, and exfiltrated cookie decryption. [[Auto-Solve Script]](./autosolve/thm_packed_light_solve.py)                                                                                      |
 | **[Python Playground](https://asbawy.com/writeups/thm-pythonplayground)** |   `Hard`   |  Machine  | Client-side double base-26 backdoor decoding, `__import__` substring blacklist bypass, Docker container root RCE, SSH password reuse, and pure-Python Baron Samedit (CVE-2021-3156) heap overflow to root. [[Auto-Solve Script]](./autosolve/thm_pythonplayground_solve.py) |
 | **[Temple](https://asbawy.com/writeups/thm-temple)**                      |  `Medium`  |  Machine  | Recursive directory enumeration, character-filtered Jinja2 SSTI bypass via cycler globals for bill RCE, and root privilege escalation via world-writable auto-reloading Logstash pipeline.                                                                                  |
+| **[Uranium](https://asbawy.com/writeups/thm-uranium)**                    |   `Hard`   |  Machine  | OSINT phishing payload delivered via SMTP to a per-minute `ripmime` cron job, PCAP chat credential recovery, chatbot social engineering pivot to `kral4`, SUID `dd` as `web`, and abusing a root integrity watcher for SUID `nano`.                                        |
 
 ---
 

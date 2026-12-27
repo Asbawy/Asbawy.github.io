@@ -6,7 +6,14 @@
     <link>https://asbawy.com</link>
     <language>en</language>
     <atom:link href="https://asbawy.com/feed.xml" rel="self" type="application/rss+xml" />
-    <lastBuildDate>Tue, 03 Nov 2026 00:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Sun, 27 Dec 2026 00:00:00 GMT</lastBuildDate>
+    <item>
+      <title>Uranium - TryHackMe Writeup</title>
+      <description>A hard-rated TryHackMe room built entirely around phishing: an employee opens emailed attachments through a cron job, a chat binary leaks credentials from a recorded PCAP, an SUID dd crosses into the web user, and a root integrity-watcher accidentally mints a SUID nano that rewrites sudoers.</description>
+      <link>https://asbawy.com/writeups/thm-uranium</link>
+      <guid>https://asbawy.com/writeups/thm-uranium</guid>
+      <pubDate>Sun, 27 Dec 2026 00:00:00 GMT</pubDate>
+    </item>
     <item>
       <title>Python Playground - TryHackMe Writeup</title>
       <description>Chaining a client-side double base-26 admin backdoor, a substring-blacklist Python sandbox escape into a root docker container, and password reuse into the host for a Baron Samedit (CVE-2021-3156) root shell.</description>
